@@ -1,0 +1,2445 @@
+.
+├── BasicAnalog_v2.ino
+├── BasicDigital_v2.ino
+├── board-src
+│   └── iot-vertebrae
+│       ├── boards.txt
+│       ├── cores
+│       │   └── esp32
+│       │       ├── Arduino.h
+│       │       ├── Client.h
+│       │       ├── Esp.cpp
+│       │       ├── Esp.h
+│       │       ├── FirmwareMSC.cpp
+│       │       ├── FirmwareMSC.h
+│       │       ├── FunctionalInterrupt.cpp
+│       │       ├── FunctionalInterrupt.h
+│       │       ├── HEXBuilder.cpp
+│       │       ├── HEXBuilder.h
+│       │       ├── HWCDC.cpp
+│       │       ├── HWCDC.h
+│       │       ├── HardwareI2C.h
+│       │       ├── HardwareSerial.cpp
+│       │       ├── HardwareSerial.h
+│       │       ├── HashBuilder.h
+│       │       ├── IPAddress.cpp
+│       │       ├── IPAddress.h
+│       │       ├── MD5Builder.cpp
+│       │       ├── MD5Builder.h
+│       │       ├── MacAddress.cpp
+│       │       ├── MacAddress.h
+│       │       ├── Print.cpp
+│       │       ├── Print.h
+│       │       ├── Printable.h
+│       │       ├── SHA1Builder.cpp
+│       │       ├── SHA1Builder.h
+│       │       ├── Server.h
+│       │       ├── Stream.cpp
+│       │       ├── Stream.h
+│       │       ├── StreamString.cpp
+│       │       ├── StreamString.h
+│       │       ├── Tone.cpp
+│       │       ├── USB.cpp
+│       │       ├── USB.h
+│       │       ├── USBCDC.cpp
+│       │       ├── USBCDC.h
+│       │       ├── USBMSC.cpp
+│       │       ├── USBMSC.h
+│       │       ├── Udp.h
+│       │       ├── WCharacter.h
+│       │       ├── WMath.cpp
+│       │       ├── WString.cpp
+│       │       ├── WString.h
+│       │       ├── apps
+│       │       │   └── sntp
+│       │       │       └── sntp.h
+│       │       ├── base64.cpp
+│       │       ├── base64.h
+│       │       ├── binary.h
+│       │       ├── cbuf.cpp
+│       │       ├── cbuf.h
+│       │       ├── chip-debug-report.cpp
+│       │       ├── chip-debug-report.h
+│       │       ├── core_version.h
+│       │       ├── esp32-hal-adc.c
+│       │       ├── esp32-hal-adc.h
+│       │       ├── esp32-hal-bt.c
+│       │       ├── esp32-hal-bt.h
+│       │       ├── esp32-hal-cpu.c
+│       │       ├── esp32-hal-cpu.h
+│       │       ├── esp32-hal-dac.c
+│       │       ├── esp32-hal-dac.h
+│       │       ├── esp32-hal-gpio.c
+│       │       ├── esp32-hal-gpio.h
+│       │       ├── esp32-hal-i2c-slave.c
+│       │       ├── esp32-hal-i2c-slave.h
+│       │       ├── esp32-hal-i2c.c
+│       │       ├── esp32-hal-i2c.h
+│       │       ├── esp32-hal-ledc.c
+│       │       ├── esp32-hal-ledc.h
+│       │       ├── esp32-hal-log.h
+│       │       ├── esp32-hal-matrix.c
+│       │       ├── esp32-hal-matrix.h
+│       │       ├── esp32-hal-misc.c
+│       │       ├── esp32-hal-periman.c
+│       │       ├── esp32-hal-periman.h
+│       │       ├── esp32-hal-psram.c
+│       │       ├── esp32-hal-psram.h
+│       │       ├── esp32-hal-rgb-led.c
+│       │       ├── esp32-hal-rgb-led.h
+│       │       ├── esp32-hal-rmt.c
+│       │       ├── esp32-hal-rmt.h
+│       │       ├── esp32-hal-sigmadelta.c
+│       │       ├── esp32-hal-sigmadelta.h
+│       │       ├── esp32-hal-spi.c
+│       │       ├── esp32-hal-spi.h
+│       │       ├── esp32-hal-time.c
+│       │       ├── esp32-hal-timer.c
+│       │       ├── esp32-hal-timer.h
+│       │       ├── esp32-hal-tinyusb.c
+│       │       ├── esp32-hal-tinyusb.h
+│       │       ├── esp32-hal-touch.c
+│       │       ├── esp32-hal-touch.h
+│       │       ├── esp32-hal-uart.c
+│       │       ├── esp32-hal-uart.h
+│       │       ├── esp32-hal.h
+│       │       ├── esp8266-compat.h
+│       │       ├── esp_arduino_version.h
+│       │       ├── extra_attr.h
+│       │       ├── firmware_msc_fat.c
+│       │       ├── firmware_msc_fat.h
+│       │       ├── io_pin_remap.h
+│       │       ├── libb64
+│       │       │   ├── AUTHORS
+│       │       │   ├── LICENSE
+│       │       │   ├── cdecode.c
+│       │       │   ├── cdecode.h
+│       │       │   ├── cencode.c
+│       │       │   └── cencode.h
+│       │       ├── main.cpp
+│       │       ├── pgmspace.h
+│       │       ├── stdlib_noniso.c
+│       │       ├── stdlib_noniso.h
+│       │       ├── wiring_private.h
+│       │       ├── wiring_pulse.c
+│       │       └── wiring_shift.c
+│       ├── libraries
+│       │   ├── ArduinoOTA
+│       │   │   ├── examples
+│       │   │   │   └── BasicOTA
+│       │   │   │       ├── BasicOTA.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── ArduinoOTA.cpp
+│       │   │       └── ArduinoOTA.h
+│       │   ├── AsyncUDP
+│       │   │   ├── examples
+│       │   │   │   ├── AsyncUDPClient
+│       │   │   │   │   ├── AsyncUDPClient.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── AsyncUDPMulticastServer
+│       │   │   │   │   ├── AsyncUDPMulticastServer.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   └── AsyncUDPServer
+│       │   │   │       ├── AsyncUDPServer.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── AsyncUDP.cpp
+│       │   │       └── AsyncUDP.h
+│       │   ├── BLE
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── examples
+│       │   │   │   ├── BLE5_extended_scan
+│       │   │   │   │   ├── BLE5_extended_scan.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── BLE5_multi_advertising
+│       │   │   │   │   ├── BLE5_multi_advertising.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── BLE5_periodic_advertising
+│       │   │   │   │   ├── BLE5_periodic_advertising.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── BLE5_periodic_sync
+│       │   │   │   │   ├── BLE5_periodic_sync.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── Beacon_Scanner
+│       │   │   │   │   ├── Beacon_Scanner.ino
+│       │   │   │   │   ├── Beacon_Scanner.md
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── Client
+│       │   │   │   │   ├── Client.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── EddystoneTLM_Beacon
+│       │   │   │   │   ├── EddystoneTLM_Beacon.ino
+│       │   │   │   │   ├── EddystoneTLM_Beacon.md
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── EddystoneURL_Beacon
+│       │   │   │   │   ├── EddystoneURL_Beacon.ino
+│       │   │   │   │   ├── EddystoneURL_Beacon.md
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── Notify
+│       │   │   │   │   ├── Notify.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── Scan
+│       │   │   │   │   ├── Scan.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── Server
+│       │   │   │   │   ├── Server.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── Server_multiconnect
+│       │   │   │   │   ├── Server_multiconnect.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── UART
+│       │   │   │   │   ├── UART.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── Write
+│       │   │   │   │   ├── Write.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   └── iBeacon
+│       │   │   │       ├── ci.json
+│       │   │   │       └── iBeacon.ino
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── BLE2901.cpp
+│       │   │       ├── BLE2901.h
+│       │   │       ├── BLE2902.cpp
+│       │   │       ├── BLE2902.h
+│       │   │       ├── BLE2904.cpp
+│       │   │       ├── BLE2904.h
+│       │   │       ├── BLEAddress.cpp
+│       │   │       ├── BLEAddress.h
+│       │   │       ├── BLEAdvertisedDevice.cpp
+│       │   │       ├── BLEAdvertisedDevice.h
+│       │   │       ├── BLEAdvertising.cpp
+│       │   │       ├── BLEAdvertising.h
+│       │   │       ├── BLEBeacon.cpp
+│       │   │       ├── BLEBeacon.h
+│       │   │       ├── BLECharacteristic.cpp
+│       │   │       ├── BLECharacteristic.h
+│       │   │       ├── BLECharacteristicMap.cpp
+│       │   │       ├── BLEClient.cpp
+│       │   │       ├── BLEClient.h
+│       │   │       ├── BLEDescriptor.cpp
+│       │   │       ├── BLEDescriptor.h
+│       │   │       ├── BLEDescriptorMap.cpp
+│       │   │       ├── BLEDevice.cpp
+│       │   │       ├── BLEDevice.h
+│       │   │       ├── BLEEddystoneTLM.cpp
+│       │   │       ├── BLEEddystoneTLM.cppwithheadder
+│       │   │       ├── BLEEddystoneTLM.h
+│       │   │       ├── BLEEddystoneURL.cpp
+│       │   │       ├── BLEEddystoneURL.h
+│       │   │       ├── BLEEddystoneURL.h.orig
+│       │   │       ├── BLEExceptions.cpp
+│       │   │       ├── BLEExceptions.h
+│       │   │       ├── BLEHIDDevice.cpp
+│       │   │       ├── BLEHIDDevice.h
+│       │   │       ├── BLERemoteCharacteristic.cpp
+│       │   │       ├── BLERemoteCharacteristic.h
+│       │   │       ├── BLERemoteDescriptor.cpp
+│       │   │       ├── BLERemoteDescriptor.h
+│       │   │       ├── BLERemoteService.cpp
+│       │   │       ├── BLERemoteService.h
+│       │   │       ├── BLEScan.cpp
+│       │   │       ├── BLEScan.h
+│       │   │       ├── BLESecurity.cpp
+│       │   │       ├── BLESecurity.h
+│       │   │       ├── BLEServer.cpp
+│       │   │       ├── BLEServer.h
+│       │   │       ├── BLEService.cpp
+│       │   │       ├── BLEService.h
+│       │   │       ├── BLEServiceMap.cpp
+│       │   │       ├── BLEUUID.cpp
+│       │   │       ├── BLEUUID.h
+│       │   │       ├── BLEUtils.cpp
+│       │   │       ├── BLEUtils.h
+│       │   │       ├── BLEValue.cpp
+│       │   │       ├── BLEValue.h
+│       │   │       ├── FreeRTOS.cpp
+│       │   │       ├── GeneralUtils.cpp
+│       │   │       ├── GeneralUtils.h
+│       │   │       ├── HIDKeyboardTypes.h
+│       │   │       ├── HIDTypes.h
+│       │   │       └── RTOS.h
+│       │   ├── BluetoothSerial
+│       │   │   ├── README.md
+│       │   │   ├── examples
+│       │   │   │   ├── DiscoverConnect
+│       │   │   │   │   ├── DiscoverConnect.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── GetLocalMAC
+│       │   │   │   │   ├── GetLocalMAC.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── SerialToSerialBT
+│       │   │   │   │   ├── SerialToSerialBT.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── SerialToSerialBTM
+│       │   │   │   │   ├── SerialToSerialBTM.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── SerialToSerialBT_Legacy
+│       │   │   │   │   ├── SerialToSerialBT_Legacy.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── SerialToSerialBT_SSP
+│       │   │   │   │   ├── SerialToSerialBT_SSP.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── bt_classic_device_discovery
+│       │   │   │   │   ├── bt_classic_device_discovery.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   └── bt_remove_paired_devices
+│       │   │   │       ├── bt_remove_paired_devices.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── BTAddress.cpp
+│       │   │       ├── BTAddress.h
+│       │   │       ├── BTAdvertisedDevice.h
+│       │   │       ├── BTAdvertisedDeviceSet.cpp
+│       │   │       ├── BTScan.h
+│       │   │       ├── BTScanResultsSet.cpp
+│       │   │       ├── BluetoothSerial.cpp
+│       │   │       └── BluetoothSerial.h
+│       │   ├── DNSServer
+│       │   │   ├── examples
+│       │   │   │   └── CaptivePortal
+│       │   │   │       ├── CaptivePortal.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── DNSServer.cpp
+│       │   │       └── DNSServer.h
+│       │   ├── EEPROM
+│       │   │   ├── README.md
+│       │   │   ├── examples
+│       │   │   │   ├── eeprom_class
+│       │   │   │   │   └── eeprom_class.ino
+│       │   │   │   ├── eeprom_extra
+│       │   │   │   │   └── eeprom_extra.ino
+│       │   │   │   └── eeprom_write
+│       │   │   │       └── eeprom_write.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── EEPROM.cpp
+│       │   │       └── EEPROM.h
+│       │   ├── ESP32
+│       │   │   ├── examples
+│       │   │   │   ├── AnalogOut
+│       │   │   │   │   ├── LEDCFade
+│       │   │   │   │   │   └── LEDCFade.ino
+│       │   │   │   │   ├── LEDCSingleChannel
+│       │   │   │   │   │   └── LEDCSingleChannel.ino
+│       │   │   │   │   ├── LEDCSoftwareFade
+│       │   │   │   │   │   └── LEDCSoftwareFade.ino
+│       │   │   │   │   ├── SigmaDelta
+│       │   │   │   │   │   └── SigmaDelta.ino
+│       │   │   │   │   ├── ledcFrequency
+│       │   │   │   │   │   └── ledcFrequency.ino
+│       │   │   │   │   └── ledcWrite_RGB
+│       │   │   │   │       └── ledcWrite_RGB.ino
+│       │   │   │   ├── AnalogRead
+│       │   │   │   │   └── AnalogRead.ino
+│       │   │   │   ├── AnalogReadContinuous
+│       │   │   │   │   └── AnalogReadContinuous.ino
+│       │   │   │   ├── ArduinoStackSize
+│       │   │   │   │   └── ArduinoStackSize.ino
+│       │   │   │   ├── CI
+│       │   │   │   │   └── CIBoardsTest
+│       │   │   │   │       └── CIBoardsTest.ino
+│       │   │   │   ├── Camera
+│       │   │   │   │   └── CameraWebServer
+│       │   │   │   │       ├── CameraWebServer.ino
+│       │   │   │   │       ├── app_httpd.cpp
+│       │   │   │   │       ├── camera_index.h
+│       │   │   │   │       ├── camera_pins.h
+│       │   │   │   │       ├── ci.json
+│       │   │   │   │       └── partitions.csv
+│       │   │   │   ├── ChipID
+│       │   │   │   │   └── GetChipID
+│       │   │   │   │       └── GetChipID.ino
+│       │   │   │   ├── DeepSleep
+│       │   │   │   │   ├── ExternalWakeUp
+│       │   │   │   │   │   ├── ExternalWakeUp.ino
+│       │   │   │   │   │   └── ci.json
+│       │   │   │   │   ├── SmoothBlink_ULP_Code
+│       │   │   │   │   │   ├── SmoothBlink_ULP_Code.ino
+│       │   │   │   │   │   └── ci.json
+│       │   │   │   │   ├── TimerWakeUp
+│       │   │   │   │   │   ├── TimerWakeUp.ino
+│       │   │   │   │   │   └── ci.json
+│       │   │   │   │   └── TouchWakeUp
+│       │   │   │   │       ├── TouchWakeUp.ino
+│       │   │   │   │       └── ci.json
+│       │   │   │   ├── FreeRTOS
+│       │   │   │   │   ├── BasicMultiThreading
+│       │   │   │   │   │   ├── BasicMultiThreading.ino
+│       │   │   │   │   │   └── README.md
+│       │   │   │   │   ├── Mutex
+│       │   │   │   │   │   ├── Mutex.ino
+│       │   │   │   │   │   └── README.md
+│       │   │   │   │   ├── Queue
+│       │   │   │   │   │   ├── Queue.ino
+│       │   │   │   │   │   └── README.md
+│       │   │   │   │   └── Semaphore
+│       │   │   │   │       ├── README.md
+│       │   │   │   │       └── Semaphore.ino
+│       │   │   │   ├── GPIO
+│       │   │   │   │   ├── BlinkRGB
+│       │   │   │   │   │   └── BlinkRGB.ino
+│       │   │   │   │   ├── FunctionalInterrupt
+│       │   │   │   │   │   └── FunctionalInterrupt.ino
+│       │   │   │   │   ├── FunctionalInterruptStruct
+│       │   │   │   │   │   └── FunctionalInterruptStruct.ino
+│       │   │   │   │   └── GPIOInterrupt
+│       │   │   │   │       └── GPIOInterrupt.ino
+│       │   │   │   ├── HWCDC_Events
+│       │   │   │   │   ├── HWCDC_Events.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── MacAddress
+│       │   │   │   │   └── GetMacAddress
+│       │   │   │   │       └── GetMacAddress.ino
+│       │   │   │   ├── RMT
+│       │   │   │   │   ├── Legacy_RMT_Driver_Compatible
+│       │   │   │   │   │   ├── Legacy_RMT_Driver_Compatible.ino
+│       │   │   │   │   │   └── build_opt.h
+│       │   │   │   │   ├── RMTCallback
+│       │   │   │   │   │   └── RMTCallback.ino
+│       │   │   │   │   ├── RMTLoopback
+│       │   │   │   │   │   └── RMTLoopback.ino
+│       │   │   │   │   ├── RMTReadXJT
+│       │   │   │   │   │   └── RMTReadXJT.ino
+│       │   │   │   │   ├── RMTWrite_RGB_LED
+│       │   │   │   │   │   └── RMTWrite_RGB_LED.ino
+│       │   │   │   │   ├── RMT_CPUFreq_Test
+│       │   │   │   │   │   └── RMT_CPUFreq_Test.ino
+│       │   │   │   │   ├── RMT_EndOfTransmissionState
+│       │   │   │   │   │   └── RMT_EndOfTransmissionState.ino
+│       │   │   │   │   └── RMT_LED_Blink
+│       │   │   │   │       └── RMT_LED_Blink.ino
+│       │   │   │   ├── ResetReason
+│       │   │   │   │   ├── ResetReason
+│       │   │   │   │   │   └── ResetReason.ino
+│       │   │   │   │   └── ResetReason2
+│       │   │   │   │       └── ResetReason2.ino
+│       │   │   │   ├── Serial
+│       │   │   │   │   ├── BaudRateDetect_Demo
+│       │   │   │   │   │   └── BaudRateDetect_Demo.ino
+│       │   │   │   │   ├── OnReceiveError_BREAK_Demo
+│       │   │   │   │   │   └── OnReceiveError_BREAK_Demo.ino
+│       │   │   │   │   ├── OnReceive_Demo
+│       │   │   │   │   │   └── OnReceive_Demo.ino
+│       │   │   │   │   ├── RS485_Echo_Demo
+│       │   │   │   │   │   └── RS485_Echo_Demo.ino
+│       │   │   │   │   ├── RxFIFOFull_Demo
+│       │   │   │   │   │   └── RxFIFOFull_Demo.ino
+│       │   │   │   │   ├── RxTimeout_Demo
+│       │   │   │   │   │   └── RxTimeout_Demo.ino
+│       │   │   │   │   ├── Serial_All_CPU_Freqs
+│       │   │   │   │   │   └── Serial_All_CPU_Freqs.ino
+│       │   │   │   │   ├── Serial_STD_Func_OnReceive
+│       │   │   │   │   │   └── Serial_STD_Func_OnReceive.ino
+│       │   │   │   │   └── onReceiveExample
+│       │   │   │   │       └── onReceiveExample.ino
+│       │   │   │   ├── TWAI
+│       │   │   │   │   ├── TWAIreceive
+│       │   │   │   │   │   └── TWAIreceive.ino
+│       │   │   │   │   └── TWAItransmit
+│       │   │   │   │       └── TWAItransmit.ino
+│       │   │   │   ├── Template
+│       │   │   │   │   └── ExampleTemplate
+│       │   │   │   │       ├── ExampleTemplate.ino
+│       │   │   │   │       └── README.md
+│       │   │   │   ├── Time
+│       │   │   │   │   └── SimpleTime
+│       │   │   │   │       ├── SimpleTime.ino
+│       │   │   │   │       └── ci.json
+│       │   │   │   ├── Timer
+│       │   │   │   │   ├── RepeatTimer
+│       │   │   │   │   │   └── RepeatTimer.ino
+│       │   │   │   │   └── WatchdogTimer
+│       │   │   │   │       └── WatchdogTimer.ino
+│       │   │   │   ├── Touch
+│       │   │   │   │   ├── TouchButton
+│       │   │   │   │   │   ├── TouchButton.ino
+│       │   │   │   │   │   └── ci.json
+│       │   │   │   │   ├── TouchButtonV2
+│       │   │   │   │   │   ├── TouchButtonV2.ino
+│       │   │   │   │   │   └── ci.json
+│       │   │   │   │   ├── TouchInterrupt
+│       │   │   │   │   │   ├── TouchInterrupt.ino
+│       │   │   │   │   │   └── ci.json
+│       │   │   │   │   └── TouchRead
+│       │   │   │   │       ├── TouchRead.ino
+│       │   │   │   │       └── ci.json
+│       │   │   │   └── Utilities
+│       │   │   │       ├── HEXBuilder
+│       │   │   │       │   └── HEXBuilder.ino
+│       │   │   │       ├── MD5Builder
+│       │   │   │       │   └── MD5Builder.ino
+│       │   │   │       └── SHA1Builder
+│       │   │   │           └── SHA1Builder.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       └── dummy.h
+│       │   ├── ESP_I2S
+│       │   │   ├── examples
+│       │   │   │   ├── ES8388_loopback
+│       │   │   │   │   ├── ES8388.cpp
+│       │   │   │   │   ├── ES8388.h
+│       │   │   │   │   ├── ES8388_loopback.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── Record_to_WAV
+│       │   │   │   │   ├── Record_to_WAV.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   └── Simple_tone
+│       │   │   │       ├── Simple_tone.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── ESP_I2S.cpp
+│       │   │       ├── ESP_I2S.h
+│       │   │       └── wav_header.h
+│       │   ├── ESP_NOW
+│       │   │   ├── examples
+│       │   │   │   ├── ESP_NOW_Broadcast_Master
+│       │   │   │   │   ├── ESP_NOW_Broadcast_Master.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── ESP_NOW_Broadcast_Slave
+│       │   │   │   │   ├── ESP_NOW_Broadcast_Slave.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── ESP_NOW_Network
+│       │   │   │   │   ├── ESP_NOW_Network.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   └── ESP_NOW_Serial
+│       │   │   │       ├── ESP_NOW_Serial.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── ESP32_NOW.cpp
+│       │   │       ├── ESP32_NOW.h
+│       │   │       ├── ESP32_NOW_Serial.cpp
+│       │   │       └── ESP32_NOW_Serial.h
+│       │   ├── ESP_SR
+│       │   │   ├── examples
+│       │   │   │   └── Basic
+│       │   │   │       ├── Basic.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   ├── src
+│       │   │   │   ├── ESP_SR.cpp
+│       │   │   │   ├── ESP_SR.h
+│       │   │   │   ├── esp32-hal-sr.c
+│       │   │   │   └── esp32-hal-sr.h
+│       │   │   └── tools
+│       │   │       └── gen_sr_commands.py
+│       │   ├── ESPmDNS
+│       │   │   ├── examples
+│       │   │   │   ├── mDNS-SD_Extended
+│       │   │   │   │   ├── ci.json
+│       │   │   │   │   └── mDNS-SD_Extended.ino
+│       │   │   │   └── mDNS_Web_Server
+│       │   │   │       ├── ci.json
+│       │   │   │       └── mDNS_Web_Server.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── ESPmDNS.cpp
+│       │   │       └── ESPmDNS.h
+│       │   ├── Ethernet
+│       │   │   ├── examples
+│       │   │   │   ├── ETH_LAN8720
+│       │   │   │   │   ├── ETH_LAN8720.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── ETH_TLK110
+│       │   │   │   │   ├── ETH_TLK110.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── ETH_W5500_Arduino_SPI
+│       │   │   │   │   └── ETH_W5500_Arduino_SPI.ino
+│       │   │   │   ├── ETH_W5500_IDF_SPI
+│       │   │   │   │   └── ETH_W5500_IDF_SPI.ino
+│       │   │   │   └── ETH_WIFI_BRIDGE
+│       │   │   │       ├── ETH_WIFI_BRIDGE.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── ETH.cpp
+│       │   │       └── ETH.h
+│       │   ├── FFat
+│       │   │   ├── examples
+│       │   │   │   ├── FFat_Test
+│       │   │   │   │   └── FFat_Test.ino
+│       │   │   │   └── FFat_time
+│       │   │   │       ├── FFat_time.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── FFat.cpp
+│       │   │       └── FFat.h
+│       │   ├── FS
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── FS.cpp
+│       │   │       ├── FS.h
+│       │   │       ├── FSImpl.h
+│       │   │       ├── vfs_api.cpp
+│       │   │       └── vfs_api.h
+│       │   ├── HTTPClient
+│       │   │   ├── examples
+│       │   │   │   ├── Authorization
+│       │   │   │   │   ├── Authorization.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── BasicHttpClient
+│       │   │   │   │   ├── BasicHttpClient.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── BasicHttpsClient
+│       │   │   │   │   ├── BasicHttpsClient.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── HTTPClientEnterprise
+│       │   │   │   │   ├── HTTPClientEnterprise.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── ReuseConnection
+│       │   │   │   │   ├── ReuseConnection.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   └── StreamHttpClient
+│       │   │   │       ├── StreamHttpClient.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── HTTPClient.cpp
+│       │   │       └── HTTPClient.h
+│       │   ├── HTTPUpdate
+│       │   │   ├── examples
+│       │   │   │   ├── httpUpdate
+│       │   │   │   │   ├── ci.json
+│       │   │   │   │   └── httpUpdate.ino
+│       │   │   │   ├── httpUpdateSPIFFS
+│       │   │   │   │   ├── ci.json
+│       │   │   │   │   └── httpUpdateSPIFFS.ino
+│       │   │   │   └── httpUpdateSecure
+│       │   │   │       ├── ci.json
+│       │   │   │       └── httpUpdateSecure.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── HTTPUpdate.cpp
+│       │   │       └── HTTPUpdate.h
+│       │   ├── HTTPUpdateServer
+│       │   │   ├── examples
+│       │   │   │   └── WebUpdater
+│       │   │   │       ├── WebUpdater.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       └── HTTPUpdateServer.h
+│       │   ├── Insights
+│       │   │   ├── examples
+│       │   │   │   ├── DiagnosticsSmokeTest
+│       │   │   │   │   ├── DiagnosticsSmokeTest.ino
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   └── ci.json
+│       │   │   │   └── MinimalDiagnostics
+│       │   │   │       ├── MinimalDiagnostics.ino
+│       │   │   │       ├── README.md
+│       │   │   │       └── ci.json
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── Insights.cpp
+│       │   │       └── Insights.h
+│       │   ├── IoTVertebrae
+│       │   │   ├── IoTVertebrae.cpp
+│       │   │   ├── IoTVertebrae.h
+│       │   │   ├── IoTVertebrae_can_lowlevel.cpp
+│       │   │   └── examples
+│       │   │       ├── AnalogFourChannels
+│       │   │       │   └── AnalogFourChannels.ino
+│       │   │       ├── BasicAnalog
+│       │   │       │   └── BasicAnalog.ino
+│       │   │       ├── BasicDigital
+│       │   │       │   └── BasicDigital.ino
+│       │   │       ├── FullDemo
+│       │   │       │   └── FullDemo.ino
+│       │   │       ├── Head02
+│       │   │       │   └── Head02.ino
+│       │   │       └── Head02Min
+│       │   │           └── Head02Min.ino
+│       │   ├── LittleFS
+│       │   │   ├── examples
+│       │   │   │   ├── LITTLEFS_PlatformIO
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── data
+│       │   │   │   │   │   ├── file1.txt
+│       │   │   │   │   │   └── testfolder
+│       │   │   │   │   │       └── test2.txt
+│       │   │   │   │   ├── include
+│       │   │   │   │   ├── lib
+│       │   │   │   │   ├── partitions_custom.csv
+│       │   │   │   │   ├── platformio.ini
+│       │   │   │   │   └── src
+│       │   │   │   │       └── main.cpp
+│       │   │   │   ├── LITTLEFS_test
+│       │   │   │   │   ├── LITTLEFS_test.ino
+│       │   │   │   │   └── partitions.csv
+│       │   │   │   └── LITTLEFS_time
+│       │   │   │       ├── LITTLEFS_time.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── LittleFS.cpp
+│       │   │       └── LittleFS.h
+│       │   ├── NetBIOS
+│       │   │   ├── examples
+│       │   │   │   └── ESP_NBNST
+│       │   │   │       ├── ESP_NBNST.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── NetBIOS.cpp
+│       │   │       └── NetBIOS.h
+│       │   ├── Network
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── Network.h
+│       │   │       ├── NetworkClient.cpp
+│       │   │       ├── NetworkClient.h
+│       │   │       ├── NetworkEvents.cpp
+│       │   │       ├── NetworkEvents.h
+│       │   │       ├── NetworkInterface.cpp
+│       │   │       ├── NetworkInterface.h
+│       │   │       ├── NetworkManager.cpp
+│       │   │       ├── NetworkManager.h
+│       │   │       ├── NetworkServer.cpp
+│       │   │       ├── NetworkServer.h
+│       │   │       ├── NetworkUdp.cpp
+│       │   │       └── NetworkUdp.h
+│       │   ├── NetworkClientSecure
+│       │   │   ├── README.md
+│       │   │   ├── examples
+│       │   │   │   ├── WiFiClientInsecure
+│       │   │   │   │   ├── WiFiClientInsecure.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiClientPSK
+│       │   │   │   │   ├── WiFiClientPSK.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiClientSecure
+│       │   │   │   │   ├── WiFiClientSecure.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiClientSecureEnterprise
+│       │   │   │   │   ├── WiFiClientSecureEnterprise.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiClientSecureProtocolUpgrade
+│       │   │   │   │   ├── WiFiClientSecureProtocolUpgrade.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiClientShowPeerCredentials
+│       │   │   │   │   ├── WiFiClientShowPeerCredentials.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   └── WiFiClientTrustOnFirstUse
+│       │   │   │       ├── WiFiClientTrustOnFirstUse.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── NetworkClientSecure.cpp
+│       │   │       ├── NetworkClientSecure.h
+│       │   │       ├── WiFiClientSecure.h
+│       │   │       ├── ssl_client.cpp
+│       │   │       └── ssl_client.h
+│       │   ├── OpenThread
+│       │   │   ├── README.md
+│       │   │   ├── examples
+│       │   │   │   ├── COAP
+│       │   │   │   │   ├── coap_lamp
+│       │   │   │   │   │   ├── ci.json
+│       │   │   │   │   │   └── coap_lamp.ino
+│       │   │   │   │   └── coap_switch
+│       │   │   │   │       ├── ci.json
+│       │   │   │   │       └── coap_switch.ino
+│       │   │   │   ├── SimpleCLI
+│       │   │   │   │   ├── SimpleCLI.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── SimpleNode
+│       │   │   │   │   ├── SimpleNode.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── SimpleThreadNetwork
+│       │   │   │   │   ├── ExtendedRouterNode
+│       │   │   │   │   │   ├── ExtendedRouterNode.ino
+│       │   │   │   │   │   └── ci.json
+│       │   │   │   │   ├── LeaderNode
+│       │   │   │   │   │   ├── LeaderNode.ino
+│       │   │   │   │   │   └── ci.json
+│       │   │   │   │   └── RouterNode
+│       │   │   │   │       ├── RouterNode.ino
+│       │   │   │   │       └── ci.json
+│       │   │   │   ├── ThreadScan
+│       │   │   │   │   ├── ThreadScan.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   └── onReceive
+│       │   │   │       ├── ci.json
+│       │   │   │       └── onReceive.ino
+│       │   │   ├── helper_functions.md
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── OThreadCLI.cpp
+│       │   │       ├── OThreadCLI.h
+│       │   │       ├── OThreadCLI_Util.cpp
+│       │   │       └── OThreadCLI_Util.h
+│       │   ├── PPP
+│       │   │   ├── examples
+│       │   │   │   ├── PPP_Basic
+│       │   │   │   │   ├── PPP_Basic.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   └── PPP_WIFI_BRIDGE
+│       │   │   │       ├── PPP_WIFI_BRIDGE.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── PPP.cpp
+│       │   │       ├── PPP.h
+│       │   │       └── ppp.c
+│       │   ├── Preferences
+│       │   │   ├── examples
+│       │   │   │   ├── Prefs2Struct
+│       │   │   │   │   └── Prefs2Struct.ino
+│       │   │   │   └── StartCounter
+│       │   │   │       └── StartCounter.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── Preferences.cpp
+│       │   │       └── Preferences.h
+│       │   ├── README.md
+│       │   ├── RainMaker
+│       │   │   ├── README.md
+│       │   │   ├── examples
+│       │   │   │   ├── README.md
+│       │   │   │   ├── RMakerCustom
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── RMakerCustom.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── RMakerCustomAirCooler
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── RMakerCustomAirCooler.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── RMakerSonoffDualR3
+│       │   │   │   │   ├── RMakerSonoffDualR3.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   └── RMakerSwitch
+│       │   │   │       ├── README.md
+│       │   │   │       ├── RMakerSwitch.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── AppInsights.cpp
+│       │   │       ├── AppInsights.h
+│       │   │       ├── RMaker.cpp
+│       │   │       ├── RMaker.h
+│       │   │       ├── RMakerDevice.cpp
+│       │   │       ├── RMakerDevice.h
+│       │   │       ├── RMakerNode.cpp
+│       │   │       ├── RMakerNode.h
+│       │   │       ├── RMakerParam.cpp
+│       │   │       ├── RMakerParam.h
+│       │   │       ├── RMakerQR.cpp
+│       │   │       ├── RMakerQR.h
+│       │   │       ├── RMakerType.cpp
+│       │   │       ├── RMakerType.h
+│       │   │       ├── RMakerUtils.cpp
+│       │   │       └── RMakerUtils.h
+│       │   ├── SD
+│       │   │   ├── README.md
+│       │   │   ├── examples
+│       │   │   │   ├── SD_Test
+│       │   │   │   │   └── SD_Test.ino
+│       │   │   │   └── SD_time
+│       │   │   │       ├── SD_time.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── SD.cpp
+│       │   │       ├── SD.h
+│       │   │       ├── sd_defines.h
+│       │   │       ├── sd_diskio.cpp
+│       │   │       ├── sd_diskio.h
+│       │   │       └── sd_diskio_crc.c
+│       │   ├── SD_MMC
+│       │   │   ├── README.md
+│       │   │   ├── examples
+│       │   │   │   ├── SD2USBMSC
+│       │   │   │   │   ├── SD2USBMSC.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── SDMMC_Test
+│       │   │   │   │   ├── SDMMC_Test.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   └── SDMMC_time
+│       │   │   │       ├── SDMMC_time.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── SD_MMC.cpp
+│       │   │       ├── SD_MMC.h
+│       │   │       └── sd_defines.h
+│       │   ├── SPI
+│       │   │   ├── examples
+│       │   │   │   └── SPI_Multiple_Buses
+│       │   │   │       ├── SPI_Multiple_Buses.ino
+│       │   │   │       ├── ci.json
+│       │   │   │       └── multiple_bus_output.PNG
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── SPI.cpp
+│       │   │       └── SPI.h
+│       │   ├── SPIFFS
+│       │   │   ├── examples
+│       │   │   │   ├── SPIFFS_Test
+│       │   │   │   │   └── SPIFFS_Test.ino
+│       │   │   │   └── SPIFFS_time
+│       │   │   │       ├── SPIFFS_time.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── SPIFFS.cpp
+│       │   │       └── SPIFFS.h
+│       │   ├── SimpleBLE
+│       │   │   ├── examples
+│       │   │   │   └── SimpleBleDevice
+│       │   │   │       ├── SimpleBleDevice.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── SimpleBLE.cpp
+│       │   │       └── SimpleBLE.h
+│       │   ├── TFLiteMicro
+│       │   │   ├── examples
+│       │   │   │   └── hello_world
+│       │   │   │       ├── README.md
+│       │   │   │       ├── constants.cpp
+│       │   │   │       ├── constants.h
+│       │   │   │       ├── hello_world.ino
+│       │   │   │       ├── model.cpp
+│       │   │   │       ├── model.h
+│       │   │   │       ├── output_handler.cpp
+│       │   │   │       └── output_handler.h
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── TFLIteMicro.h
+│       │   │       └── utility.h
+│       │   ├── Ticker
+│       │   │   ├── examples
+│       │   │   │   ├── Blinker
+│       │   │   │   │   └── Blinker.ino
+│       │   │   │   ├── TickerBasic
+│       │   │   │   │   └── TickerBasic.ino
+│       │   │   │   └── TickerParameter
+│       │   │   │       └── TickerParameter.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── Ticker.cpp
+│       │   │       └── Ticker.h
+│       │   ├── USB
+│       │   │   ├── examples
+│       │   │   │   ├── CompositeDevice
+│       │   │   │   │   ├── CompositeDevice.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── ConsumerControl
+│       │   │   │   │   ├── ConsumerControl.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── CustomHIDDevice
+│       │   │   │   │   ├── CustomHIDDevice.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── FirmwareMSC
+│       │   │   │   │   ├── FirmwareMSC.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── Gamepad
+│       │   │   │   │   ├── Gamepad.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── HIDVendor
+│       │   │   │   │   ├── HIDVendor.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── Keyboard
+│       │   │   │   │   ├── KeyboardLogout
+│       │   │   │   │   │   ├── KeyboardLogout.ino
+│       │   │   │   │   │   └── ci.json
+│       │   │   │   │   ├── KeyboardMessage
+│       │   │   │   │   │   ├── KeyboardMessage.ino
+│       │   │   │   │   │   └── ci.json
+│       │   │   │   │   ├── KeyboardReprogram
+│       │   │   │   │   │   ├── KeyboardReprogram.ino
+│       │   │   │   │   │   └── ci.json
+│       │   │   │   │   └── KeyboardSerial
+│       │   │   │   │       ├── KeyboardSerial.ino
+│       │   │   │   │       └── ci.json
+│       │   │   │   ├── KeyboardAndMouseControl
+│       │   │   │   │   ├── KeyboardAndMouseControl.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── MIDI
+│       │   │   │   │   ├── MidiController
+│       │   │   │   │   │   ├── MidiController.ino
+│       │   │   │   │   │   └── ci.json
+│       │   │   │   │   ├── MidiInterface
+│       │   │   │   │   │   ├── MidiInterface.ino
+│       │   │   │   │   │   └── ci.json
+│       │   │   │   │   ├── MidiMusicBox
+│       │   │   │   │   │   ├── MidiMusicBox.ino
+│       │   │   │   │   │   └── ci.json
+│       │   │   │   │   └── ReceiveMidi
+│       │   │   │   │       ├── ReceiveMidi.ino
+│       │   │   │   │       └── ci.json
+│       │   │   │   ├── Mouse
+│       │   │   │   │   └── ButtonMouseControl
+│       │   │   │   │       ├── ButtonMouseControl.ino
+│       │   │   │   │       └── ci.json
+│       │   │   │   ├── SystemControl
+│       │   │   │   │   ├── SystemControl.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── USBMSC
+│       │   │   │   │   ├── USBMSC.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── USBSerial
+│       │   │   │   │   ├── USBSerial.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   └── USBVendor
+│       │   │   │       ├── USBVendor.ino
+│       │   │   │       ├── ci.json
+│       │   │   │       └── index.html
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── USBHID.cpp
+│       │   │       ├── USBHID.h
+│       │   │       ├── USBHIDConsumerControl.cpp
+│       │   │       ├── USBHIDConsumerControl.h
+│       │   │       ├── USBHIDGamepad.cpp
+│       │   │       ├── USBHIDGamepad.h
+│       │   │       ├── USBHIDKeyboard.cpp
+│       │   │       ├── USBHIDKeyboard.h
+│       │   │       ├── USBHIDMouse.cpp
+│       │   │       ├── USBHIDMouse.h
+│       │   │       ├── USBHIDSystemControl.cpp
+│       │   │       ├── USBHIDSystemControl.h
+│       │   │       ├── USBHIDVendor.cpp
+│       │   │       ├── USBHIDVendor.h
+│       │   │       ├── USBMIDI.cpp
+│       │   │       ├── USBMIDI.h
+│       │   │       ├── USBVendor.cpp
+│       │   │       └── USBVendor.h
+│       │   ├── Update
+│       │   │   ├── examples
+│       │   │   │   ├── AWS_S3_OTA_Update
+│       │   │   │   │   ├── AWS_S3_OTA_Update.ino
+│       │   │   │   │   ├── StartCounter.ino.bin
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── HTTPS_OTA_Update
+│       │   │   │   │   ├── HTTPS_OTA_Update.ino
+│       │   │   │   │   ├── Readme.md
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── HTTP_Client_AES_OTA_Update
+│       │   │   │   │   ├── HTTP_Client_AES_OTA_Update.ino
+│       │   │   │   │   ├── ci.json
+│       │   │   │   │   └── updater.php
+│       │   │   │   ├── HTTP_Server_AES_OTA_Update
+│       │   │   │   │   ├── HTTP_Server_AES_OTA_Update.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── OTAWebUpdater
+│       │   │   │   │   ├── OTAWebUpdater.ino
+│       │   │   │   │   ├── ci.json
+│       │   │   │   │   └── html.h
+│       │   │   │   └── SD_Update
+│       │   │   │       └── SD_Update.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── HttpsOTAUpdate.cpp
+│       │   │       ├── HttpsOTAUpdate.h
+│       │   │       ├── Update.h
+│       │   │       └── Updater.cpp
+│       │   ├── WebServer
+│       │   │   ├── examples
+│       │   │   │   ├── AdvancedWebServer
+│       │   │   │   │   ├── AdvancedWebServer.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── FSBrowser
+│       │   │   │   │   ├── FSBrowser.ino
+│       │   │   │   │   ├── ci.json
+│       │   │   │   │   └── data
+│       │   │   │   │       ├── edit.htm.gz
+│       │   │   │   │       ├── favicon.ico
+│       │   │   │   │       ├── graphs.js.gz
+│       │   │   │   │       └── index.htm
+│       │   │   │   ├── Filters
+│       │   │   │   │   ├── Filters.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── HelloServer
+│       │   │   │   │   ├── HelloServer.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── HttpAdvancedAuth
+│       │   │   │   │   ├── HttpAdvancedAuth.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── HttpAuthCallback
+│       │   │   │   │   ├── HttpAuthCallback.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── HttpAuthCallbackInline
+│       │   │   │   │   ├── HttpAuthCallbackInline.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── HttpBasicAuth
+│       │   │   │   │   ├── HttpBasicAuth.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── HttpBasicAuthSHA1
+│       │   │   │   │   ├── HttpBasicAuthSHA1.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── HttpBasicAuthSHA1orBearerToken
+│       │   │   │   │   ├── HttpBasicAuthSHA1orBearerToken.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── MultiHomedServers
+│       │   │   │   │   ├── MultiHomedServers.ino
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── PathArgServer
+│       │   │   │   │   ├── PathArgServer.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── SDWebServer
+│       │   │   │   │   ├── SDWebServer.ino
+│       │   │   │   │   ├── SdRoot
+│       │   │   │   │   │   ├── edit
+│       │   │   │   │   │   │   └── index.htm
+│       │   │   │   │   │   ├── index.htm
+│       │   │   │   │   │   └── pins.png
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── SimpleAuthentification
+│       │   │   │   │   ├── SimpleAuthentification.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── UploadHugeFile
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── UploadHugeFile.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WebServer
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── WebServer.ino
+│       │   │   │   │   ├── builtinfiles.h
+│       │   │   │   │   ├── ci.json
+│       │   │   │   │   ├── data
+│       │   │   │   │   │   ├── files.htm
+│       │   │   │   │   │   ├── index.htm
+│       │   │   │   │   │   └── style.css
+│       │   │   │   │   └── secrets.h
+│       │   │   │   └── WebUpdate
+│       │   │   │       ├── WebUpdate.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── HTTP_Method.h
+│       │   │       ├── Parsing.cpp
+│       │   │       ├── Uri.h
+│       │   │       ├── WebServer.cpp
+│       │   │       ├── WebServer.h
+│       │   │       ├── detail
+│       │   │       │   ├── RequestHandler.h
+│       │   │       │   ├── RequestHandlersImpl.h
+│       │   │       │   ├── mimetable.cpp
+│       │   │       │   └── mimetable.h
+│       │   │       └── uri
+│       │   │           ├── UriBraces.h
+│       │   │           ├── UriGlob.h
+│       │   │           └── UriRegex.h
+│       │   ├── WiFi
+│       │   │   ├── examples
+│       │   │   │   ├── FTM
+│       │   │   │   │   ├── FTM_Initiator
+│       │   │   │   │   │   ├── FTM_Initiator.ino
+│       │   │   │   │   │   ├── README.md
+│       │   │   │   │   │   └── ci.json
+│       │   │   │   │   └── FTM_Responder
+│       │   │   │   │       ├── FTM_Responder.ino
+│       │   │   │   │       ├── README.md
+│       │   │   │   │       └── ci.json
+│       │   │   │   ├── SimpleWiFiServer
+│       │   │   │   │   ├── SimpleWiFiServer.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WPS
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── WPS.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiAccessPoint
+│       │   │   │   │   ├── WiFiAccessPoint.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiBlueToothSwitch
+│       │   │   │   │   ├── WiFiBlueToothSwitch.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiClient
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── WiFiClient.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiClientBasic
+│       │   │   │   │   ├── WiFiClientBasic.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiClientConnect
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── WiFiClientConnect.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiClientEnterprise
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── WiFiClientEnterprise.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiClientEvents
+│       │   │   │   │   ├── WiFiClientEvents.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiClientStaticIP
+│       │   │   │   │   ├── WiFiClientStaticIP.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiExtender
+│       │   │   │   │   ├── WiFiExtender.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiIPv6
+│       │   │   │   │   ├── WiFiIPv6.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiMulti
+│       │   │   │   │   ├── WiFiMulti.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiMultiAdvanced
+│       │   │   │   │   ├── WiFiMultiAdvanced.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiScan
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── WiFiScan.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiScanAsync
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── WiFiScanAsync.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiScanDualAntenna
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── WiFiScanDualAntenna.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiScanTime
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── WiFiScanTime.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiSmartConfig
+│       │   │   │   │   ├── WiFiSmartConfig.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WiFiTelnetToSerial
+│       │   │   │   │   ├── WiFiTelnetToSerial.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   └── WiFiUDPClient
+│       │   │   │       ├── WiFiUDPClient.ino
+│       │   │   │       ├── ci.json
+│       │   │   │       ├── udp_server.py
+│       │   │   │       └── udp_server.rb
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── AP.cpp
+│       │   │       ├── STA.cpp
+│       │   │       ├── WiFi.cpp
+│       │   │       ├── WiFi.h
+│       │   │       ├── WiFiAP.cpp
+│       │   │       ├── WiFiAP.h
+│       │   │       ├── WiFiClient.h
+│       │   │       ├── WiFiGeneric.cpp
+│       │   │       ├── WiFiGeneric.h
+│       │   │       ├── WiFiMulti.cpp
+│       │   │       ├── WiFiMulti.h
+│       │   │       ├── WiFiSTA.cpp
+│       │   │       ├── WiFiSTA.h
+│       │   │       ├── WiFiScan.cpp
+│       │   │       ├── WiFiScan.h
+│       │   │       ├── WiFiServer.h
+│       │   │       ├── WiFiType.h
+│       │   │       └── WiFiUdp.h
+│       │   ├── WiFiProv
+│       │   │   ├── examples
+│       │   │   │   └── WiFiProv
+│       │   │   │       ├── README.md
+│       │   │   │       ├── WiFiProv.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── WiFiProv.cpp
+│       │   │       └── WiFiProv.h
+│       │   ├── Wire
+│       │   │   ├── examples
+│       │   │   │   ├── WireMaster
+│       │   │   │   │   ├── WireMaster.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   ├── WireScan
+│       │   │   │   │   ├── WireScan.ino
+│       │   │   │   │   └── ci.json
+│       │   │   │   └── WireSlave
+│       │   │   │       ├── WireSlave.ino
+│       │   │   │       └── ci.json
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── Wire.cpp
+│       │   │       └── Wire.h
+│       │   └── Zigbee
+│       │       ├── examples
+│       │       │   ├── Zigbee_Color_Dimmable_Light
+│       │       │   │   ├── README.md
+│       │       │   │   ├── Zigbee_Color_Dimmable_Light.ino
+│       │       │   │   └── ci.json
+│       │       │   ├── Zigbee_Color_Dimmer_Switch
+│       │       │   │   ├── README.md
+│       │       │   │   ├── Zigbee_Color_Dimmer_Switch.ino
+│       │       │   │   └── ci.json
+│       │       │   ├── Zigbee_On_Off_Light
+│       │       │   │   ├── README.md
+│       │       │   │   ├── Zigbee_On_Off_Light.ino
+│       │       │   │   └── ci.json
+│       │       │   ├── Zigbee_On_Off_Switch
+│       │       │   │   ├── README.md
+│       │       │   │   ├── Zigbee_On_Off_Switch.ino
+│       │       │   │   └── ci.json
+│       │       │   ├── Zigbee_Scan_Networks
+│       │       │   │   ├── README.md
+│       │       │   │   ├── Zigbee_Scan_Networks.ino
+│       │       │   │   └── ci.json
+│       │       │   ├── Zigbee_Temperature_Sensor
+│       │       │   │   ├── README.md
+│       │       │   │   ├── Zigbee_Temperature_Sensor.ino
+│       │       │   │   └── ci.json
+│       │       │   └── Zigbee_Thermostat
+│       │       │       ├── README.md
+│       │       │       ├── Zigbee_Thermostat.ino
+│       │       │       └── ci.json
+│       │       ├── keywords.txt
+│       │       ├── library.properties
+│       │       └── src
+│       │           ├── ZigbeeCore.cpp
+│       │           ├── ZigbeeCore.h
+│       │           ├── ZigbeeEP.cpp
+│       │           ├── ZigbeeEP.h
+│       │           ├── ZigbeeHandlers.cpp
+│       │           └── ep
+│       │               ├── ZigbeeColorDimmableLight.cpp
+│       │               ├── ZigbeeColorDimmableLight.h
+│       │               ├── ZigbeeColorDimmerSwitch.cpp
+│       │               ├── ZigbeeColorDimmerSwitch.h
+│       │               ├── ZigbeeLight.cpp
+│       │               ├── ZigbeeLight.h
+│       │               ├── ZigbeeSwitch.cpp
+│       │               ├── ZigbeeSwitch.h
+│       │               ├── ZigbeeTempSensor.cpp
+│       │               ├── ZigbeeTempSensor.h
+│       │               ├── ZigbeeThermostat.cpp
+│       │               └── ZigbeeThermostat.h
+│       ├── platform.txt
+│       ├── tools
+│       │   ├── espota.exe
+│       │   ├── espota.py
+│       │   ├── gen_esp32part.exe
+│       │   ├── gen_esp32part.py
+│       │   ├── gen_insights_package.exe
+│       │   ├── gen_insights_package.py
+│       │   ├── partitions
+│       │   │   ├── app3M_fat9M_16MB.csv
+│       │   │   ├── app3M_fat9M_fact512k_16MB.csv
+│       │   │   ├── app3M_spiffs9M_fact512k_16MB.csv
+│       │   │   ├── bare_minimum_2MB.csv
+│       │   │   ├── boot_app0.bin
+│       │   │   ├── default.bin
+│       │   │   ├── default.csv
+│       │   │   ├── default_16MB.csv
+│       │   │   ├── default_8MB.csv
+│       │   │   ├── default_ffat.csv
+│       │   │   ├── default_ffat_8MB.csv
+│       │   │   ├── esp_sr_16.csv
+│       │   │   ├── ffat.csv
+│       │   │   ├── huge_app.csv
+│       │   │   ├── large_fat_32MB.csv
+│       │   │   ├── large_ffat_8MB.csv
+│       │   │   ├── large_littlefs_32MB.csv
+│       │   │   ├── large_spiffs_16MB.csv
+│       │   │   ├── large_spiffs_8MB.csv
+│       │   │   ├── m5stack_partitions_16MB_factory_4_apps.csv
+│       │   │   ├── m5stack_partitions_16MB_factory_6_apps.csv
+│       │   │   ├── max_app_4MB.csv
+│       │   │   ├── max_app_8MB.csv
+│       │   │   ├── min_spiffs.csv
+│       │   │   ├── minimal.csv
+│       │   │   ├── no_fs.csv
+│       │   │   ├── no_ota.csv
+│       │   │   ├── noota_3g.csv
+│       │   │   ├── noota_3gffat.csv
+│       │   │   ├── noota_ffat.csv
+│       │   │   ├── ota_nofs_4MB.csv
+│       │   │   ├── rainmaker.csv
+│       │   │   ├── rainmaker_4MB_no_ota.csv
+│       │   │   ├── rainmaker_8MB.csv
+│       │   │   ├── tinyuf2-partitions-16MB-noota.csv
+│       │   │   ├── tinyuf2-partitions-16MB.csv
+│       │   │   ├── tinyuf2-partitions-4MB-noota.csv
+│       │   │   ├── tinyuf2-partitions-4MB.csv
+│       │   │   ├── tinyuf2-partitions-8MB-noota.csv
+│       │   │   ├── tinyuf2-partitions-8MB.csv
+│       │   │   ├── zigbee.csv
+│       │   │   └── zigbee_zczr.csv
+│       │   └── platformio-build.py
+│       └── variants
+│           ├── iot_vertebrae
+│           │   └── pins_arduino.h
+│           └── iot_vertebrae_legacy
+│               ├── bootloader.bin
+│               └── pins_arduino.h
+├── board-src-legacy
+│   └── iot-vertebrae-legacy
+│       ├── boards.txt
+│       ├── cores
+│       │   └── esp32
+│       │       ├── Arduino.h
+│       │       ├── Client.h
+│       │       ├── Esp.cpp
+│       │       ├── Esp.h
+│       │       ├── FirmwareMSC.cpp
+│       │       ├── FirmwareMSC.h
+│       │       ├── FunctionalInterrupt.cpp
+│       │       ├── FunctionalInterrupt.h
+│       │       ├── HEXBuilder.cpp
+│       │       ├── HEXBuilder.h
+│       │       ├── HWCDC.cpp
+│       │       ├── HWCDC.h
+│       │       ├── HardwareI2C.h
+│       │       ├── HardwareSerial.cpp
+│       │       ├── HardwareSerial.h
+│       │       ├── HashBuilder.h
+│       │       ├── IPAddress.cpp
+│       │       ├── IPAddress.h
+│       │       ├── IPv6Address.cpp
+│       │       ├── IPv6Address.h
+│       │       ├── MD5Builder.cpp
+│       │       ├── MD5Builder.h
+│       │       ├── MacAddress.cpp
+│       │       ├── MacAddress.h
+│       │       ├── Print.cpp
+│       │       ├── Print.h
+│       │       ├── Printable.h
+│       │       ├── SHA1Builder.cpp
+│       │       ├── SHA1Builder.h
+│       │       ├── Server.h
+│       │       ├── Stream.cpp
+│       │       ├── Stream.h
+│       │       ├── StreamString.cpp
+│       │       ├── StreamString.h
+│       │       ├── Tone.cpp
+│       │       ├── USB.cpp
+│       │       ├── USB.h
+│       │       ├── USBCDC.cpp
+│       │       ├── USBCDC.h
+│       │       ├── USBMSC.cpp
+│       │       ├── USBMSC.h
+│       │       ├── Udp.h
+│       │       ├── WCharacter.h
+│       │       ├── WMath.cpp
+│       │       ├── WString.cpp
+│       │       ├── WString.h
+│       │       ├── apps
+│       │       │   └── sntp
+│       │       │       └── sntp.h
+│       │       ├── base64.cpp
+│       │       ├── base64.h
+│       │       ├── binary.h
+│       │       ├── cbuf.cpp
+│       │       ├── cbuf.h
+│       │       ├── core_version.h
+│       │       ├── esp32-hal-adc.c
+│       │       ├── esp32-hal-adc.h
+│       │       ├── esp32-hal-bt.c
+│       │       ├── esp32-hal-bt.h
+│       │       ├── esp32-hal-cpu.c
+│       │       ├── esp32-hal-cpu.h
+│       │       ├── esp32-hal-dac.c
+│       │       ├── esp32-hal-dac.h
+│       │       ├── esp32-hal-gpio.c
+│       │       ├── esp32-hal-gpio.h
+│       │       ├── esp32-hal-i2c-slave.c
+│       │       ├── esp32-hal-i2c-slave.h
+│       │       ├── esp32-hal-i2c.c
+│       │       ├── esp32-hal-i2c.h
+│       │       ├── esp32-hal-ledc.c
+│       │       ├── esp32-hal-ledc.h
+│       │       ├── esp32-hal-log.h
+│       │       ├── esp32-hal-matrix.c
+│       │       ├── esp32-hal-matrix.h
+│       │       ├── esp32-hal-misc.c
+│       │       ├── esp32-hal-periman.c
+│       │       ├── esp32-hal-periman.h
+│       │       ├── esp32-hal-psram.c
+│       │       ├── esp32-hal-psram.h
+│       │       ├── esp32-hal-rgb-led.c
+│       │       ├── esp32-hal-rgb-led.h
+│       │       ├── esp32-hal-rmt.c
+│       │       ├── esp32-hal-rmt.h
+│       │       ├── esp32-hal-sigmadelta.c
+│       │       ├── esp32-hal-sigmadelta.h
+│       │       ├── esp32-hal-spi.c
+│       │       ├── esp32-hal-spi.h
+│       │       ├── esp32-hal-time.c
+│       │       ├── esp32-hal-timer.c
+│       │       ├── esp32-hal-timer.h
+│       │       ├── esp32-hal-tinyusb.c
+│       │       ├── esp32-hal-tinyusb.h
+│       │       ├── esp32-hal-touch.c
+│       │       ├── esp32-hal-touch.h
+│       │       ├── esp32-hal-uart.c
+│       │       ├── esp32-hal-uart.h
+│       │       ├── esp32-hal.h
+│       │       ├── esp8266-compat.h
+│       │       ├── esp_arduino_version.h
+│       │       ├── extra_attr.h
+│       │       ├── firmware_msc_fat.c
+│       │       ├── firmware_msc_fat.h
+│       │       ├── io_pin_remap.h
+│       │       ├── libb64
+│       │       │   ├── AUTHORS
+│       │       │   ├── LICENSE
+│       │       │   ├── cdecode.c
+│       │       │   ├── cdecode.h
+│       │       │   ├── cencode.c
+│       │       │   └── cencode.h
+│       │       ├── main.cpp
+│       │       ├── pgmspace.h
+│       │       ├── stdlib_noniso.c
+│       │       ├── stdlib_noniso.h
+│       │       ├── wiring_private.h
+│       │       ├── wiring_pulse.c
+│       │       └── wiring_shift.c
+│       ├── libraries
+│       │   ├── ArduinoOTA
+│       │   │   ├── examples
+│       │   │   │   ├── BasicOTA
+│       │   │   │   │   └── BasicOTA.ino
+│       │   │   │   └── OTAWebUpdater
+│       │   │   │       └── OTAWebUpdater.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── ArduinoOTA.cpp
+│       │   │       └── ArduinoOTA.h
+│       │   ├── AsyncUDP
+│       │   │   ├── examples
+│       │   │   │   ├── AsyncUDPClient
+│       │   │   │   │   └── AsyncUDPClient.ino
+│       │   │   │   ├── AsyncUDPMulticastServer
+│       │   │   │   │   └── AsyncUDPMulticastServer.ino
+│       │   │   │   └── AsyncUDPServer
+│       │   │   │       └── AsyncUDPServer.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── AsyncUDP.cpp
+│       │   │       └── AsyncUDP.h
+│       │   ├── BLE
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── examples
+│       │   │   │   ├── BLE5_extended_scan
+│       │   │   │   │   └── BLE5_extended_scan.ino
+│       │   │   │   ├── BLE5_multi_advertising
+│       │   │   │   │   └── BLE5_multi_advertising.ino
+│       │   │   │   ├── BLE5_periodic_advertising
+│       │   │   │   │   └── BLE5_periodic_advertising.ino
+│       │   │   │   ├── BLE5_periodic_sync
+│       │   │   │   │   └── BLE5_periodic_sync.ino
+│       │   │   │   ├── BLE_Beacon_Scanner
+│       │   │   │   │   ├── BLE_Beacon_Scanner.ino
+│       │   │   │   │   └── BLE_Beacon_Scanner.md
+│       │   │   │   ├── BLE_EddystoneTLM_Beacon
+│       │   │   │   │   ├── BLE_EddystoneTLM_Beacon.ino
+│       │   │   │   │   └── BLE_EddystoneTLM_Beacon.md
+│       │   │   │   ├── BLE_EddystoneURL_Beacon
+│       │   │   │   │   ├── BLE_EddystoneURL_Beacon.ino
+│       │   │   │   │   └── BLE_EddystoneURL_Beacon.md
+│       │   │   │   ├── BLE_client
+│       │   │   │   │   └── BLE_client.ino
+│       │   │   │   ├── BLE_iBeacon
+│       │   │   │   │   └── BLE_iBeacon.ino
+│       │   │   │   ├── BLE_notify
+│       │   │   │   │   └── BLE_notify.ino
+│       │   │   │   ├── BLE_scan
+│       │   │   │   │   └── BLE_scan.ino
+│       │   │   │   ├── BLE_server
+│       │   │   │   │   └── BLE_server.ino
+│       │   │   │   ├── BLE_server_multiconnect
+│       │   │   │   │   └── BLE_server_multiconnect.ino
+│       │   │   │   ├── BLE_uart
+│       │   │   │   │   └── BLE_uart.ino
+│       │   │   │   └── BLE_write
+│       │   │   │       └── BLE_write.ino
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── BLE2902.cpp
+│       │   │       ├── BLE2902.h
+│       │   │       ├── BLE2904.cpp
+│       │   │       ├── BLE2904.h
+│       │   │       ├── BLEAddress.cpp
+│       │   │       ├── BLEAddress.h
+│       │   │       ├── BLEAdvertisedDevice.cpp
+│       │   │       ├── BLEAdvertisedDevice.h
+│       │   │       ├── BLEAdvertising.cpp
+│       │   │       ├── BLEAdvertising.h
+│       │   │       ├── BLEBeacon.cpp
+│       │   │       ├── BLEBeacon.h
+│       │   │       ├── BLECharacteristic.cpp
+│       │   │       ├── BLECharacteristic.h
+│       │   │       ├── BLECharacteristicMap.cpp
+│       │   │       ├── BLEClient.cpp
+│       │   │       ├── BLEClient.h
+│       │   │       ├── BLEDescriptor.cpp
+│       │   │       ├── BLEDescriptor.h
+│       │   │       ├── BLEDescriptorMap.cpp
+│       │   │       ├── BLEDevice.cpp
+│       │   │       ├── BLEDevice.h
+│       │   │       ├── BLEEddystoneTLM.cpp
+│       │   │       ├── BLEEddystoneTLM.h
+│       │   │       ├── BLEEddystoneURL.cpp
+│       │   │       ├── BLEEddystoneURL.h
+│       │   │       ├── BLEExceptions.cpp
+│       │   │       ├── BLEExceptions.h
+│       │   │       ├── BLEHIDDevice.cpp
+│       │   │       ├── BLEHIDDevice.h
+│       │   │       ├── BLERemoteCharacteristic.cpp
+│       │   │       ├── BLERemoteCharacteristic.h
+│       │   │       ├── BLERemoteDescriptor.cpp
+│       │   │       ├── BLERemoteDescriptor.h
+│       │   │       ├── BLERemoteService.cpp
+│       │   │       ├── BLERemoteService.h
+│       │   │       ├── BLEScan.cpp
+│       │   │       ├── BLEScan.h
+│       │   │       ├── BLESecurity.cpp
+│       │   │       ├── BLESecurity.h
+│       │   │       ├── BLEServer.cpp
+│       │   │       ├── BLEServer.h
+│       │   │       ├── BLEService.cpp
+│       │   │       ├── BLEService.h
+│       │   │       ├── BLEServiceMap.cpp
+│       │   │       ├── BLEUUID.cpp
+│       │   │       ├── BLEUUID.h
+│       │   │       ├── BLEUtils.cpp
+│       │   │       ├── BLEUtils.h
+│       │   │       ├── BLEValue.cpp
+│       │   │       ├── BLEValue.h
+│       │   │       ├── FreeRTOS.cpp
+│       │   │       ├── GeneralUtils.cpp
+│       │   │       ├── GeneralUtils.h
+│       │   │       ├── HIDKeyboardTypes.h
+│       │   │       ├── HIDTypes.h
+│       │   │       └── RTOS.h
+│       │   ├── BluetoothSerial
+│       │   │   ├── README.md
+│       │   │   ├── examples
+│       │   │   │   ├── DiscoverConnect
+│       │   │   │   │   └── DiscoverConnect.ino
+│       │   │   │   ├── GetLocalMAC
+│       │   │   │   │   └── GetLocalMAC.ino
+│       │   │   │   ├── SerialToSerialBT
+│       │   │   │   │   └── SerialToSerialBT.ino
+│       │   │   │   ├── SerialToSerialBTM
+│       │   │   │   │   └── SerialToSerialBTM.ino
+│       │   │   │   ├── SerialToSerialBT_SSP_pairing
+│       │   │   │   │   └── SerialToSerialBT_SSP_pairing.ino
+│       │   │   │   ├── bt_classic_device_discovery
+│       │   │   │   │   └── bt_classic_device_discovery.ino
+│       │   │   │   └── bt_remove_paired_devices
+│       │   │   │       └── bt_remove_paired_devices.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── BTAddress.cpp
+│       │   │       ├── BTAddress.h
+│       │   │       ├── BTAdvertisedDevice.h
+│       │   │       ├── BTAdvertisedDeviceSet.cpp
+│       │   │       ├── BTScan.h
+│       │   │       ├── BTScanResultsSet.cpp
+│       │   │       ├── BluetoothSerial.cpp
+│       │   │       └── BluetoothSerial.h
+│       │   ├── DNSServer
+│       │   │   ├── examples
+│       │   │   │   └── CaptivePortal
+│       │   │   │       └── CaptivePortal.ino
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── DNSServer.cpp
+│       │   │       └── DNSServer.h
+│       │   ├── EEPROM
+│       │   │   ├── README.md
+│       │   │   ├── examples
+│       │   │   │   ├── eeprom_class
+│       │   │   │   │   └── eeprom_class.ino
+│       │   │   │   ├── eeprom_extra
+│       │   │   │   │   └── eeprom_extra.ino
+│       │   │   │   └── eeprom_write
+│       │   │   │       └── eeprom_write.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── EEPROM.cpp
+│       │   │       └── EEPROM.h
+│       │   ├── ESP32
+│       │   │   ├── examples
+│       │   │   │   ├── AnalogOut
+│       │   │   │   │   ├── LEDCSoftwareFade
+│       │   │   │   │   │   └── LEDCSoftwareFade.ino
+│       │   │   │   │   ├── SigmaDelta
+│       │   │   │   │   │   └── SigmaDelta.ino
+│       │   │   │   │   ├── ledcFrequency
+│       │   │   │   │   │   └── ledcFrequency.ino
+│       │   │   │   │   └── ledcWrite_RGB
+│       │   │   │   │       └── ledcWrite_RGB.ino
+│       │   │   │   ├── AnalogRead
+│       │   │   │   │   └── AnalogRead.ino
+│       │   │   │   ├── ArduinoStackSize
+│       │   │   │   │   └── ArduinoStackSize.ino
+│       │   │   │   ├── CI
+│       │   │   │   │   └── CIBoardsTest
+│       │   │   │   │       └── CIBoardsTest.ino
+│       │   │   │   ├── Camera
+│       │   │   │   │   └── CameraWebServer
+│       │   │   │   │       ├── CameraWebServer.ino
+│       │   │   │   │       ├── app_httpd.cpp
+│       │   │   │   │       ├── camera_index.h
+│       │   │   │   │       ├── camera_pins.h
+│       │   │   │   │       └── partitions.csv
+│       │   │   │   ├── ChipID
+│       │   │   │   │   └── GetChipID
+│       │   │   │   │       └── GetChipID.ino
+│       │   │   │   ├── DeepSleep
+│       │   │   │   │   ├── ExternalWakeUp
+│       │   │   │   │   │   └── ExternalWakeUp.ino
+│       │   │   │   │   ├── SmoothBlink_ULP_Code
+│       │   │   │   │   │   └── SmoothBlink_ULP_Code.ino
+│       │   │   │   │   ├── TimerWakeUp
+│       │   │   │   │   │   └── TimerWakeUp.ino
+│       │   │   │   │   └── TouchWakeUp
+│       │   │   │   │       └── TouchWakeUp.ino
+│       │   │   │   ├── ESPNow
+│       │   │   │   │   ├── ESPNow_Basic_Master
+│       │   │   │   │   │   └── ESPNow_Basic_Master.ino
+│       │   │   │   │   ├── ESPNow_Basic_Slave
+│       │   │   │   │   │   └── ESPNow_Basic_Slave.ino
+│       │   │   │   │   ├── ESPNow_MultiSlave_Master
+│       │   │   │   │   │   └── ESPNow_MultiSlave_Master.ino
+│       │   │   │   │   └── ESPNow_MultiSlave_Slave
+│       │   │   │   │       └── ESPNow_MultiSlave_Slave.ino
+│       │   │   │   ├── FreeRTOS
+│       │   │   │   │   ├── BasicMultiThreading
+│       │   │   │   │   │   ├── BasicMultiThreading.ino
+│       │   │   │   │   │   └── README.md
+│       │   │   │   │   ├── Mutex
+│       │   │   │   │   │   ├── Mutex.ino
+│       │   │   │   │   │   └── README.md
+│       │   │   │   │   ├── Queue
+│       │   │   │   │   │   ├── Queue.ino
+│       │   │   │   │   │   └── README.md
+│       │   │   │   │   └── Semaphore
+│       │   │   │   │       ├── README.md
+│       │   │   │   │       └── Semaphore.ino
+│       │   │   │   ├── GPIO
+│       │   │   │   │   ├── BlinkRGB
+│       │   │   │   │   │   └── BlinkRGB.ino
+│       │   │   │   │   ├── FunctionalInterrupt
+│       │   │   │   │   │   └── FunctionalInterrupt.ino
+│       │   │   │   │   ├── FunctionalInterruptStruct
+│       │   │   │   │   │   └── FunctionalInterruptStruct.ino
+│       │   │   │   │   └── GPIOInterrupt
+│       │   │   │   │       └── GPIOInterrupt.ino
+│       │   │   │   ├── HWCDC_Events
+│       │   │   │   │   └── HWCDC_Events.ino
+│       │   │   │   ├── HallSensor
+│       │   │   │   │   └── HallSensor.ino
+│       │   │   │   ├── I2S
+│       │   │   │   │   └── HiFreq_ADC
+│       │   │   │   │       └── HiFreq_ADC.ino
+│       │   │   │   ├── RMT
+│       │   │   │   │   ├── RMTCallback
+│       │   │   │   │   │   └── RMTCallback.ino
+│       │   │   │   │   ├── RMTLoopback
+│       │   │   │   │   │   └── RMTLoopback.ino
+│       │   │   │   │   ├── RMTReadXJT
+│       │   │   │   │   │   └── RMTReadXJT.ino
+│       │   │   │   │   └── RMTWriteNeoPixel
+│       │   │   │   │       └── RMTWriteNeoPixel.ino
+│       │   │   │   ├── ResetReason
+│       │   │   │   │   └── ResetReason.ino
+│       │   │   │   ├── Serial
+│       │   │   │   │   ├── OnReceiveError_BREAK_Demo
+│       │   │   │   │   │   └── OnReceiveError_BREAK_Demo.ino
+│       │   │   │   │   ├── OnReceive_Demo
+│       │   │   │   │   │   └── OnReceive_Demo.ino
+│       │   │   │   │   ├── RxFIFOFull_Demo
+│       │   │   │   │   │   └── RxFIFOFull_Demo.ino
+│       │   │   │   │   ├── RxTimeout_Demo
+│       │   │   │   │   │   └── RxTimeout_Demo.ino
+│       │   │   │   │   ├── Serial_All_CPU_Freqs
+│       │   │   │   │   │   └── Serial_All_CPU_Freqs.ino
+│       │   │   │   │   └── Serial_STD_Func_OnReceive
+│       │   │   │   │       └── Serial_STD_Func_OnReceive.ino
+│       │   │   │   ├── TWAI
+│       │   │   │   │   ├── TWAIreceive
+│       │   │   │   │   │   └── TWAIreceive.ino
+│       │   │   │   │   └── TWAItransmit
+│       │   │   │   │       └── TWAItransmit.ino
+│       │   │   │   ├── Template
+│       │   │   │   │   └── ExampleTemplate
+│       │   │   │   │       ├── ExampleTemplate.ino
+│       │   │   │   │       └── README.md
+│       │   │   │   ├── Time
+│       │   │   │   │   └── SimpleTime
+│       │   │   │   │       └── SimpleTime.ino
+│       │   │   │   ├── Timer
+│       │   │   │   │   ├── RepeatTimer
+│       │   │   │   │   │   └── RepeatTimer.ino
+│       │   │   │   │   └── WatchdogTimer
+│       │   │   │   │       └── WatchdogTimer.ino
+│       │   │   │   └── Touch
+│       │   │   │       ├── TouchButton
+│       │   │   │       │   └── TouchButton.ino
+│       │   │   │       ├── TouchButtonV2
+│       │   │   │       │   └── TouchButtonV2.ino
+│       │   │   │       ├── TouchInterrupt
+│       │   │   │       │   └── TouchInterrupt.ino
+│       │   │   │       └── TouchRead
+│       │   │   │           └── TouchRead.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       └── dummy.h
+│       │   ├── ESPmDNS
+│       │   │   ├── examples
+│       │   │   │   ├── mDNS-SD_Extended
+│       │   │   │   │   └── mDNS-SD_Extended.ino
+│       │   │   │   └── mDNS_Web_Server
+│       │   │   │       └── mDNS_Web_Server.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── ESPmDNS.cpp
+│       │   │       └── ESPmDNS.h
+│       │   ├── Ethernet
+│       │   │   ├── examples
+│       │   │   │   ├── ETH_LAN8720
+│       │   │   │   │   └── ETH_LAN8720.ino
+│       │   │   │   └── ETH_TLK110
+│       │   │   │       └── ETH_TLK110.ino
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── ETH.cpp
+│       │   │       └── ETH.h
+│       │   ├── FFat
+│       │   │   ├── examples
+│       │   │   │   ├── FFat_Test
+│       │   │   │   │   └── FFat_Test.ino
+│       │   │   │   └── FFat_time
+│       │   │   │       └── FFat_time.ino
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── FFat.cpp
+│       │   │       └── FFat.h
+│       │   ├── FS
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── FS.cpp
+│       │   │       ├── FS.h
+│       │   │       ├── FSImpl.h
+│       │   │       ├── vfs_api.cpp
+│       │   │       └── vfs_api.h
+│       │   ├── HTTPClient
+│       │   │   ├── examples
+│       │   │   │   ├── Authorization
+│       │   │   │   │   └── Authorization.ino
+│       │   │   │   ├── BasicHttpClient
+│       │   │   │   │   └── BasicHttpClient.ino
+│       │   │   │   ├── BasicHttpsClient
+│       │   │   │   │   └── BasicHttpsClient.ino
+│       │   │   │   ├── HTTPClientEnterprise
+│       │   │   │   │   └── HTTPClientEnterprise.ino
+│       │   │   │   ├── ReuseConnection
+│       │   │   │   │   └── ReuseConnection.ino
+│       │   │   │   └── StreamHttpClient
+│       │   │   │       └── StreamHttpClient.ino
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── HTTPClient.cpp
+│       │   │       └── HTTPClient.h
+│       │   ├── HTTPUpdate
+│       │   │   ├── examples
+│       │   │   │   ├── httpUpdate
+│       │   │   │   │   └── httpUpdate.ino
+│       │   │   │   ├── httpUpdateSPIFFS
+│       │   │   │   │   └── httpUpdateSPIFFS.ino
+│       │   │   │   └── httpUpdateSecure
+│       │   │   │       └── httpUpdateSecure.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── HTTPUpdate.cpp
+│       │   │       └── HTTPUpdate.h
+│       │   ├── HTTPUpdateServer
+│       │   │   ├── examples
+│       │   │   │   └── WebUpdater
+│       │   │   │       └── WebUpdater.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       └── HTTPUpdateServer.h
+│       │   ├── I2S
+│       │   │   ├── examples
+│       │   │   │   ├── ADCPlotter
+│       │   │   │   │   └── ADCPlotter.ino
+│       │   │   │   ├── FullDuplex
+│       │   │   │   │   └── FullDuplex.ino
+│       │   │   │   ├── InputSerialPlotter
+│       │   │   │   │   └── InputSerialPlotter.ino
+│       │   │   │   └── SimpleTone
+│       │   │   │       └── SimpleTone.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── I2S.cpp
+│       │   │       └── I2S.h
+│       │   ├── Insights
+│       │   │   ├── examples
+│       │   │   │   ├── DiagnosticsSmokeTest
+│       │   │   │   │   ├── DiagnosticsSmokeTest.ino
+│       │   │   │   │   └── README.md
+│       │   │   │   └── MinimalDiagnostics
+│       │   │   │       ├── MinimalDiagnostics.ino
+│       │   │   │       └── README.md
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── Insights.cpp
+│       │   │       └── Insights.h
+│       │   ├── IoTVertebrae
+│       │   │   ├── IoTVertebrae.cpp
+│       │   │   ├── IoTVertebrae.h
+│       │   │   ├── IoTVertebrae_can_lowlevel.cpp
+│       │   │   └── examples
+│       │   │       ├── AnalogFourChannels
+│       │   │       │   └── AnalogFourChannels.ino
+│       │   │       ├── BasicAnalog
+│       │   │       │   └── BasicAnalog.ino
+│       │   │       ├── BasicDigital
+│       │   │       │   └── BasicDigital.ino
+│       │   │       ├── FullDemo
+│       │   │       │   └── FullDemo.ino
+│       │   │       ├── Head01Legacy
+│       │   │       │   └── Head01Legacy.ino
+│       │   │       └── Head01LegacyMin
+│       │   │           └── Head01LegacyMin.ino
+│       │   ├── LittleFS
+│       │   │   ├── examples
+│       │   │   │   ├── LITTLEFS_PlatformIO
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── data
+│       │   │   │   │   │   ├── file1.txt
+│       │   │   │   │   │   └── testfolder
+│       │   │   │   │   │       └── test2.txt
+│       │   │   │   │   ├── include
+│       │   │   │   │   ├── lib
+│       │   │   │   │   ├── littlefsbuilder.py
+│       │   │   │   │   ├── partitions_custom.csv
+│       │   │   │   │   ├── platformio.ini
+│       │   │   │   │   └── src
+│       │   │   │   │       └── main.cpp
+│       │   │   │   ├── LITTLEFS_test
+│       │   │   │   │   ├── LITTLEFS_test.ino
+│       │   │   │   │   └── partitions.csv
+│       │   │   │   └── LITTLEFS_time
+│       │   │   │       └── LITTLEFS_time.ino
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── LittleFS.cpp
+│       │   │       └── LittleFS.h
+│       │   ├── NetBIOS
+│       │   │   ├── examples
+│       │   │   │   └── ESP_NBNST
+│       │   │   │       └── ESP_NBNST.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── NetBIOS.cpp
+│       │   │       └── NetBIOS.h
+│       │   ├── Preferences
+│       │   │   ├── examples
+│       │   │   │   ├── Prefs2Struct
+│       │   │   │   │   └── Prefs2Struct.ino
+│       │   │   │   └── StartCounter
+│       │   │   │       └── StartCounter.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── Preferences.cpp
+│       │   │       └── Preferences.h
+│       │   ├── README.md
+│       │   ├── RainMaker
+│       │   │   ├── README.md
+│       │   │   ├── examples
+│       │   │   │   ├── README.md
+│       │   │   │   ├── RMakerCustom
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   └── RMakerCustom.ino
+│       │   │   │   ├── RMakerCustomAirCooler
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   └── RMakerCustomAirCooler.ino
+│       │   │   │   ├── RMakerSonoffDualR3
+│       │   │   │   │   └── RMakerSonoffDualR3.ino
+│       │   │   │   └── RMakerSwitch
+│       │   │   │       ├── README.md
+│       │   │   │       └── RMakerSwitch.ino
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── AppInsights.cpp
+│       │   │       ├── AppInsights.h
+│       │   │       ├── RMaker.cpp
+│       │   │       ├── RMaker.h
+│       │   │       ├── RMakerDevice.cpp
+│       │   │       ├── RMakerDevice.h
+│       │   │       ├── RMakerNode.cpp
+│       │   │       ├── RMakerNode.h
+│       │   │       ├── RMakerParam.cpp
+│       │   │       ├── RMakerParam.h
+│       │   │       ├── RMakerQR.cpp
+│       │   │       ├── RMakerQR.h
+│       │   │       ├── RMakerType.cpp
+│       │   │       ├── RMakerType.h
+│       │   │       ├── RMakerUtils.cpp
+│       │   │       └── RMakerUtils.h
+│       │   ├── SD
+│       │   │   ├── README.md
+│       │   │   ├── examples
+│       │   │   │   ├── SD_Test
+│       │   │   │   │   └── SD_Test.ino
+│       │   │   │   └── SD_time
+│       │   │   │       └── SD_time.ino
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── SD.cpp
+│       │   │       ├── SD.h
+│       │   │       ├── sd_defines.h
+│       │   │       ├── sd_diskio.cpp
+│       │   │       ├── sd_diskio.h
+│       │   │       └── sd_diskio_crc.c
+│       │   ├── SD_MMC
+│       │   │   ├── README.md
+│       │   │   ├── examples
+│       │   │   │   ├── SDMMC_Test
+│       │   │   │   │   └── SDMMC_Test.ino
+│       │   │   │   └── SDMMC_time
+│       │   │   │       └── SDMMC_time.ino
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── SD_MMC.cpp
+│       │   │       ├── SD_MMC.h
+│       │   │       └── sd_defines.h
+│       │   ├── SPI
+│       │   │   ├── examples
+│       │   │   │   └── SPI_Multiple_Buses
+│       │   │   │       ├── SPI_Multiple_Buses.ino
+│       │   │   │       └── multiple_bus_output.PNG
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── SPI.cpp
+│       │   │       └── SPI.h
+│       │   ├── SPIFFS
+│       │   │   ├── examples
+│       │   │   │   ├── SPIFFS_Test
+│       │   │   │   │   └── SPIFFS_Test.ino
+│       │   │   │   └── SPIFFS_time
+│       │   │   │       └── SPIFFS_time.ino
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── SPIFFS.cpp
+│       │   │       └── SPIFFS.h
+│       │   ├── SimpleBLE
+│       │   │   ├── examples
+│       │   │   │   └── SimpleBleDevice
+│       │   │   │       └── SimpleBleDevice.ino
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── SimpleBLE.cpp
+│       │   │       └── SimpleBLE.h
+│       │   ├── Ticker
+│       │   │   ├── examples
+│       │   │   │   ├── Arguments
+│       │   │   │   │   └── Arguments.ino
+│       │   │   │   └── Blinker
+│       │   │   │       └── Blinker.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── Ticker.cpp
+│       │   │       └── Ticker.h
+│       │   ├── USB
+│       │   │   ├── examples
+│       │   │   │   ├── CompositeDevice
+│       │   │   │   │   └── CompositeDevice.ino
+│       │   │   │   ├── ConsumerControl
+│       │   │   │   │   └── ConsumerControl.ino
+│       │   │   │   ├── CustomHIDDevice
+│       │   │   │   │   └── CustomHIDDevice.ino
+│       │   │   │   ├── FirmwareMSC
+│       │   │   │   │   └── FirmwareMSC.ino
+│       │   │   │   ├── Gamepad
+│       │   │   │   │   └── Gamepad.ino
+│       │   │   │   ├── HIDVendor
+│       │   │   │   │   └── HIDVendor.ino
+│       │   │   │   ├── Keyboard
+│       │   │   │   │   ├── KeyboardLogout
+│       │   │   │   │   │   └── KeyboardLogout.ino
+│       │   │   │   │   ├── KeyboardMessage
+│       │   │   │   │   │   └── KeyboardMessage.ino
+│       │   │   │   │   ├── KeyboardReprogram
+│       │   │   │   │   │   └── KeyboardReprogram.ino
+│       │   │   │   │   └── KeyboardSerial
+│       │   │   │   │       └── KeyboardSerial.ino
+│       │   │   │   ├── KeyboardAndMouseControl
+│       │   │   │   │   └── KeyboardAndMouseControl.ino
+│       │   │   │   ├── Mouse
+│       │   │   │   │   └── ButtonMouseControl
+│       │   │   │   │       └── ButtonMouseControl.ino
+│       │   │   │   ├── SystemControl
+│       │   │   │   │   └── SystemControl.ino
+│       │   │   │   ├── USBMSC
+│       │   │   │   │   └── USBMSC.ino
+│       │   │   │   ├── USBSerial
+│       │   │   │   │   └── USBSerial.ino
+│       │   │   │   └── USBVendor
+│       │   │   │       └── USBVendor.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── USBHID.cpp
+│       │   │       ├── USBHID.h
+│       │   │       ├── USBHIDConsumerControl.cpp
+│       │   │       ├── USBHIDConsumerControl.h
+│       │   │       ├── USBHIDGamepad.cpp
+│       │   │       ├── USBHIDGamepad.h
+│       │   │       ├── USBHIDKeyboard.cpp
+│       │   │       ├── USBHIDKeyboard.h
+│       │   │       ├── USBHIDMouse.cpp
+│       │   │       ├── USBHIDMouse.h
+│       │   │       ├── USBHIDSystemControl.cpp
+│       │   │       ├── USBHIDSystemControl.h
+│       │   │       ├── USBHIDVendor.cpp
+│       │   │       ├── USBHIDVendor.h
+│       │   │       ├── USBVendor.cpp
+│       │   │       └── USBVendor.h
+│       │   ├── Update
+│       │   │   ├── examples
+│       │   │   │   ├── AWS_S3_OTA_Update
+│       │   │   │   │   ├── AWS_S3_OTA_Update.ino
+│       │   │   │   │   └── StartCounter.ino.bin
+│       │   │   │   ├── HTTPS_OTA_Update
+│       │   │   │   │   ├── HTTPS_OTA_Update.ino
+│       │   │   │   │   └── Readme.md
+│       │   │   │   └── SD_Update
+│       │   │   │       └── SD_Update.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── HttpsOTAUpdate.cpp
+│       │   │       ├── HttpsOTAUpdate.h
+│       │   │       ├── Update.h
+│       │   │       └── Updater.cpp
+│       │   ├── WebServer
+│       │   │   ├── examples
+│       │   │   │   ├── AdvancedWebServer
+│       │   │   │   │   └── AdvancedWebServer.ino
+│       │   │   │   ├── FSBrowser
+│       │   │   │   │   ├── FSBrowser.ino
+│       │   │   │   │   └── data
+│       │   │   │   │       ├── edit.htm.gz
+│       │   │   │   │       ├── favicon.ico
+│       │   │   │   │       ├── graphs.js.gz
+│       │   │   │   │       └── index.htm
+│       │   │   │   ├── HelloServer
+│       │   │   │   │   └── HelloServer.ino
+│       │   │   │   ├── HttpAdvancedAuth
+│       │   │   │   │   └── HttpAdvancedAuth.ino
+│       │   │   │   ├── HttpBasicAuth
+│       │   │   │   │   └── HttpBasicAuth.ino
+│       │   │   │   ├── MultiHomedServers
+│       │   │   │   │   ├── MultiHomedServers.ino
+│       │   │   │   │   └── README.md
+│       │   │   │   ├── PathArgServer
+│       │   │   │   │   └── PathArgServer.ino
+│       │   │   │   ├── SDWebServer
+│       │   │   │   │   ├── SDWebServer.ino
+│       │   │   │   │   └── SdRoot
+│       │   │   │   │       ├── edit
+│       │   │   │   │       │   └── index.htm
+│       │   │   │   │       ├── index.htm
+│       │   │   │   │       └── pins.png
+│       │   │   │   ├── SimpleAuthentification
+│       │   │   │   │   └── SimpleAuthentification.ino
+│       │   │   │   ├── UploadHugeFile
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   └── UploadHugeFile.ino
+│       │   │   │   └── WebUpdate
+│       │   │   │       └── WebUpdate.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── HTTP_Method.h
+│       │   │       ├── Parsing.cpp
+│       │   │       ├── Uri.h
+│       │   │       ├── WebServer.cpp
+│       │   │       ├── WebServer.h
+│       │   │       ├── detail
+│       │   │       │   ├── RequestHandler.h
+│       │   │       │   ├── RequestHandlersImpl.h
+│       │   │       │   ├── mimetable.cpp
+│       │   │       │   └── mimetable.h
+│       │   │       └── uri
+│       │   │           ├── UriBraces.h
+│       │   │           ├── UriGlob.h
+│       │   │           └── UriRegex.h
+│       │   ├── WiFi
+│       │   │   ├── examples
+│       │   │   │   ├── FTM
+│       │   │   │   │   ├── FTM_Initiator
+│       │   │   │   │   │   ├── FTM_Initiator.ino
+│       │   │   │   │   │   └── README.md
+│       │   │   │   │   └── FTM_Responder
+│       │   │   │   │       ├── FTM_Responder.ino
+│       │   │   │   │       └── README.md
+│       │   │   │   ├── SimpleWiFiServer
+│       │   │   │   │   └── SimpleWiFiServer.ino
+│       │   │   │   ├── WPS
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   └── WPS.ino
+│       │   │   │   ├── WiFiAccessPoint
+│       │   │   │   │   └── WiFiAccessPoint.ino
+│       │   │   │   ├── WiFiBlueToothSwitch
+│       │   │   │   │   └── WiFiBlueToothSwitch.ino
+│       │   │   │   ├── WiFiClient
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   └── WiFiClient.ino
+│       │   │   │   ├── WiFiClientBasic
+│       │   │   │   │   └── WiFiClientBasic.ino
+│       │   │   │   ├── WiFiClientConnect
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   └── WiFiClientConnect.ino
+│       │   │   │   ├── WiFiClientEnterprise
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   └── WiFiClientEnterprise.ino
+│       │   │   │   ├── WiFiClientEvents
+│       │   │   │   │   └── WiFiClientEvents.ino
+│       │   │   │   ├── WiFiClientStaticIP
+│       │   │   │   │   └── WiFiClientStaticIP.ino
+│       │   │   │   ├── WiFiIPv6
+│       │   │   │   │   └── WiFiIPv6.ino
+│       │   │   │   ├── WiFiMulti
+│       │   │   │   │   └── WiFiMulti.ino
+│       │   │   │   ├── WiFiScan
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   └── WiFiScan.ino
+│       │   │   │   ├── WiFiScanDualAntenna
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   └── WiFiScanDualAntenna.ino
+│       │   │   │   ├── WiFiSmartConfig
+│       │   │   │   │   └── WiFiSmartConfig.ino
+│       │   │   │   ├── WiFiTelnetToSerial
+│       │   │   │   │   └── WiFiTelnetToSerial.ino
+│       │   │   │   └── WiFiUDPClient
+│       │   │   │       ├── WiFiUDPClient.ino
+│       │   │   │       ├── udp_server.py
+│       │   │   │       └── udp_server.rb
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── WiFi.cpp
+│       │   │       ├── WiFi.h
+│       │   │       ├── WiFiAP.cpp
+│       │   │       ├── WiFiAP.h
+│       │   │       ├── WiFiClient.cpp
+│       │   │       ├── WiFiClient.h
+│       │   │       ├── WiFiGeneric.cpp
+│       │   │       ├── WiFiGeneric.h
+│       │   │       ├── WiFiMulti.cpp
+│       │   │       ├── WiFiMulti.h
+│       │   │       ├── WiFiSTA.cpp
+│       │   │       ├── WiFiSTA.h
+│       │   │       ├── WiFiScan.cpp
+│       │   │       ├── WiFiScan.h
+│       │   │       ├── WiFiServer.cpp
+│       │   │       ├── WiFiServer.h
+│       │   │       ├── WiFiType.h
+│       │   │       ├── WiFiUdp.cpp
+│       │   │       └── WiFiUdp.h
+│       │   ├── WiFiClientSecure
+│       │   │   ├── README.md
+│       │   │   ├── examples
+│       │   │   │   ├── WiFiClientInsecure
+│       │   │   │   │   └── WiFiClientInsecure.ino
+│       │   │   │   ├── WiFiClientPSK
+│       │   │   │   │   └── WiFiClientPSK.ino
+│       │   │   │   ├── WiFiClientSecure
+│       │   │   │   │   └── WiFiClientSecure.ino
+│       │   │   │   ├── WiFiClientSecureEnterprise
+│       │   │   │   │   └── WiFiClientSecureEnterprise.ino
+│       │   │   │   └── WiFiClientShowPeerCredentials
+│       │   │   │       └── WiFiClientShowPeerCredentials.ino
+│       │   │   ├── keywords.txt
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── WiFiClientSecure.cpp
+│       │   │       ├── WiFiClientSecure.h
+│       │   │       ├── esp_crt_bundle.c
+│       │   │       ├── esp_crt_bundle.h
+│       │   │       ├── ssl_client.cpp
+│       │   │       └── ssl_client.h
+│       │   ├── WiFiProv
+│       │   │   ├── examples
+│       │   │   │   └── WiFiProv
+│       │   │   │       ├── README.md
+│       │   │   │       └── WiFiProv.ino
+│       │   │   ├── library.properties
+│       │   │   └── src
+│       │   │       ├── WiFiProv.cpp
+│       │   │       └── WiFiProv.h
+│       │   └── Wire
+│       │       ├── examples
+│       │       │   ├── WireMaster
+│       │       │   │   └── WireMaster.ino
+│       │       │   ├── WireScan
+│       │       │   │   └── WireScan.ino
+│       │       │   └── WireSlave
+│       │       │       └── WireSlave.ino
+│       │       ├── keywords.txt
+│       │       ├── library.properties
+│       │       └── src
+│       │           ├── Wire.cpp
+│       │           └── Wire.h
+│       ├── platform.txt
+│       ├── tools
+│       │   ├── espota.exe
+│       │   ├── espota.py
+│       │   ├── gen_esp32part.exe
+│       │   ├── gen_esp32part.py
+│       │   ├── gen_insights_package.exe
+│       │   ├── gen_insights_package.py
+│       │   ├── partitions
+│       │   │   ├── app3M_fat9M_16MB.csv
+│       │   │   ├── app3M_fat9M_fact512k_16MB.csv
+│       │   │   ├── app3M_spiffs9M_fact512k_16MB.csv
+│       │   │   ├── bare_minimum_2MB.csv
+│       │   │   ├── boot_app0.bin
+│       │   │   ├── default.bin
+│       │   │   ├── default.csv
+│       │   │   ├── default_16MB.csv
+│       │   │   ├── default_8MB.csv
+│       │   │   ├── default_ffat.csv
+│       │   │   ├── default_ffat_8MB.csv
+│       │   │   ├── esp_sr_16.csv
+│       │   │   ├── ffat.csv
+│       │   │   ├── huge_app.csv
+│       │   │   ├── large_fat_32MB.csv
+│       │   │   ├── large_ffat_8MB.csv
+│       │   │   ├── large_littlefs_32MB.csv
+│       │   │   ├── large_spiffs_16MB.csv
+│       │   │   ├── large_spiffs_8MB.csv
+│       │   │   ├── m5stack_partitions_16MB_factory_4_apps.csv
+│       │   │   ├── m5stack_partitions_16MB_factory_6_apps.csv
+│       │   │   ├── max_app_4MB.csv
+│       │   │   ├── max_app_8MB.csv
+│       │   │   ├── min_spiffs.csv
+│       │   │   ├── minimal.csv
+│       │   │   ├── no_fs.csv
+│       │   │   ├── no_ota.csv
+│       │   │   ├── noota_3g.csv
+│       │   │   ├── noota_3gffat.csv
+│       │   │   ├── noota_ffat.csv
+│       │   │   ├── ota_nofs_4MB.csv
+│       │   │   ├── rainmaker.csv
+│       │   │   ├── rainmaker_4MB_no_ota.csv
+│       │   │   ├── rainmaker_8MB.csv
+│       │   │   ├── tinyuf2-partitions-16MB-noota.csv
+│       │   │   ├── tinyuf2-partitions-16MB.csv
+│       │   │   ├── tinyuf2-partitions-4MB-noota.csv
+│       │   │   ├── tinyuf2-partitions-4MB.csv
+│       │   │   ├── tinyuf2-partitions-8MB-noota.csv
+│       │   │   ├── tinyuf2-partitions-8MB.csv
+│       │   │   ├── zigbee.csv
+│       │   │   └── zigbee_zczr.csv
+│       │   ├── platformio-build.py
+│       │   └── sdk
+│       │       └── esp32
+│       │           └── flags
+│       │               ├── defines
+│       │               ├── includes
+│       │               └── includes_short
+│       └── variants
+│           └── iot_vertebrae_legacy
+│               ├── bootloader.bin
+│               └── pins_arduino.h
+├── deploy-iotv.sh
+├── docker-compose.yml
+├── iotv-webTree.txt
+└── www
+    ├── arduino
+    │   ├── install-iotv-windows.ps1
+    │   ├── iot-vertebrae
+    │   │   ├── iot-vertebrae-1.0.23.zip
+    │   │   ├── iot-vertebrae-1.0.24.zip
+    │   │   ├── iot-vertebrae-1.0.25.zip
+    │   │   ├── iot-vertebrae-1.0.26.zip
+    │   │   └── package_iotv_index.json
+    │   └── iot-vertebrae-legacy
+    │       ├── iot-vertebrae-legacy-1.0.10.zip
+    │       ├── iot-vertebrae-legacy-1.0.11.zip
+    │       ├── iot-vertebrae-legacy-1.0.6.zip
+    │       ├── iot-vertebrae-legacy-1.0.8.zip
+    │       ├── iot-vertebrae-legacy-1.0.9.zip
+    │       └── package_iotv_legacy_index.json
+    ├── index.html
+    ├── index_senseSimulador.html
+    └── webPrg
+        ├── css
+        │   └── estil.css
+        ├── firmware
+        │   ├── Head01Legacy
+        │   │   ├── Head01Legacy.ino.bin
+        │   │   ├── Head01Legacy.ino.bootloader.bin
+        │   │   ├── Head01Legacy.ino.partitions.bin
+        │   │   └── boot_app0.bin
+        │   ├── Head01LegacyMin
+        │   │   ├── Head01LegacyMin.ino.bin
+        │   │   ├── Head01LegacyMin.ino.bootloader.bin
+        │   │   ├── Head01LegacyMin.ino.partitions.bin
+        │   │   └── boot_app0.bin
+        │   ├── Head02.ino
+        │   ├── Head02.ino.merged.bin
+        │   ├── Head02Min.ino
+        │   ├── Head02Min.ino.merged.bin
+        │   ├── Head02Test.ino
+        │   ├── Head02Test.ino.merged.bin
+        │   ├── avert_20260601_00.ino
+        │   ├── avert_20260601_00.ino.merged.bin
+        │   ├── dvert_v3_asyncInputChanges_03.ino
+        │   └── dvert_v3_asyncInputChanges_03.ino.merged.bin
+        ├── img
+        │   ├── aVert.png
+        │   ├── dVert.png
+        │   ├── head01.png
+        │   └── head02.png
+        ├── index.html
+        └── js
+            ├── app.js
+            ├── emmagatzematge.js
+            ├── esptool-bundle.js
+            ├── esptool-helper.js
+            └── traduccions.js
+
+753 directories, 1690 files

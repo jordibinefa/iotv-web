@@ -1,0 +1,73 @@
+{
+  "packages": [
+    {
+      "name": "IoTVertebrae-legacy",
+      "maintainer": "Jordi Binefa - Formació Professional",
+      "websiteURL": "https://iotv.binefa.cat",
+      "email": "jordi@binefa.cat",
+      "help": {
+        "online": "https://iotv.binefa.cat"
+      },
+      "platforms": [
+        {
+          "name": "IoT-Vertebrae Legacy Boards",
+          "architecture": "esp32",
+          "version": "1.0.11",
+          "category": "Contributed",
+          "url": "https://iotv.binefa.cat/arduino/iot-vertebrae-legacy/iot-vertebrae-legacy-1.0.11.zip",
+          "archiveFileName": "iot-vertebrae-legacy-1.0.11.zip",
+          "checksum": "SHA-256:23aad4524e15f62ec21e5c6e169c2aab2dd499ebb029f260a3720ff6e8294322",
+          "size": "18861617",
+          "boards": [
+            {
+              "name": "IoT-Vertebrae (ESP32 legacy)"
+            }
+          ],
+          "toolsDependencies": [
+            {
+              "packager": "esp32_board_0",
+              "name": "xtensa-esp32-elf-gcc",
+              "version": "esp-2021r2-patch5-8.4.0"
+            },
+            {
+              "packager": "esp32_board_0",
+              "name": "xtensa-esp32s2-elf-gcc",
+              "version": "esp-2021r2-patch5-8.4.0"
+            },
+            {
+              "packager": "esp32_board_0",
+              "name": "xtensa-esp32s3-elf-gcc",
+              "version": "esp-2021r2-patch5-8.4.0"
+            },
+            {
+              "packager": "esp32_board_0",
+              "name": "xtensa-esp-elf-gdb",
+              "version": "11.2_20220823"
+            },
+            {
+              "packager": "esp32_board_0",
+              "name": "riscv32-esp-elf-gcc",
+              "version": "esp-2021r2-patch5-8.4.0"
+            },
+            {
+              "packager": "esp32_board_0",
+              "name": "riscv32-esp-elf-gdb",
+              "version": "11.2_20220823"
+            },
+            {
+              "packager": "esp32_board_0",
+              "name": "esptool_py",
+              "version": "4.5.1"
+            },
+            {
+              "packager": "esp32_board_0",
+              "name": "mklittlefs",
+              "version": "3.0.0-gnu12-dc7f933"
+            }
+          ]
+        }
+      ],
+      "tools": []
+    }
+  ]
+}

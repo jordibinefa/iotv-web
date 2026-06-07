@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programador IoT-Vertebrae</title>
+  <link rel="stylesheet" href="css/estil.css" />
+  <!-- JSZip per processar fitxers .zip d'ESP32 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       CAPÇALERA
+  ════════════════════════════════════════ -->
+  <header>
+    <h1 data-i18n="titol">Programador de plaques IoT-Vertebrae</h1>
+    <div class="controls-header">
+      <button class="boto-idioma actiu" data-lang="ca">CA</button>
+      <button class="boto-idioma" data-lang="es">ES</button>
+      <button class="boto-idioma" data-lang="en">EN</button>
+      <button id="boto-tema" data-i18n="botoModeFosc">Mode fosc</button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════
+       CONTINGUT PRINCIPAL
+  ════════════════════════════════════════ -->
+  <main>
+
+    <!-- ─── PAS 1: Selector de firmware ─── -->
+    <div class="card">
+      <h2 data-i18n="seleccioFirmware">Tria el microprogramari</h2>
+
+      <div class="grup-select">
+        <label for="select-firmware" data-i18n="seleccioFirmware">Tria el microprogramari</label>
+        <select id="select-firmware">
+          <option value="" data-i18n="seleccioOpcio">— Selecciona —</option>
+          <!-- Les opcions es generaran dinàmicament per app.js -->
+        </select>
+      </div>
+
+      <!-- Imatge + descripció (ocults fins que es tria firmware) -->
+      <div class="info-firmware">
+        <img id="img-placa" src="" alt="Placa" hidden />
+        <p id="desc-firmware" hidden></p>
+      </div>
+
+      <!-- Instruccions de connexió (ocultes fins que es tria firmware) -->
+      <div id="seccio-connexio" hidden style="margin-top:.75rem;">
+        <div class="instruccions">
+          <strong>🔌 Connexió USB-UART</strong>
+          <span data-i18n="instruccionsConnexio">
+            Connecteu el convertidor USB-UART (3,3 V) als pins TX, RX, GND i 3V3 de la placa.
+          </span>
+        </div>
+      </div>
+
+      <!-- Mode gravació (ocultes fins que es tria firmware) -->
+      <div id="seccio-mode-gravacio" hidden style="margin-top:.75rem;">
+        <div class="instruccions">
+          <strong>⚡ Mode enregistrament</strong>
+          <span data-i18n="modeGravacio">
+            Poseu la placa en mode enregistrament: mantingueu premut IO0, premeu i deixeu anar RST, després deixeu anar IO0.
+          </span>
+        </div>
+      </div>
+
+      <!-- Upload de fitxer personalitzat (ocult excepte per "Altre") -->
+      <div id="seccio-fitxer-upload" hidden style="margin-top:.75rem;">
+        <div class="grup-upload">
+          <label id="label-fitxer-upload">Selecciona el fitxer de firmware</label>
+
+          <!-- ESP32: ZIP o merged.bin -->
+          <label class="boto-upload" for="input-fitxer-esp32" id="boto-upload-esp32">
+            📂 <span data-i18n="seleccionaFitxer">Selecciona fitxer…</span>
+          </label>
+          <input type="file"
+                 id="input-fitxer-esp32"
+                 accept=".zip,.merged.bin,application/zip,application/octet-stream" />
+
+          <!-- ESP32-S3: merged.bin -->
+          <label class="boto-upload" for="input-fitxer-esp32s3" id="boto-upload-esp32s3">
+            📂 <span data-i18n="seleccionaFitxer">Selecciona fitxer…</span>
+          </label>
+          <input type="file"
+                 id="input-fitxer-esp32s3"
+                 accept=".merged.bin,application/octet-stream" />
+
+          <span id="label-fitxer-seleccionat"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PAS 2: Opcions + botó ─── -->
+    <div class="card">
+      <div class="opcions" style="margin-bottom:1rem;">
+        <label class="opcio">
+          <input type="checkbox" id="check-esborrar" />
+          <span data-i18n="etiquetaEsborrar">Esborra la Flash abans de programar</span>
+        </label>
+        <label class="opcio">
+          <input type="checkbox" id="check-verificar" />
+          <span data-i18n="etiquetaVerificar">Verifica després de programar</span>
+        </label>
+      </div>
+
+      <button id="boto-programa" data-i18n="botoPrograma">Programa el xip</button>
+    </div>
+
+    <!-- ─── Progrés ─── -->
+    <div class="card" id="progres-container" hidden>
+      <progress id="progres-bar" max="100" value="0"></progress>
+      <p id="progres-text"></p>
+    </div>
+
+    <!-- ─── Missatges d'estat ─── -->
+    <div id="area-missatges" class="area-missatges" hidden></div>
+
+  </main>
+
+  <footer>
+    IoT-Vertebrae Board Programmer · esptool-js 0.5.7
+  </footer>
+
+  <!-- Mòduls JS (type="module" per a imports ES6) -->
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

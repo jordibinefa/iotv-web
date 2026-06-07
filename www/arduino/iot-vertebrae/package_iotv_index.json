@@ -1,0 +1,35 @@
+{
+  "packages": [
+    {
+      "name": "IoTVertebrae",
+      "maintainer": "Jordi Binefa - Formació Professional",
+      "websiteURL": "https://iotv.binefa.cat",
+      "email": "jordi@binefa.cat",
+      "help": {
+        "online": "https://iotv.binefa.cat"
+      },
+      "platforms": [
+        {
+          "name": "IoT-Vertebrae Boards",
+          "architecture": "esp32",
+          "version": "1.0.26",
+          "category": "Contributed",
+          "url": "https://iotv.binefa.cat/arduino/iot-vertebrae/iot-vertebrae-1.0.26.zip",
+          "archiveFileName": "iot-vertebrae-1.0.26.zip",
+          "checksum": "SHA-256:c2b768630d14a50b453224f008564f1e6a4e9ebb8ea94c0a195749fc3f9a3c2e",
+          "size": "19165752",
+          "boards": [
+            {
+              "name": "IoT-Vertebrae (ESP32-S3)"
+            },
+            {
+              "name": "IoT-Vertebrae (ESP32 legacy)"
+            }
+          ],
+          "toolsDependencies": []
+        }
+      ],
+      "tools": []
+    }
+  ]
+}

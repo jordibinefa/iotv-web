@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IoT-Vertebrae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #0d0f14;
+  --bg2:       #13161e;
+  --bg3:       #1a1e2a;
+  --border:    #2a2f3f;
+  --accent:    #00c8ff;
+  --accent2:   #ff6b35;
+  --accent3:   #7fff6b;
+  --text:      #c8d0e0;
+  --text-dim:  #5a6070;
+  --text-hi:   #eef2ff;
+  --fn-color:  #82aaff;
+  --type-color:#c3e88d;
+  --str-color: #f78c6c;
+  --kw-color:  #c792ea;
+  --comment:   #4a5568;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Syne', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* ── HEADER ── */
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  position: sticky; top: 0;
+  background: rgba(13,15,20,0.92);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+
+.logo {
+  font-family: var(--sans);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--text-hi);
+}
+.logo span { color: var(--accent); }
+
+.lang-switcher { display: flex; gap: 4px; }
+.lang-btn {
+  background: none; border: 1px solid var(--border);
+  color: var(--text-dim); padding: 4px 10px;
+  border-radius: 4px; cursor: pointer;
+  font-family: var(--mono); font-size: 12px;
+  transition: all 0.15s;
+}
+.lang-btn:hover, .lang-btn.active {
+  border-color: var(--accent); color: var(--accent);
+  background: rgba(0,200,255,0.06);
+}
+
+/* ── LAYOUT ── */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+/* ── HERO ── */
+.hero {
+  padding: 5rem 2rem 4rem;
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+  align-items: center;
+}
+
+.hero-title {
+  font-family: var(--sans);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-hi);
+  margin-bottom: 1.2rem;
+}
+.hero-title .hl { color: var(--accent); display: block; }
+
+.hero-desc {
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.badge {
+  font-size: 11px; padding: 3px 10px;
+  border-radius: 20px; border: 1px solid;
+}
+.badge-blue  { border-color: var(--accent);  color: var(--accent);  background: rgba(0,200,255,0.07); }
+.badge-green { border-color: var(--accent3); color: var(--accent3); background: rgba(127,255,107,0.07); }
+.badge-orange{ border-color: var(--accent2); color: var(--accent2); background: rgba(255,107,53,0.07); }
+
+.hero-terminal {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.term-bar {
+  background: var(--bg3);
+  padding: 10px 14px;
+  display: flex; align-items: center; gap: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.term-dot { width: 12px; height: 12px; border-radius: 50%; }
+.td-r { background: #ff5f57; }
+.td-y { background: #febc2e; }
+.td-g { background: #28c840; }
+.term-title { margin-left: 8px; font-size: 12px; color: var(--text-dim); }
+.term-body { padding: 1.2rem 1.4rem; font-size: 13px; line-height: 1.9; }
+.t-prompt { color: var(--accent3); }
+.t-comment { color: var(--comment); }
+.t-kw  { color: var(--kw-color); }
+.t-fn  { color: var(--fn-color); }
+.t-str { color: var(--str-color); }
+.t-num { color: var(--type-color); }
+.t-out { color: var(--text-dim); font-style: italic; }
+
+/* ── NAV TABS ── */
+.nav-tabs {
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex; gap: 0;
+  max-width: 1100px; margin: 0 auto;
+  overflow-x: auto;
+}
+.tab-btn {
+  background: none; border: none; border-bottom: 2px solid transparent;
+  color: var(--text-dim); padding: 1rem 1.2rem;
+  cursor: pointer; font-family: var(--mono); font-size: 13px;
+  white-space: nowrap;
+  transition: all 0.15s;
+  margin-bottom: -1px;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── SECTIONS ── */
+.section { display: none; padding: 3rem 2rem; max-width: 1100px; margin: 0 auto; }
+.section.active { display: block; }
+
+/* ── INSTALL ── */
+.install-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+@media(max-width:700px) {
+  .install-grid { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+.card-title {
+  font-family: var(--sans);
+  font-weight: 700; font-size: 1rem;
+  color: var(--text-hi); margin-bottom: 0.5rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.card p { font-size: 13px; color: var(--text); margin-bottom: 1rem; }
+
+.url-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 10px 14px;
+  font-size: 12px; color: var(--accent);
+  word-break: break-all;
+  margin-bottom: 8px;
+  position: relative; cursor: pointer;
+  transition: border-color 0.15s;
+}
+.url-box:hover { border-color: var(--accent); }
+.url-box .copy-hint {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  font-size: 11px; color: var(--text-dim);
+}
+
+.step { display: flex; gap: 1rem; margin-bottom: 1.2rem; align-items: flex-start; }
+.step-num {
+  flex-shrink: 0; width: 26px; height: 26px;
+  border: 1px solid var(--accent); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: var(--accent);
+}
+.step-body { font-size: 13px; color: var(--text); line-height: 1.6; }
+.step-body strong { color: var(--text-hi); }
+
+/* ── CODE BLOCKS ── */
+pre, code {
+  font-family: var(--mono);
+}
+pre {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 1rem 0;
+}
+code {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 12px;
+  color: var(--str-color);
+}
+
+/* ── EXAMPLES ── */
+.examples-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem; margin-bottom: 2rem;
+}
+.ex-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.5rem;
+  transition: border-color 0.2s;
+}
+.ex-card:hover { border-color: var(--accent); }
+.ex-name {
+  font-family: var(--sans); font-weight: 700;
+  color: var(--accent); font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+.ex-desc { font-size: 13px; color: var(--text); margin-bottom: 1rem; line-height: 1.6; }
+.ex-features { list-style: none; }
+.ex-features li { font-size: 12px; color: var(--text-dim); padding: 2px 0; }
+.ex-features li::before { content: '→ '; color: var(--accent3); }
+
+/* ── API REFERENCE ── */
+.api-category {
+  margin-bottom: 3rem;
+}
+.api-cat-title {
+  font-family: var(--sans); font-weight: 800;
+  font-size: 0.75rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--accent2);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem; margin-bottom: 1.5rem;
+}
+
+.fn-block {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; margin-bottom: 1rem;
+  overflow: hidden;
+}
+.fn-header {
+  padding: 0.9rem 1.2rem;
+  display: flex; align-items: baseline; gap: 12px;
+  flex-wrap: wrap;
+  cursor: pointer; user-select: none;
+  transition: background 0.15s;
+}
+.fn-header:hover { background: var(--bg3); }
+.fn-sig {
+  font-size: 13px; font-weight: 600;
+  color: var(--fn-color);
+}
+.fn-sig .ret  { color: var(--type-color); }
+.fn-sig .name { color: var(--text-hi); }
+.fn-sig .param-t { color: var(--type-color); }
+.fn-sig .param-n { color: var(--text); }
+.fn-sig .punc { color: var(--text-dim); }
+.fn-tag {
+  font-size: 10px; padding: 2px 7px; border-radius: 3px;
+  font-weight: 600; letter-spacing: 0.05em;
+}
+.tag-sync   { background: rgba(0,200,255,0.12); color: var(--accent); }
+.tag-async  { background: rgba(127,255,107,0.12); color: var(--accent3); }
+.tag-static { background: rgba(199,144,234,0.12); color: var(--kw-color); }
+.tag-block  { background: rgba(255,107,53,0.12); color: var(--accent2); }
+
+.fn-body {
+  display: none;
+  padding: 0 1.2rem 1.2rem;
+  border-top: 1px solid var(--border);
+}
+.fn-body.open { display: block; }
+.fn-desc { font-size: 13px; color: var(--text); margin: 0.8rem 0; line-height: 1.7; }
+
+.params-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; }
+.params-table th {
+  text-align: left; font-size: 11px; color: var(--text-dim);
+  padding: 4px 8px; border-bottom: 1px solid var(--border);
+  font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em;
+}
+.params-table td {
+  padding: 5px 8px; font-size: 12px; border-bottom: 1px solid rgba(42,47,63,0.5);
+  vertical-align: top;
+}
+.params-table td:first-child { color: var(--text-hi); font-weight: 600; }
+.params-table td:nth-child(2) { color: var(--type-color); }
+.params-table td:nth-child(3) { color: var(--text); }
+
+.fn-example { margin-top: 0.8rem; }
+.fn-example-label {
+  font-size: 11px; color: var(--text-dim); text-transform: uppercase;
+  letter-spacing: 0.1em; margin-bottom: 0.4rem;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center; padding: 2rem;
+  color: var(--text-dim); font-size: 12px;
+  margin-top: 4rem;
+}
+footer a { color: var(--accent); text-decoration: none; }
+
+/* ── SECTION TITLE ── */
+.sec-title {
+  font-family: var(--sans); font-weight: 800;
+  font-size: 1.6rem; color: var(--text-hi);
+  margin-bottom: 0.4rem;
+}
+.sec-sub {
+  color: var(--text-dim); font-size: 13px; margin-bottom: 2rem;
+}
+.divider { height: 1px; background: var(--border); margin: 2rem 0; }
+
+/* ── ANIM ── */
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+.section.active { animation: fadeIn 0.2s ease; }
+
+.highlight-box {
+  background: rgba(0,200,255,0.05);
+  border: 1px solid rgba(0,200,255,0.2);
+  border-radius: 8px; padding: 1rem 1.2rem;
+  font-size: 13px; margin: 1rem 0;
+}
+.highlight-box strong { color: var(--accent); }
+
+/* ── OS TABS ── */
+.os-tabs {
+  display: flex; gap: 4px; margin-bottom: 1.8rem;
+}
+.os-tab-btn {
+  background: none; border: 1px solid var(--border);
+  color: var(--text-dim); padding: 6px 18px;
+  border-radius: 6px; cursor: pointer;
+  font-family: var(--mono); font-size: 12px;
+  transition: all 0.15s;
+}
+.os-tab-btn:hover { color: var(--text); border-color: var(--text-dim); }
+.os-tab-btn.active {
+  border-color: var(--accent); color: var(--accent);
+  background: rgba(0,200,255,0.07);
+}
+.os-panel { display: none; }
+.os-panel.active { display: block; animation: fadeIn 0.15s ease; }
+
+/* ── DOWNLOAD BUTTON ── */
+.dl-btn {
+  display: inline-block;
+  background: rgba(0,200,255,0.08);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 7px 18px; border-radius: 6px;
+  font-family: var(--mono); font-size: 13px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.dl-btn:hover { background: rgba(0,200,255,0.18); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">IoT<span>-Vertebrae</span></div>
+  <div class="lang-switcher">
+    <button class="lang-btn" data-lang="ca">CA</button>
+    <button class="lang-btn" data-lang="es">ES</button>
+    <button class="lang-btn active" data-lang="en">EN</button>
+  </div>
+</header>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div class="hero">
+  <div>
+    <div class="hero-title" data-i18n="hero.title">
+      Arduino library for<br><span class="hl">IoT-Vertebrae</span>
+    </div>
+    <p class="hero-desc" data-i18n="hero.desc">
+      IoT-Vertebrae is an Arduino library for ESP32 platforms that provides
+      a clean API to communicate with modular digital and analog I/O nodes
+      over a CAN bus.
+    </p>
+    <div class="badge-row">
+      <span class="badge badge-blue">ESP32-S3 (head02)</span>
+      <span class="badge badge-green">ESP32 Legacy (head01)</span>
+      <span class="badge badge-orange">CAN / TWAI 100 kbps</span>
+    </div>
+  </div>
+  <div class="hero-terminal">
+    <div class="term-bar">
+      <div class="term-dot td-r"></div>
+      <div class="term-dot td-y"></div>
+      <div class="term-dot td-g"></div>
+      <span class="term-title">BasicDigital.ino</span>
+    </div>
+    <div class="term-body">
+<span class="t-comment">// One-call init: power-on + CAN bus</span><br>
+<span class="t-kw">if</span> (<span class="t-fn">!</span>iotv.<span class="t-fn">begin</span>()) { … }<br>
+<br>
+<span class="t-comment">// Configure vertebra: A=input, B=output</span><br>
+iotv.<span class="t-fn">dsetup</span>(addr, <span class="t-kw">DIN</span>, <span class="t-kw">DOUT</span>);<br>
+<br>
+<span class="t-comment">// Read digital inputs</span><br>
+<span class="t-kw">uint8_t</span> val = iotv.<span class="t-fn">din</span>(addr, <span class="t-kw">SIDE_A</span>);<br>
+<br>
+<span class="t-comment">// Read analog (non-blocking, async)</span><br>
+<span class="t-kw">float</span> v = iotv.<span class="t-fn">iainv</span>(addr, <span class="t-kw">SIDE_A</span>, <span class="t-num">1</span>);<br>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ TABS ═══════════════ -->
+<div class="container">
+<div class="nav-tabs">
+  <button class="tab-btn active" data-tab="install" data-i18n="tab.install">Installation</button>
+  <button class="tab-btn" data-tab="examples" data-i18n="tab.examples">Examples</button>
+  <button class="tab-btn" data-tab="api" data-i18n="tab.api">API Reference</button>
+</div>
+</div>
+
+<!-- ═══════════════ INSTALL ═══════════════ -->
+<!-- ═══════════════ INSTALL ═══════════════ -->
+<div class="section active container" id="tab-install">
+  <div class="sec-title" data-i18n="install.title">Installation</div>
+  <p class="sec-sub" data-i18n="install.sub">Add the board URLs to Arduino IDE, then install the packages.</p>
+
+  <div class="install-grid">
+    <div class="card">
+      <div class="card-title"><div class="dot" style="background:var(--accent)"></div> ESP32-S3 — head02</div>
+      <p data-i18n="install.s3.desc">For boards based on <strong>ESP32-S3-WROOM</strong> (IDF 5.1). CAN TX: GPIO17 / RX: GPIO18.</p>
+      <div class="url-box" onclick="copyUrl(this)">
+        https://iotv.binefa.cat/arduino/iot-vertebrae/package_iotv_index.json
+        <span class="copy-hint" data-i18n="copy">copy</span>
+      </div>
+      <div class="badge-row">
+        <span class="badge badge-blue" id="ver-s3">v1.0.23</span>
+        <span class="badge badge-green">FQBN: IoTVertebrae:esp32:iot_vertebrae</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="dot" style="background:var(--accent3)"></div> ESP32 Legacy — head01</div>
+      <p data-i18n="install.leg.desc">For boards based on <strong>ESP32-WROOM-32D</strong> (IDF 4.4). CAN TX: GPIO27 / RX: GPIO26.</p>
+      <div class="url-box" onclick="copyUrl(this)">
+        https://iotv.binefa.cat/arduino/iot-vertebrae-legacy/package_iotv_legacy_index.json
+        <span class="copy-hint" data-i18n="copy">copy</span>
+      </div>
+      <div class="badge-row">
+        <span class="badge badge-green" id="ver-leg">v1.0.6</span>
+        <span class="badge badge-orange">FQBN: IoTVertebrae-legacy:esp32:iot_vertebrae_legacy</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OS tabs -->
+  <div class="os-tabs">
+    <button class="os-tab-btn active" data-os="linux" data-i18n="install.os.linux">Linux / macOS</button>
+    <button class="os-tab-btn" data-os="windows">Windows</button>
+  </div>
+
+  <!-- ── LINUX ── -->
+  <div class="os-panel active" id="os-linux">
+    <div class="sec-title" style="font-size:1.1rem;margin-bottom:1.5rem" data-i18n="install.steps.title">Steps — Arduino IDE 2</div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body" data-i18n="install.step1">
+        Open <strong>File → Preferences</strong>. Add all three URLs to <strong>Additional boards manager URLs</strong> (one per line):
+        <div class="url-box" onclick="copyUrl(this)" style="margin-top:0.6rem">
+          https://raw.githubusercontent.com/vishalsoniindia/Multi_ESP32_Package/refs/heads/main/package_multi_esp32_index.json
+          <span class="copy-hint" data-i18n="copy">copy</span>
+        </div>
+        <div class="url-box" onclick="copyUrl(this)">
+          https://iotv.binefa.cat/arduino/iot-vertebrae/package_iotv_index.json
+          <span class="copy-hint" data-i18n="copy">copy</span>
+        </div>
+        <div class="url-box" onclick="copyUrl(this)">
+          https://iotv.binefa.cat/arduino/iot-vertebrae-legacy/package_iotv_legacy_index.json
+          <span class="copy-hint" data-i18n="copy">copy</span>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body" data-i18n="install.step2">
+        Open <strong>Tools → Board → Boards Manager</strong>. Install in this order:
+        <ol style="margin-top:0.5rem;padding-left:1.2rem;line-height:2">
+          <li><code>esp32_board_0</code> version <strong>2.0.17</strong> (required for Legacy)</li>
+          <li><code>esp32_board_1</code> version <strong>3.0.7</strong> (required for ESP32-S3)</li>
+          <li><code>IoTVertebrae</code> (ESP32-S3) and/or <code>IoTVertebrae-legacy</code> (ESP32)</li>
+        </ol>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body" data-i18n="install.step3">
+        Select the board: <strong>Tools → Board → IoT-Vertebrae Boards → IoT-Vertebrae (ESP32-S3)</strong> or the Legacy variant.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body" data-i18n="install.step4">
+        Open an example: <strong>File → Examples → IoTVertebrae → FullDemo</strong>. Compile and upload.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sec-title" style="font-size:1.1rem;margin-bottom:1.5rem">arduino-cli</div>
+    <pre><span class="t-comment"># Add all index URLs (once)</span>
+arduino-cli config add board_manager.additional_urls \
+  https://raw.githubusercontent.com/vishalsoniindia/Multi_ESP32_Package/refs/heads/main/package_multi_esp32_index.json
+arduino-cli config add board_manager.additional_urls \
+  https://iotv.binefa.cat/arduino/iot-vertebrae/package_iotv_index.json
+arduino-cli config add board_manager.additional_urls \
+  https://iotv.binefa.cat/arduino/iot-vertebrae-legacy/package_iotv_legacy_index.json
+
+<span class="t-comment"># Update index and install base packages first</span>
+arduino-cli core update-index
+arduino-cli core install esp32_board_0:esp32@2.0.17  <span class="t-comment"># required for Legacy</span>
+arduino-cli core install esp32_board_1:esp32@3.0.7   <span class="t-comment"># required for S3</span>
+arduino-cli core install IoTVertebrae:esp32           <span class="t-comment"># S3</span>
+arduino-cli core install IoTVertebrae-legacy:esp32    <span class="t-comment"># Legacy</span>
+
+<span class="t-comment"># Compile</span>
+arduino-cli compile --fqbn IoTVertebrae:esp32:iot_vertebrae MySketch.ino</pre>
+  </div>
+
+  <!-- ── WINDOWS ── -->
+  <div class="os-panel" id="os-windows">
+    <div class="sec-title" style="font-size:1.1rem;margin-bottom:1.5rem" data-i18n="install.win.steps.title">Steps — Arduino IDE 2</div>
+
+    <div class="highlight-box" style="margin-bottom:1.5rem">
+      <strong data-i18n="install.win.note.label">&#9888; Windows prerequisite:</strong>
+      <span data-i18n="install.win.note.text"> The Espressif base board packages must be installed first. Without this step, compilation fails due to missing SDK headers.</span>
+    </div>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body" data-i18n="install.win.step1">
+        Open <strong>File &#8594; Preferences</strong>. Add all three URLs to <strong>Additional boards manager URLs</strong> (one per line):
+        <div class="url-box" onclick="copyUrl(this)" style="margin-top:0.6rem">
+          https://raw.githubusercontent.com/vishalsoniindia/Multi_ESP32_Package/refs/heads/main/package_multi_esp32_index.json
+          <span class="copy-hint" data-i18n="copy">copy</span>
+        </div>
+        <div class="url-box" onclick="copyUrl(this)">
+          https://iotv.binefa.cat/arduino/iot-vertebrae/package_iotv_index.json
+          <span class="copy-hint" data-i18n="copy">copy</span>
+        </div>
+        <div class="url-box" onclick="copyUrl(this)">
+          https://iotv.binefa.cat/arduino/iot-vertebrae-legacy/package_iotv_legacy_index.json
+          <span class="copy-hint" data-i18n="copy">copy</span>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body" data-i18n="install.win.step2">
+        Open <strong>Boards Manager</strong>. Install in this order:
+        <ol style="margin-top:0.5rem;padding-left:1.2rem;line-height:2">
+          <li><code>esp32_board_0</code> version <strong>2.0.17</strong> (required for Legacy)</li>
+          <li><code>esp32_board_1</code> version <strong>3.0.7</strong> (required for ESP32-S3)</li>
+          <li><code>IoTVertebrae</code> (ESP32-S3) and/or <code>IoTVertebrae-legacy</code> (ESP32)</li>
+        </ol>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body" data-i18n="install.win.step3">
+        Select the board and COM port. Open an example and compile.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body" data-i18n="install.win.step4">
+        If the legacy compilation fails with <em>"filename or extension is too long"</em>, use the <strong>external CLI</strong> with a short path. Download the automated install script and run it from PowerShell:
+        <div style="margin-top:0.8rem">
+          <a href="https://iotv.binefa.cat/arduino/install-iotv-windows.ps1" class="dl-btn" download>
+            &#8659; install-iotv-windows.ps1
+          </a>
+        </div>
+        <pre style="margin-top:0.8rem"><span class="t-comment"># Run from the folder where the script was downloaded:</span>
+powershell -ExecutionPolicy Bypass -File .\install-iotv-windows.ps1</pre>
+        <p style="margin-top:0.6rem;font-size:12px;color:var(--text-dim)">The script installs arduino-cli to <code>C:\Ar</code> with a short path to avoid the Windows filename length limit, and sets up both IoTVertebrae board packages.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sec-title" style="font-size:1.1rem;margin-bottom:1.5rem">arduino-cli (PowerShell)</div>
+    <pre><span class="t-comment"># Once installed by the script, compile with:</span>
+$CLI = <span class="t-str">"C:\Users\$env:USERNAME\AppData\Local\arduino-cli\arduino-cli.exe"</span>
+$CFG = <span class="t-str">"C:\Ar\arduino-cli.yaml"</span>
+
+<span class="t-comment"># ESP32-S3</span>
+&amp; $CLI --config-file $CFG compile `
+  --fqbn <span class="t-str">"IoTVertebrae:esp32:iot_vertebrae"</span> sketch.ino
+
+<span class="t-comment"># ESP32 Legacy</span>
+&amp; $CLI --config-file $CFG compile `
+  --fqbn <span class="t-str">"IoTVertebrae-legacy:esp32:iot_vertebrae_legacy"</span> sketch.ino
+
+<span class="t-comment"># Upload (replace COM3 with the correct port)</span>
+&amp; $CLI --config-file $CFG upload `
+  --fqbn <span class="t-str">"IoTVertebrae-legacy:esp32:iot_vertebrae_legacy"</span> `
+  --port COM3 sketch.ino</pre>
+  </div>
+</div>
+
+<div class="section container" id="tab-examples">
+  <div class="sec-title" data-i18n="ex.title">Examples</div>
+  <p class="sec-sub" data-i18n="ex.sub">Three ready-to-upload sketches included in both packages.</p>
+
+  <div class="examples-grid">
+    <div class="ex-card">
+      <div class="ex-name">BasicDigital</div>
+      <p class="ex-desc" data-i18n="ex.basic.desc">Demonstrates all digital I/O operations. Configure a vertebra, read inputs synchronously, and write outputs.</p>
+      <ul class="ex-features">
+        <li data-i18n="ex.basic.f1">dsetup() — configure sides as DIN / DOUT</li>
+        <li data-i18n="ex.basic.f2">din() — synchronous read</li>
+        <li data-i18n="ex.basic.f3">dout() — write full byte</li>
+        <li data-i18n="ex.basic.f4">dversion() / getdsetup() — info</li>
+      </ul>
+    </div>
+    <div class="ex-card">
+      <div class="ex-name">BasicAnalog</div>
+      <p class="ex-desc" data-i18n="ex.analog.desc">Demonstrates all analog I/O operations, both synchronous and non-blocking via internal memory.</p>
+      <ul class="ex-features">
+        <li data-i18n="ex.analog.f1">aoutv() — write DAC in volts (0–10 V)</li>
+        <li data-i18n="ex.analog.f2">ainv() — synchronous ADC read</li>
+        <li data-i18n="ex.analog.f3">setAinFreq() — enable periodic async push</li>
+        <li data-i18n="ex.analog.f4">iainv() — non-blocking memory read</li>
+      </ul>
+    </div>
+    <div class="ex-card">
+      <div class="ex-name">FullDemo</div>
+      <p class="ex-desc" data-i18n="ex.full.desc">Complete demonstration of the entire API. Both digital and analog vertebrae at the same address. Includes async digital change callback.</p>
+      <ul class="ex-features">
+        <li data-i18n="ex.full.f1">All digital and analog functions</li>
+        <li data-i18n="ex.full.f2">onDinChange() async callback (safe volatile flag)</li>
+        <li data-i18n="ex.full.f3">idin() / idinbit() — memory reads</li>
+        <li data-i18n="ex.full.f4">Triangular wave on aoutv()</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <strong data-i18n="ex.note.label">Note — power-on sequence:</strong>
+    <span data-i18n="ex.note.text"> Since v0.2, <code>begin()</code> automatically handles the power-on sequence (GPIO raise + stabilization delays). No manual <code>pinMode</code> / <code>delay</code> needed in <code>setup()</code>. Use <code>begin(tx, rx, bitrate, false)</code> to skip power-on if the bus is already powered.</span>
+  </div>
+</div>
+
+<!-- ═══════════════ API ═══════════════ -->
+<div class="section container" id="tab-api">
+  <div class="sec-title" data-i18n="api.title">API Reference</div>
+  <p class="sec-sub" data-i18n="api.sub">Global instance: <code>iotv</code> — include with <code>#include &lt;IoTVertebrae.h&gt;</code></p>
+
+  <!-- INIT -->
+  <div class="api-category">
+    <div class="api-cat-title" data-i18n="api.cat.init">Initialization</div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">bool </span><span class="name">begin</span><span class="punc">()</span></span>
+        <span class="fn-tag tag-block" data-i18n="tag.blocking">blocking</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.begin0.desc">Initializes the CAN bus using the default pins and bitrate defined in the board package. Automatically performs the power-on sequence (raises 3.3V rail, then 24V rail, waits for stabilization). Returns <code>true</code> on success.</p>
+        <div class="fn-example">
+          <div class="fn-example-label" data-i18n="example">example</div>
+          <pre><span class="t-kw">if</span> (!iotv.<span class="t-fn">begin</span>()) {
+  Serial.<span class="t-fn">println</span>(<span class="t-str">"CAN error"</span>);
+  <span class="t-kw">while</span> (<span class="t-kw">true</span>);
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">bool </span><span class="name">begin</span><span class="punc">(</span><span class="param-t">int </span><span class="param-n">txPin</span><span class="punc">, </span><span class="param-t">int </span><span class="param-n">rxPin</span><span class="punc">, </span><span class="param-t">uint32_t </span><span class="param-n">bitrate</span><span class="punc">, </span><span class="param-t">bool </span><span class="param-n">doPowerOn</span><span class="punc">)</span></span>
+        <span class="fn-tag tag-block" data-i18n="tag.blocking">blocking</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.begin1.desc">Full overload. Specify custom CAN pins and bitrate. Set <code>doPowerOn = false</code> to skip the power-on sequence (useful when the bus is already powered or in lab bench setups).</p>
+        <table class="params-table">
+          <tr><th data-i18n="param">param</th><th data-i18n="type">type</th><th data-i18n="desc">description</th></tr>
+          <tr><td>txPin</td><td>int</td><td data-i18n="api.begin1.p1">CAN TX GPIO number</td></tr>
+          <tr><td>rxPin</td><td>int</td><td data-i18n="api.begin1.p2">CAN RX GPIO number</td></tr>
+          <tr><td>bitrate</td><td>uint32_t</td><td data-i18n="api.begin1.p3">100000 / 250000 / 500000 bps</td></tr>
+          <tr><td>doPowerOn</td><td>bool</td><td data-i18n="api.begin1.p4">true = perform power-on sequence</td></tr>
+        </table>
+        <div class="fn-example">
+          <div class="fn-example-label" data-i18n="example">example</div>
+          <pre>iotv.<span class="t-fn">begin</span>(<span class="t-num">17</span>, <span class="t-num">18</span>, <span class="t-num">100000</span>, <span class="t-kw">false</span>); <span class="t-comment">// skip power-on</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">void </span><span class="name">end</span><span class="punc">()</span></span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.end.desc">Stops the TWAI driver, deletes FreeRTOS queues and dispatcher task, then powers off (24V first, then 3.3V).</p>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">static uint8_t </span><span class="name">addr</span><span class="punc">(</span><span class="param-t">const char* </span><span class="param-n">binStr</span><span class="punc">)</span></span>
+        <span class="fn-tag tag-static">static</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.addr.desc">Converts a 4-bit binary string to an address byte (0–15).</p>
+        <div class="fn-example">
+          <div class="fn-example-label" data-i18n="example">example</div>
+          <pre><span class="t-kw">uint8_t</span> a = iotv.<span class="t-fn">addr</span>(<span class="t-str">"0101"</span>); <span class="t-comment">// → 5</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIGITAL CONFIG -->
+  <div class="api-category">
+    <div class="api-cat-title" data-i18n="api.cat.dig">Digital vertebra — configuration</div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">void </span><span class="name">dsetup</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">, </span><span class="param-t">IotvDigMode </span><span class="param-n">modeA</span><span class="punc">, </span><span class="param-t">IotvDigMode </span><span class="param-n">modeB</span><span class="punc">)</span></span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.dsetup.desc">Configures the operating mode of both sides of a digital vertebra. Sends one or two CAN frames as required by the protocol.</p>
+        <table class="params-table">
+          <tr><th data-i18n="param">param</th><th data-i18n="type">type</th><th data-i18n="values">values</th></tr>
+          <tr><td>addr</td><td>uint8_t</td><td>0–15</td></tr>
+          <tr><td>modeA / modeB</td><td>IotvDigMode</td><td><code>DIN</code>, <code>DOUT</code>, <code>PWM</code>, <code>TOUCH</code>, <code>NONE</code></td></tr>
+        </table>
+        <div class="fn-example">
+          <div class="fn-example-label" data-i18n="example">example</div>
+          <pre>iotv.<span class="t-fn">dsetup</span>(addr, <span class="t-kw">DIN</span>, <span class="t-kw">DOUT</span>); <span class="t-comment">// A=input, B=output</span>
+iotv.<span class="t-fn">dsetup</span>(addr, <span class="t-kw">PWM</span>, <span class="t-kw">DIN</span>);  <span class="t-comment">// A=PWM output, B=input</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">String </span><span class="name">dversion</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">)</span></span>
+        <span class="fn-tag tag-block" data-i18n="tag.blocking">blocking</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.dversion.desc">Reads the firmware version string from a digital vertebra (e.g. <code>"1.5"</code>). Returns <code>""</code> on timeout.</p>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">String </span><span class="name">getdsetup</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">)</span></span>
+        <span class="fn-tag tag-block" data-i18n="tag.blocking">blocking</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.getdsetup.desc">Reads the current configuration from the vertebra and returns a human-readable string (e.g. <code>"A:din, B:dout"</code>).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIGITAL RW -->
+  <div class="api-category">
+    <div class="api-cat-title" data-i18n="api.cat.digrw">Digital vertebra — read / write</div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">uint8_t </span><span class="name">din</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">, </span><span class="param-t">IotvSide </span><span class="param-n">side</span><span class="punc">)</span></span>
+        <span class="fn-tag tag-sync">sync</span>
+        <span class="fn-tag tag-block" data-i18n="tag.blocking">blocking</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.din.desc">Sends an RTR request and waits up to 500 ms for the vertebra to reply with the 8-bit input state (active-high corrected). Returns 0 on timeout. Also updates the internal memory so a subsequent <code>idin()</code> reflects this read.</p>
+        <div class="fn-example">
+          <div class="fn-example-label" data-i18n="example">example</div>
+          <pre><span class="t-kw">uint8_t</span> v = iotv.<span class="t-fn">din</span>(addr, <span class="t-kw">SIDE_A</span>);</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">uint8_t </span><span class="name">idin</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">, </span><span class="param-t">IotvSide </span><span class="param-n">side</span><span class="punc">)</span></span>
+        <span class="fn-tag tag-async">non-blocking</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.idin.desc">Returns the last digital input value stored in internal memory by the dispatcher. Does not send any CAN frame — safe to call every loop iteration. Returns 0 if no data has been received yet for this address.</p>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">uint8_t </span><span class="name">idinbit</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">, </span><span class="param-t">IotvSide </span><span class="param-n">side</span><span class="punc">, </span><span class="param-t">uint8_t </span><span class="param-n">bit</span><span class="punc">)</span></span>
+        <span class="fn-tag tag-async">non-blocking</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.idinbit.desc">Returns a single bit (0 or 1) from the internal digital memory. <code>bit</code> is 0–7 (LSB first).</p>
+        <div class="fn-example">
+          <div class="fn-example-label" data-i18n="example">example</div>
+          <pre><span class="t-kw">uint8_t</span> b = iotv.<span class="t-fn">idinbit</span>(addr, <span class="t-kw">SIDE_A</span>, <span class="t-num">3</span>); <span class="t-comment">// bit 3</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">void </span><span class="name">dout</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">, </span><span class="param-t">IotvSide </span><span class="param-n">side</span><span class="punc">, </span><span class="param-t">uint8_t </span><span class="param-n">value</span><span class="punc">)</span></span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.dout.desc">Writes a full byte to a digital output side. All 8 outputs are updated in a single CAN frame.</p>
+        <div class="fn-example">
+          <div class="fn-example-label" data-i18n="example">example</div>
+          <pre>iotv.<span class="t-fn">dout</span>(addr, <span class="t-kw">SIDE_B</span>, <span class="t-num">0b00001111</span>); <span class="t-comment">// bits 0-3 ON</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">void </span><span class="name">doutbit</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">, </span><span class="param-t">IotvSide </span><span class="param-n">side</span><span class="punc">, </span><span class="param-t">uint8_t </span><span class="param-n">bit</span><span class="punc">, </span><span class="param-t">uint8_t </span><span class="param-n">val</span><span class="punc">)</span></span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.doutbit.desc">Writes a single output bit without affecting the others. <code>bit</code> is 0–7, <code>val</code> is 0 or 1.</p>
+        <div class="fn-example">
+          <div class="fn-example-label" data-i18n="example">example</div>
+          <pre>iotv.<span class="t-fn">doutbit</span>(addr, <span class="t-kw">SIDE_B</span>, <span class="t-num">2</span>, <span class="t-num">1</span>); <span class="t-comment">// set bit 2</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">void </span><span class="name">doutpwm</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">, </span><span class="param-t">IotvSide </span><span class="param-n">side</span><span class="punc">, </span><span class="param-t">uint8_t </span><span class="param-n">bit</span><span class="punc">, </span><span class="param-t">uint8_t </span><span class="param-n">val</span><span class="punc">)</span></span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.doutpwm.desc">Writes a PWM duty cycle (0–255) to a single output bit on a side configured as PWM. The side must have been set to <code>PWM</code> mode via <code>dsetup()</code>.</p>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">void </span><span class="name">onDinChange</span><span class="punc">(</span><span class="param-t">void (*cb)(</span><span class="param-n">uint8_t addr, uint8_t valA, uint8_t valB</span><span class="punc">))</span></span>
+        <span class="fn-tag tag-async">async callback</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.ondinchange.desc">Registers a callback invoked by the internal dispatcher (core 0) whenever a spontaneous digital change notification is received. <strong>Do not call Serial or other non-thread-safe functions inside the callback.</strong> Use a <code>volatile</code> flag and process it in <code>loop()</code>.</p>
+        <div class="fn-example">
+          <div class="fn-example-label" data-i18n="example">example</div>
+          <pre><span class="t-kw">volatile bool</span> changed = <span class="t-kw">false</span>;
+<span class="t-kw">volatile uint8_t</span> lastA, lastB;
+
+<span class="t-kw">void</span> <span class="t-fn">onChange</span>(<span class="t-kw">uint8_t</span> addr, <span class="t-kw">uint8_t</span> a, <span class="t-kw">uint8_t</span> b) {
+  lastA = a; lastB = b; changed = <span class="t-kw">true</span>; <span class="t-comment">// no Serial here!</span>
+}
+iotv.<span class="t-fn">onDinChange</span>(onChange);</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANALOG RW -->
+  <div class="api-category">
+    <div class="api-cat-title" data-i18n="api.cat.ana">Analog vertebra — read / write</div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">float </span><span class="name">ainv</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">, </span><span class="param-t">IotvSide </span><span class="param-n">side</span><span class="punc">, </span><span class="param-t">uint8_t </span><span class="param-n">channel</span><span class="punc">)</span></span>
+        <span class="fn-tag tag-sync">sync</span>
+        <span class="fn-tag tag-block" data-i18n="tag.blocking">blocking</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.ainv.desc">Sends an RTR request and returns the ADC reading in volts (range −10.0 to +10.0 V, 2 decimal places). Waits up to 500 ms. Note: ADC stabilizes ~330 ms after a DAC write; the first read after power-on may return −10.00 V.</p>
+        <div class="fn-example">
+          <div class="fn-example-label" data-i18n="example">example</div>
+          <pre><span class="t-kw">float</span> v = iotv.<span class="t-fn">ainv</span>(addr, <span class="t-kw">SIDE_A</span>, <span class="t-num">1</span>); <span class="t-comment">// channel 1</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">uint16_t </span><span class="name">ain</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">, </span><span class="param-t">IotvSide </span><span class="param-n">side</span><span class="punc">, </span><span class="param-t">uint8_t </span><span class="param-n">channel</span><span class="punc">)</span></span>
+        <span class="fn-tag tag-sync">sync</span>
+        <span class="fn-tag tag-block" data-i18n="tag.blocking">blocking</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.ain.desc">Same as <code>ainv()</code> but returns the raw 16-bit ADC value (0–26624). Use <code>ain2v()</code> to convert.</p>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">float </span><span class="name">iainv</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">, </span><span class="param-t">IotvSide </span><span class="param-n">side</span><span class="punc">, </span><span class="param-t">uint8_t </span><span class="param-n">channel</span><span class="punc">)</span></span>
+        <span class="fn-tag tag-async">non-blocking</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.iainv.desc">Returns the last analog value (in volts) stored in internal memory by the async dispatcher. Requires <code>setAinFreq()</code> to be called first. Returns 0.0 if no data yet. Safe to call every loop iteration.</p>
+        <div class="fn-example">
+          <div class="fn-example-label" data-i18n="example">example</div>
+          <pre><span class="t-comment">// In setup:</span>
+iotv.<span class="t-fn">setAinFreq</span>(addr, <span class="t-num">200</span>); <span class="t-comment">// 200 ms period</span>
+<span class="t-comment">// In loop:</span>
+<span class="t-kw">float</span> v = iotv.<span class="t-fn">iainv</span>(addr, <span class="t-kw">SIDE_A</span>, <span class="t-num">1</span>);</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">void </span><span class="name">setAinFreq</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">, </span><span class="param-t">uint32_t </span><span class="param-n">periodMs</span><span class="punc">)</span></span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.setainfreq.desc">Commands the analog vertebra to start pushing ADC readings autonomously every <code>periodMs</code> milliseconds. The dispatcher (running on core 0) receives these frames and updates internal memory. Pass <code>periodMs = 0</code> to disable. Recommended: 50–500 ms.</p>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">void </span><span class="name">aoutv</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">, </span><span class="param-t">IotvSide </span><span class="param-n">side</span><span class="punc">, </span><span class="param-t">uint8_t </span><span class="param-n">channel</span><span class="punc">, </span><span class="param-t">float </span><span class="param-n">volts</span><span class="punc">)</span></span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.aoutv.desc">Writes a voltage (0.0–10.0 V) to a DAC channel. The library converts to the 12-bit raw value (0–4095) and clamps to avoid accidental EEPROM writes on the vertebra firmware. ADC stabilization takes ~330 ms after a write.</p>
+        <div class="fn-example">
+          <div class="fn-example-label" data-i18n="example">example</div>
+          <pre>iotv.<span class="t-fn">aoutv</span>(addr, <span class="t-kw">SIDE_B</span>, <span class="t-num">1</span>, <span class="t-num">5.0f</span>); <span class="t-comment">// 5V on ch1</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">void </span><span class="name">aout</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">, </span><span class="param-t">IotvSide </span><span class="param-n">side</span><span class="punc">, </span><span class="param-t">uint8_t </span><span class="param-n">channel</span><span class="punc">, </span><span class="param-t">uint16_t </span><span class="param-n">val</span><span class="punc">)</span></span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.aout.desc">Raw DAC write. <code>val</code> is 0–4095 (0 V to 10 V). Use <code>v2aout()</code> to convert from volts.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANALOG INFO -->
+  <div class="api-category">
+    <div class="api-cat-title" data-i18n="api.cat.anainfo">Analog vertebra — information</div>
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">String </span><span class="name">aversion</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">)</span></span>
+        <span class="fn-tag tag-block" data-i18n="tag.blocking">blocking</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.aversion.desc">Returns the analog vertebra firmware version string (e.g. <code>"1.5"</code>).</p>
+      </div>
+    </div>
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">String </span><span class="name">getasetup</span><span class="punc">(</span><span class="param-t">uint8_t </span><span class="param-n">addr</span><span class="punc">)</span></span>
+        <span class="fn-tag tag-block" data-i18n="tag.blocking">blocking</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.getasetup.desc">Returns the analog vertebra side configuration as a string (e.g. <code>"A:ain, B:aout"</code>).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- UTILITIES -->
+  <div class="api-category">
+    <div class="api-cat-title" data-i18n="api.cat.util">Utilities</div>
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">static float </span><span class="name">ain2v</span><span class="punc">(</span><span class="param-t">uint16_t </span><span class="param-n">raw</span><span class="punc">)</span></span>
+        <span class="fn-tag tag-static">static</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.ain2v.desc">Converts raw ADC (0–26624) to voltage (−10.0 to +10.0 V, 2 decimal places). Formula: <code>((20×raw)/26624)−10</code>.</p>
+      </div>
+    </div>
+    <div class="fn-block">
+      <div class="fn-header" onclick="toggleFn(this)">
+        <span class="fn-sig"><span class="ret">static uint16_t </span><span class="name">v2aout</span><span class="punc">(</span><span class="param-t">float </span><span class="param-n">volts</span><span class="punc">)</span></span>
+        <span class="fn-tag tag-static">static</span>
+      </div>
+      <div class="fn-body">
+        <p class="fn-desc" data-i18n="api.v2aout.desc">Converts voltage (0.0–10.0 V) to raw DAC value (0–4095), clamped to avoid out-of-range values.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENUMS -->
+  <div class="api-category">
+    <div class="api-cat-title" data-i18n="api.cat.types">Types &amp; constants</div>
+    <div class="card">
+      <div class="card-title"><div class="dot"></div> IotvSide</div>
+      <pre><span class="t-kw">SIDE_A</span> = 0   <span class="t-comment">// rib connector A</span>
+<span class="t-kw">SIDE_B</span> = 1   <span class="t-comment">// rib connector B</span></pre>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <div class="card-title"><div class="dot" style="background:var(--accent2)"></div> IotvDigMode</div>
+      <pre><span class="t-kw">DIN</span>   = 0   <span class="t-comment">// digital input</span>
+<span class="t-kw">DOUT</span>  = 1   <span class="t-comment">// digital output</span>
+<span class="t-kw">PWM</span>   = 2   <span class="t-comment">// PWM output (one side only)</span>
+<span class="t-kw">TOUCH</span> = 3   <span class="t-comment">// touch input (side B only)</span>
+<span class="t-kw">NONE</span>  = 4   <span class="t-comment">// no rib connected</span></pre>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <div class="card-title"><div class="dot" style="background:var(--accent3)"></div> <span data-i18n="api.timing.title">Timing constants</span> (<span data-i18n="api.timing.sub">overridable with #define before #include</span>)</div>
+      <pre><span class="t-kw">IOTV_DELAY_3V3_MS</span>  1000  <span class="t-comment">// wait after 3.3V on</span>
+<span class="t-kw">IOTV_DELAY_24V_MS</span>  1000  <span class="t-comment">// wait after 24V on</span>
+<span class="t-kw">IOTV_DELAY_BUS_MS</span>   200  <span class="t-comment">// CAN bus stabilization</span></pre>
+    </div>
+  </div>
+</div>
+
+
+<footer>
+  IoT-Vertebrae — <a href="https://iotv.binefa.cat">iotv.binefa.cat</a>
+</footer>
+
+<script>
+// ── EN DEFAULTS (captured from HTML at load time) ─────────────────────────
+const EN_DEFAULT = {};
+document.querySelectorAll('[data-i18n]').forEach(el => {
+  const key = el.getAttribute('data-i18n');
+  if (!(key in EN_DEFAULT)) EN_DEFAULT[key] = el.innerHTML;
+});
+
+// ── TRANSLATIONS ──────────────────────────────────────────────────────────
+// EN is the HTML default. CA and ES override via data-i18n.
+const T = {
+  ca: {
+    "hero.title": "Biblioteca Arduino per a<br><span class='hl'>IoT-Vertebrae</span>",
+    "hero.desc": "IoT-Vertebrae és una biblioteca Arduino per a plataformes ESP32 que proporciona una API neta per comunicar-se amb nodes modulars d'E/S digital i analògica a través d'un bus CAN.",
+    "tab.install": "Instal·lació", "tab.examples": "Exemples", "tab.api": "Referència API",
+    "install.title": "Instal·lació",
+    "install.sub": "Afegeix les URLs del gestor de plaques a l'Arduino IDE i instal·la els paquets.",
+    "install.s3.desc": "Per a plaques basades en <strong>ESP32-S3-WROOM</strong> (IDF 5.1). CAN TX: GPIO17 / RX: GPIO18.",
+    "install.leg.desc": "Per a plaques basades en <strong>ESP32-WROOM-32D</strong> (IDF 4.4). CAN TX: GPIO27 / RX: GPIO26.",
+    "copy": "copia",
+    "install.os.linux": "Linux / macOS",
+    "install.steps.title": "Passos — Arduino IDE 2",
+    "install.step1": "Obre <strong>Fitxer → Preferències</strong>. Afegeix les tres URLs a <strong>URL addicionals del gestor de plaques</strong> (una per línia).",
+    "install.step2": "Obre <strong>Eines → Placa → Gestor de plaques</strong>. Instal·la en aquest ordre:<ol style=\"margin-top:0.5rem;padding-left:1.2rem;line-height:2\"><li><code>esp32_board_0</code> versió <strong>2.0.17</strong> (base per al Legacy)</li><li><code>esp32_board_1</code> versió <strong>3.0.7</strong> (base per a l'ESP32-S3)</li><li><code>IoTVertebrae</code> (ESP32-S3) i/o <code>IoTVertebrae-legacy</code> (ESP32)</li></ol>",
+    "install.step3": "Selecciona la placa: <strong>Eines → Placa → IoT-Vertebrae Boards → IoT-Vertebrae (ESP32-S3)</strong> o la variant Legacy.",
+    "install.step4": "Obre un exemple: <strong>Fitxer → Exemples → IoTVertebrae → FullDemo</strong>. Compila i puja.",
+    "install.win.steps.title": "Passos — Arduino IDE 2",
+    "install.win.note.label": "⚠ Prerequisit Windows:",
+    "install.win.note.text": " Cal instal·lar primer els board packages base d'Espressif. Sense aquest pas, la compilació falla per headers SDK no trobats.",
+    "install.win.step1": "Obre <strong>Fitxer → Preferències</strong>. Afegeix les tres URLs a <strong>URL addicionals del gestor de plaques</strong> (una per línia):",
+    "install.win.step2": "Obre el <strong>Gestor de plaques</strong>. Instal·la en aquest ordre:<ol style=\"margin-top:0.5rem;padding-left:1.2rem;line-height:2\"><li><code>esp32_board_0</code> versió <strong>2.0.17</strong> (base per al Legacy)</li><li><code>esp32_board_1</code> versió <strong>3.0.7</strong> (base per a l'ESP32-S3)</li><li><code>IoTVertebrae</code> (ESP32-S3) i/o <code>IoTVertebrae-legacy</code> (ESP32)</li></ol>",
+    "install.win.step3": "Selecciona la placa i el port COM. Obre un exemple i compila.",
+    "install.win.step4": "Si la compilació del legacy falla amb <em>\"filename or extension is too long\"</em>, cal usar el <strong>CLI extern</strong> amb path curt. Descarrega l'script i executa'l des de PowerShell:",
+    "ex.title": "Exemples",
+    "ex.sub": "Tres sketches llestos per pujar inclosos als dos paquets.",
+    "ex.basic.desc": "Demostra totes les operacions d'E/S digitals. Configura una vèrtebra, llegeix entrades síncronament i escriu sortides.",
+    "ex.basic.f1": "dsetup() — configura els costats com DIN / DOUT",
+    "ex.basic.f2": "din() — lectura síncrona",
+    "ex.basic.f3": "dout() — escriu byte sencer",
+    "ex.basic.f4": "dversion() / getdsetup() — informació",
+    "ex.analog.desc": "Demostra totes les operacions d'E/S analògiques, tant síncrones com no bloquejants via memòria interna.",
+    "ex.analog.f1": "aoutv() — escriu DAC en volts (0–10 V)",
+    "ex.analog.f2": "ainv() — lectura ADC síncrona",
+    "ex.analog.f3": "setAinFreq() — activa tramesa periòdica async",
+    "ex.analog.f4": "iainv() — lectura de memòria no bloquejant",
+    "ex.full.desc": "Demostració completa de tota l'API. Les dues vèrtebres a la mateixa adreça. Inclou callback async de canvis digitals.",
+    "ex.full.f1": "Totes les funcions digitals i analògiques",
+    "ex.full.f2": "onDinChange() callback async (flag volatile segur)",
+    "ex.full.f3": "idin() / idinbit() — lectures de memòria",
+    "ex.full.f4": "Ona triangular amb aoutv()",
+    "ex.note.label": "Nota — seqüència de power-on:",
+    "ex.note.text": " Des de la v0.2, <code>begin()</code> gestiona automàticament el power-on (pujada de GPIO + delays d'estabilització). No cal <code>pinMode</code> / <code>delay</code> manual al <code>setup()</code>. Usa <code>begin(tx, rx, bitrate, false)</code> per saltar el power-on si el bus ja té alimentació.",
+    "api.title": "Referència API",
+    "api.sub": "Instància global: <code>iotv</code> — inclou amb <code>#include &lt;IoTVertebrae.h&gt;</code>",
+    "api.cat.init": "Inicialització",
+    "api.cat.dig": "Vèrtebra digital — configuració",
+    "api.cat.digrw": "Vèrtebra digital — lectura / escriptura",
+    "api.cat.ana": "Vèrtebra analògica — lectura / escriptura",
+    "api.cat.anainfo": "Vèrtebra analògica — informació",
+    "api.cat.util": "Utilitats",
+    "api.cat.types": "Tipus i constants",
+    "tag.blocking": "bloquejant", "tag.async": "no bloquejant", "tag.static": "estàtic",
+    "param": "paràmetre", "type": "tipus", "desc": "descripció", "values": "valors", "example": "exemple",
+    "api.begin0.desc": "Inicialitza el bus CAN amb els pins i bitrate per defecte del board package. Fa automàticament la seqüència de power-on (puja el rail 3.3V, després el 24V, espera estabilització). Retorna <code>true</code> si tot ha anat bé.",
+    "api.begin1.desc": "Sobrecàrrega completa. Permet especificar pins CAN i bitrate personalitzats. Posa <code>doPowerOn = false</code> per saltar el power-on (útil si el bus ja té alimentació o en banc de laboratori).",
+    "api.begin1.p1": "Número GPIO del CAN TX",
+    "api.begin1.p2": "Número GPIO del CAN RX",
+    "api.begin1.p3": "100000 / 250000 / 500000 bps",
+    "api.begin1.p4": "true = fa la seqüència de power-on",
+    "api.end.desc": "Atura el driver TWAI, elimina les cues FreeRTOS i el task dispatcher, i apaga l'alimentació (primer 24V, després 3.3V).",
+    "api.addr.desc": "Converteix una cadena binària de 4 bits a un byte d'adreça (0–15).",
+    "api.dsetup.desc": "Configura el mode de funcionament dels dos costats d'una vèrtebra digital. Envia un o dos frames CAN segons el protocol.",
+    "api.dversion.desc": "Llegeix la versió del firmware d'una vèrtebra digital (p.ex. <code>\"1.5\"</code>). Retorna <code>\"\"</code> en timeout.",
+    "api.getdsetup.desc": "Llegeix la configuració actual de la vèrtebra i retorna un string llegible (p.ex. <code>\"A:din, B:dout\"</code>).",
+    "api.din.desc": "Envia un RTR i espera fins a 500 ms la resposta amb l'estat de les 8 entrades (corregit actiu alt). Retorna 0 en timeout. Actualitza també la memòria interna.",
+    "api.idin.desc": "Retorna l'últim valor d'entrades digitals desat a la memòria interna pel dispatcher. No envia cap frame CAN — segur cridar a cada iteració del loop. Retorna 0 si encara no hi ha dades.",
+    "api.idinbit.desc": "Retorna un bit individual (0 o 1) de la memòria digital interna. <code>bit</code> és 0–7 (LSB primer).",
+    "api.dout.desc": "Escriu un byte sencer a un costat de sortida digital. Les 8 sortides s'actualitzen en un sol frame CAN.",
+    "api.doutbit.desc": "Escriu un bit de sortida individual sense afectar els altres. <code>bit</code> és 0–7, <code>val</code> és 0 o 1.",
+    "api.doutpwm.desc": "Escriu un cicle de treball PWM (0–255) a un bit del costat configurat com PWM. El costat ha d'haver estat configurat amb <code>PWM</code> via <code>dsetup()</code>.",
+    "api.ondinchange.desc": "Registra un callback cridat pel dispatcher intern (core 0) quan es rep una notificació de canvi digital espontani. <strong>No cridar Serial ni altres funcions no thread-safe dins del callback.</strong> Usa un flag <code>volatile</code> i processa'l al <code>loop()</code>.",
+    "api.ainv.desc": "Envia un RTR i retorna la lectura ADC en volts (rang −10.0 a +10.0 V, 2 decimals). Espera fins a 500 ms. Nota: l'ADC tarda ~330 ms a estabilitzar-se després d'una escriptura DAC; la primera lectura just en arrencar pot retornar −10.00 V.",
+    "api.ain.desc": "Com <code>ainv()</code> però retorna el valor ADC cru de 16 bits (0–26624). Usa <code>ain2v()</code> per convertir.",
+    "api.iainv.desc": "Retorna l'últim valor analògic (en volts) desat a la memòria interna pel dispatcher async. Requereix haver cridat <code>setAinFreq()</code> prèviament. Retorna 0.0 si encara no hi ha dades. Segur cridar a cada iteració del loop.",
+    "api.setainfreq.desc": "Ordena a la vèrtebra analògica que enviï lectures ADC autònomament cada <code>periodMs</code> mil·lisegons. El dispatcher (core 0) rep els frames i actualitza la memòria interna. Passa <code>periodMs = 0</code> per desactivar. Recomanat: 50–500 ms.",
+    "api.aoutv.desc": "Escriu una tensió (0.0–10.0 V) a un canal DAC. La biblioteca converteix al valor cru de 12 bits (0–4095) i fa clamp per evitar escriptures accidentals a l'EEPROM del firmware de la vèrtebra. L'ADC tarda ~330 ms a estabilitzar-se.",
+    "api.aout.desc": "Escriptura DAC directa. <code>val</code> és 0–4095 (0 V a 10 V). Usa <code>v2aout()</code> per convertir des de volts.",
+    "api.aversion.desc": "Retorna la versió del firmware de la vèrtebra analògica (p.ex. <code>\"1.5\"</code>).",
+    "api.getasetup.desc": "Retorna la configuració dels costats de la vèrtebra analògica com a string (p.ex. <code>\"A:ain, B:aout\"</code>).",
+    "api.ain2v.desc": "Converteix ADC cru (0–26624) a voltatge (−10.0 a +10.0 V, 2 decimals). Fórmula: <code>((20×raw)/26624)−10</code>.",
+    "api.v2aout.desc": "Converteix voltatge (0.0–10.0 V) a valor DAC cru (0–4095), amb clamp per evitar valors fora de rang.",
+    "api.timing.title": "Constants de temps",
+    "api.timing.sub": "sobreescrivibles amb #define abans del #include"
+  },
+  es: {
+    "hero.title": "Biblioteca Arduino para<br><span class='hl'>IoT-Vertebrae</span>",
+    "hero.desc": "IoT-Vertebrae es una biblioteca Arduino para plataformas ESP32 que proporciona una API limpia para comunicarse con nodos modulares de E/S digital y analógica a través de un bus CAN.",
+    "tab.install": "Instalación", "tab.examples": "Ejemplos", "tab.api": "Referencia API",
+    "install.title": "Instalación",
+    "install.sub": "Añade las URLs del gestor de placas al Arduino IDE e instala los paquetes.",
+    "install.s3.desc": "Para placas basadas en <strong>ESP32-S3-WROOM</strong> (IDF 5.1). CAN TX: GPIO17 / RX: GPIO18.",
+    "install.leg.desc": "Para placas basadas en <strong>ESP32-WROOM-32D</strong> (IDF 4.4). CAN TX: GPIO27 / RX: GPIO26.",
+    "copy": "copiar",
+    "install.os.linux": "Linux / macOS",
+    "install.steps.title": "Pasos — Arduino IDE 2",
+    "install.step1": "Abre <strong>Archivo → Preferencias</strong>. Añade las tres URLs en <strong>URLs adicionales del gestor de placas</strong> (una por línea).",
+    "install.step2": "Abre <strong>Herramientas → Placa → Gestor de placas</strong>. Instala en este orden:<ol style=\"margin-top:0.5rem;padding-left:1.2rem;line-height:2\"><li><code>esp32_board_0</code> versión <strong>2.0.17</strong> (base para el Legacy)</li><li><code>esp32_board_1</code> versión <strong>3.0.7</strong> (base para el ESP32-S3)</li><li><code>IoTVertebrae</code> (ESP32-S3) y/o <code>IoTVertebrae-legacy</code> (ESP32)</li></ol>",
+    "install.step3": "Selecciona la placa: <strong>Herramientas → Placa → IoT-Vertebrae Boards → IoT-Vertebrae (ESP32-S3)</strong> o la variante Legacy.",
+    "install.step4": "Abre un ejemplo: <strong>Archivo → Ejemplos → IoTVertebrae → FullDemo</strong>. Compila y sube.",
+    "install.win.steps.title": "Pasos — Arduino IDE 2",
+    "install.win.note.label": "⚠ Prerrequisito Windows:",
+    "install.win.note.text": " Es necesario instalar primero los board packages base de Espressif. Sin este paso, la compilación falla por headers SDK no encontrados.",
+    "install.win.step1": "Abre <strong>Archivo → Preferencias</strong>. Añade las tres URLs en <strong>URLs adicionales del gestor de placas</strong> (una por línea):",
+    "install.win.step2": "Abre el <strong>Gestor de placas</strong>. Instala en este orden:<ol style=\"margin-top:0.5rem;padding-left:1.2rem;line-height:2\"><li><code>esp32_board_0</code> versión <strong>2.0.17</strong> (base para el Legacy)</li><li><code>esp32_board_1</code> versión <strong>3.0.7</strong> (base para el ESP32-S3)</li><li><code>IoTVertebrae</code> (ESP32-S3) y/o <code>IoTVertebrae-legacy</code> (ESP32)</li></ol>",
+    "install.win.step3": "Selecciona la placa y el puerto COM. Abre un ejemplo y compila.",
+    "install.win.step4": "Si la compilación del legacy falla con <em>\"filename or extension is too long\"</em>, es necesario usar el <strong>CLI externo</strong> con path corto. Descarga el script y ejecútalo desde PowerShell:",
+    "ex.title": "Ejemplos",
+    "ex.sub": "Tres sketches listos para subir incluidos en ambos paquetes.",
+    "ex.basic.desc": "Demuestra todas las operaciones de E/S digitales. Configura una vértebra, lee entradas síncronamente y escribe salidas.",
+    "ex.basic.f1": "dsetup() — configura los lados como DIN / DOUT",
+    "ex.basic.f2": "din() — lectura síncrona",
+    "ex.basic.f3": "dout() — escribe byte completo",
+    "ex.basic.f4": "dversion() / getdsetup() — información",
+    "ex.analog.desc": "Demuestra todas las operaciones de E/S analógicas, síncronas y no bloqueantes vía memoria interna.",
+    "ex.analog.f1": "aoutv() — escribe DAC en voltios (0–10 V)",
+    "ex.analog.f2": "ainv() — lectura ADC síncrona",
+    "ex.analog.f3": "setAinFreq() — activa envío periódico async",
+    "ex.analog.f4": "iainv() — lectura de memoria no bloqueante",
+    "ex.full.desc": "Demostración completa de toda la API. Ambas vértebras en la misma dirección. Incluye callback async de cambios digitales.",
+    "ex.full.f1": "Todas las funciones digitales y analógicas",
+    "ex.full.f2": "onDinChange() callback async (flag volatile seguro)",
+    "ex.full.f3": "idin() / idinbit() — lecturas de memoria",
+    "ex.full.f4": "Onda triangular con aoutv()",
+    "ex.note.label": "Nota — secuencia de power-on:",
+    "ex.note.text": " Desde la v0.2, <code>begin()</code> gestiona automáticamente el power-on. No se necesita <code>pinMode</code> / <code>delay</code> manual en <code>setup()</code>. Usa <code>begin(tx, rx, bitrate, false)</code> para omitir el power-on.",
+    "api.title": "Referencia API",
+    "api.sub": "Instancia global: <code>iotv</code> — incluir con <code>#include &lt;IoTVertebrae.h&gt;</code>",
+    "api.cat.init": "Inicialización",
+    "api.cat.dig": "Vértebra digital — configuración",
+    "api.cat.digrw": "Vértebra digital — lectura / escritura",
+    "api.cat.ana": "Vértebra analógica — lectura / escritura",
+    "api.cat.anainfo": "Vértebra analógica — información",
+    "api.cat.util": "Utilidades",
+    "api.cat.types": "Tipos y constantes",
+    "tag.blocking": "bloqueante", "tag.async": "no bloqueante", "tag.static": "estático",
+    "param": "parámetro", "type": "tipo", "desc": "descripción", "values": "valores", "example": "ejemplo",
+    "api.begin0.desc": "Inicializa el bus CAN con los pines y bitrate por defecto del board package. Realiza automáticamente la secuencia de power-on. Devuelve <code>true</code> si todo ha ido bien.",
+    "api.begin1.desc": "Sobrecarga completa. Permite especificar pines CAN y bitrate personalizados. Pon <code>doPowerOn = false</code> para omitir el power-on.",
+    "api.begin1.p1": "Número GPIO del CAN TX",
+    "api.begin1.p2": "Número GPIO del CAN RX",
+    "api.begin1.p3": "100000 / 250000 / 500000 bps",
+    "api.begin1.p4": "true = realiza la secuencia de power-on",
+    "api.end.desc": "Detiene el driver TWAI, elimina las colas FreeRTOS y el task dispatcher, y apaga la alimentación (primero 24V, luego 3.3V).",
+    "api.addr.desc": "Convierte una cadena binaria de 4 bits a un byte de dirección (0–15).",
+    "api.dsetup.desc": "Configura el modo de funcionamiento de ambos lados de una vértebra digital.",
+    "api.dversion.desc": "Lee la versión del firmware de una vértebra digital (p.ej. <code>\"1.5\"</code>). Devuelve <code>\"\"</code> en timeout.",
+    "api.getdsetup.desc": "Lee la configuración actual de la vértebra y devuelve un string legible (p.ej. <code>\"A:din, B:dout\"</code>).",
+    "api.din.desc": "Envía un RTR y espera hasta 500 ms la respuesta con el estado de las 8 entradas. Devuelve 0 en timeout.",
+    "api.idin.desc": "Devuelve el último valor de entradas digitales guardado en memoria interna. No envía ningún frame CAN.",
+    "api.idinbit.desc": "Devuelve un bit individual (0 o 1) de la memoria digital interna.",
+    "api.dout.desc": "Escribe un byte completo en un lado de salida digital.",
+    "api.doutbit.desc": "Escribe un bit de salida individual sin afectar los demás.",
+    "api.doutpwm.desc": "Escribe un ciclo de trabajo PWM (0–255) a un bit del lado configurado como PWM.",
+    "api.ondinchange.desc": "Registra un callback invocado por el dispatcher interno (core 0) cuando se recibe una notificación de cambio digital espontáneo. <strong>No llamar a Serial ni funciones no thread-safe dentro del callback.</strong>",
+    "api.ainv.desc": "Envía un RTR y devuelve la lectura ADC en voltios (rango −10.0 a +10.0 V). Espera hasta 500 ms.",
+    "api.ain.desc": "Como <code>ainv()</code> pero devuelve el valor ADC crudo de 16 bits (0–26624).",
+    "api.iainv.desc": "Devuelve el último valor analógico (en voltios) guardado en memoria interna. Requiere haber llamado <code>setAinFreq()</code> previamente.",
+    "api.setainfreq.desc": "Ordena a la vértebra analógica que envíe lecturas ADC autónomamente cada <code>periodMs</code> ms. Pasa <code>0</code> para desactivar.",
+    "api.aoutv.desc": "Escribe un voltaje (0.0–10.0 V) en un canal DAC. El ADC tarda ~330 ms en estabilizarse.",
+    "api.aout.desc": "Escritura DAC directa. <code>val</code> es 0–4095.",
+    "api.aversion.desc": "Devuelve la versión del firmware de la vértebra analógica.",
+    "api.getasetup.desc": "Devuelve la configuración de los lados de la vértebra analógica (p.ej. <code>\"A:ain, B:aout\"</code>).",
+    "api.ain2v.desc": "Convierte ADC crudo (0–26624) a voltaje (−10.0 a +10.0 V).",
+    "api.v2aout.desc": "Convierte voltaje (0.0–10.0 V) a valor DAC crudo (0–4095).",
+    "api.timing.title": "Constantes de tiempo",
+    "api.timing.sub": "sobreescribibles con #define antes del #include"
+  }
+};
+
+// ── LANGUAGE DETECTION ────────────────────────────────────────────────────
+function detectLang() {
+  const nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+  const l = nav.toLowerCase().slice(0, 2);
+  if (l === 'ca') return 'ca';
+  if (l === 'es') return 'es';
+  return 'en';
+}
+
+let currentLang = detectLang();
+
+function applyLang(lang) {
+  currentLang = lang;
+  const tr = T[lang];
+  if (!tr) {
+    // EN: restaurar textos originals i marcar botó
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (EN_DEFAULT[key] !== undefined) el.innerHTML = EN_DEFAULT[key];
+    });
+  } else {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (tr[key] !== undefined) el.innerHTML = tr[key];
+    });
+  }
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  document.documentElement.lang = lang;
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+});
+
+// ── OS TABS ───────────────────────────────────────────────────────────────
+document.querySelectorAll('.os-tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.os-tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.os-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('os-' + btn.dataset.os).classList.add('active');
+  });
+});
+
+// ── TABS ──────────────────────────────────────────────────────────────────
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ── ACCORDION ─────────────────────────────────────────────────────────────
+function toggleFn(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+// ── COPY URL ──────────────────────────────────────────────────────────────
+function copyUrl(el) {
+  const url = el.childNodes[0].textContent.trim();
+  navigator.clipboard.writeText(url).then(() => {
+    const hint = el.querySelector('.copy-hint');
+    const orig = hint.textContent;
+    hint.textContent = '✓';
+    setTimeout(() => hint.textContent = orig, 1500);
+  });
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+applyLang(currentLang);
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# ── Board packages (pesats, es serveixen des del VPS) ──────────────────────
+www/arduino/iot-vertebrae/*.zip
+www/arduino/iot-vertebrae-legacy/*.zip
+
+# ── Firmware binaris del programador web ───────────────────────────────────
+www/webPrg/firmware/*.bin
+www/webPrg/firmware/*.merged.bin
+www/webPrg/firmware/*.ino
+
+# ── Board source (codi ESP32 de tercers, no és nostre) ─────────────────────
+board-src/
+
+# ── Sistema operatiu i editors ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ── Docker (arxius locals que no van al repo) ──────────────────────────────
+docker-compose.override.yml
+.env
+
+# ── Logs ───────────────────────────────────────────────────────────────────
+*.log

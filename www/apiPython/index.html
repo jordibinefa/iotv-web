@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Python — IoT-Vertebrae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* ══ TOKENS — mode clar per defecte ══════════════════════════════════════ */
+:root {
+  --bg:          #f4f5f7;
+  --bg2:         #ffffff;
+  --bg3:         #ebedf2;
+  --border:      #d0d4de;
+  --accent:      #0077b6;
+  --accent2:     #e05c1a;
+  --accent3:     #2a9d3a;
+  --accent-can:  #0077b6;
+  --accent-i2c:  #7a22b8;
+  --accent-sim:  #c06010;
+  --text:        #3a4050;
+  --text-dim:    #8a90a0;
+  --text-hi:     #0d0f14;
+  --fn-color:    #0066cc;
+  --type-color:  #2a7a2a;
+  --str-color:   #a04020;
+  --kw-color:    #7a22b8;
+  --comment:     #9aa0b0;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Syne', sans-serif;
+  --radius: 10px;
+}
+html.dark {
+  --bg:          #0d0f14;
+  --bg2:         #13161e;
+  --bg3:         #1a1e2a;
+  --border:      #2a2f3f;
+  --accent:      #00c8ff;
+  --accent2:     #ff6b35;
+  --accent3:     #7fff6b;
+  --accent-can:  #00c8ff;
+  --accent-i2c:  #c792ea;
+  --accent-sim:  #f78c6c;
+  --text:        #c8d0e0;
+  --text-dim:    #5a6070;
+  --text-hi:     #eef2ff;
+  --fn-color:    #82aaff;
+  --type-color:  #c3e88d;
+  --str-color:   #f78c6c;
+  --kw-color:    #c792ea;
+  --comment:     #4a5568;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 100vh;
+  transition: background .2s, color .2s;
+}
+
+/* ══ HEADER ══════════════════════════════════════════════════════════════ */
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  position: sticky; top: 0;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+  transition: background .2s, border-color .2s;
+}
+.logo { font-family: var(--sans); font-size: 1.1rem; font-weight: 800;
+  letter-spacing: .05em; color: var(--text-hi); text-decoration: none; }
+.logo span { color: var(--accent); }
+.hdr-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lang-btn, .theme-btn {
+  background: none; border: 1px solid var(--border); color: var(--text-dim);
+  padding: 3px 9px; border-radius: 4px; cursor: pointer;
+  font-family: var(--mono); font-size: 12px; transition: all .15s; line-height: 1.4;
+}
+.lang-btn:hover, .lang-btn.active, .theme-btn:hover {
+  border-color: var(--accent); color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.lang-sep { color: var(--border); }
+
+/* ══ HERO ════════════════════════════════════════════════════════════════ */
+.hero { padding: 3.5rem 2rem 2rem; max-width: 900px; margin: 0 auto; }
+.hero-eyebrow {
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: .8rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--border);
+}
+.hero-title { font-family: var(--sans); font-size: clamp(1.8rem,4vw,2.8rem);
+  font-weight: 800; line-height: 1.1; color: var(--text-hi); margin-bottom: .8rem; }
+.hero-title .hl { color: var(--accent); }
+.hero-sub { font-size: .9rem; color: var(--text); line-height: 1.8;
+  max-width: 640px; margin-bottom: 1.5rem; }
+
+/* ══ BADGE ROW ═══════════════════════════════════════════════════════════ */
+.badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2rem; }
+.badge { font-size: 11px; padding: 3px 10px; border-radius: 20px; border: 1px solid; }
+.badge-blue   { border-color:var(--accent-can); color:var(--accent-can);
+  background:color-mix(in srgb,var(--accent-can) 8%,transparent); }
+.badge-purple { border-color:var(--accent-i2c); color:var(--accent-i2c);
+  background:color-mix(in srgb,var(--accent-i2c) 8%,transparent); }
+.badge-orange { border-color:var(--accent-sim); color:var(--accent-sim);
+  background:color-mix(in srgb,var(--accent-sim) 8%,transparent); }
+
+/* ══ SETUP CARD ══════════════════════════════════════════════════════════ */
+.setup-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  margin: 0 auto 1.5rem; max-width: 860px;
+  width: calc(100% - 4rem);
+}
+.setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+@media(max-width:640px){ .setup-grid { grid-template-columns: 1fr; } }
+.setup-title { font-family: var(--sans); font-weight: 700; font-size: .85rem;
+  color: var(--text-hi); margin-bottom: .8rem;
+  display: flex; align-items: center; gap: 8px; }
+.setup-title .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ══ MAIN TABS ═══════════════════════════════════════════════════════════ */
+.main-tabs-bar {
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem; display: flex; gap: 0;
+  max-width: 900px; margin: 0 auto; overflow-x: auto;
+}
+.main-tab-btn {
+  background: none; border: none; border-bottom: 2px solid transparent;
+  color: var(--text-dim); padding: .85rem 1.2rem;
+  cursor: pointer; font-family: var(--mono); font-size: 13px;
+  white-space: nowrap; transition: all .15s; margin-bottom: -1px;
+}
+.main-tab-btn:hover { color: var(--text); }
+.main-tab-btn.active-can  { color: var(--accent-can); border-bottom-color: var(--accent-can); }
+.main-tab-btn.active-i2c  { color: var(--accent-i2c); border-bottom-color: var(--accent-i2c); }
+.main-tab-btn.active-sim  { color: var(--accent-sim); border-bottom-color: var(--accent-sim); }
+
+/* ══ TAB PANELS ══════════════════════════════════════════════════════════ */
+.tab-panel { display: none; padding: 2rem 2rem 4rem; max-width: 900px; margin: 0 auto; }
+.tab-panel.active { display: block; animation: fadeIn .15s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+/* ══ SECTION TITLES ══════════════════════════════════════════════════════ */
+.sec-title { font-family: var(--sans); font-weight: 800; font-size: 1.3rem;
+  color: var(--text-hi); margin-bottom: .4rem; }
+.sec-sub { color: var(--text-dim); font-size: 13px; margin-bottom: 1.8rem; }
+
+/* ══ CATEGORY TITLES ═════════════════════════════════════════════════════ */
+.cat-title {
+  font-family: var(--sans); font-weight: 800; font-size: .7rem;
+  letter-spacing: .15em; text-transform: uppercase; color: var(--accent2);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: .4rem; margin: 2rem 0 1.2rem;
+}
+
+/* ══ FUNCTION BLOCKS ═════════════════════════════════════════════════════ */
+.fn-block {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); margin-bottom: .75rem; overflow: hidden;
+}
+.fn-header {
+  padding: .8rem 1.1rem; display: flex; align-items: baseline; gap: 10px;
+  flex-wrap: wrap; cursor: pointer; user-select: none; transition: background .15s;
+}
+.fn-header:hover { background: var(--bg3); }
+.fn-sig { font-size: 13px; font-weight: 600; color: var(--fn-color); }
+.fn-sig .ret   { color: var(--type-color); }
+.fn-sig .name  { color: var(--text-hi); }
+.fn-sig .pt    { color: var(--type-color); }
+.fn-sig .pn    { color: var(--text); }
+.fn-sig .pu    { color: var(--text-dim); }
+.fn-tag {
+  font-size: 10px; padding: 2px 6px; border-radius: 3px;
+  font-weight: 600; letter-spacing: .05em;
+}
+.tag-rpi    { background:color-mix(in srgb,var(--accent-can) 12%,transparent); color:var(--accent-can); }
+.tag-can    { background:color-mix(in srgb,var(--accent-can) 12%,transparent); color:var(--accent-can); }
+.tag-i2c    { background:color-mix(in srgb,var(--accent-i2c) 12%,transparent); color:var(--accent-i2c); }
+.tag-sim    { background:color-mix(in srgb,var(--accent-sim) 12%,transparent); color:var(--accent-sim); }
+.tag-async  { background:color-mix(in srgb,var(--accent3) 12%,transparent); color:var(--accent3); }
+.tag-util   { background:color-mix(in srgb,var(--accent2) 12%,transparent); color:var(--accent2); }
+
+.fn-body { display: none; padding: 0 1.1rem 1.1rem; border-top: 1px solid var(--border); }
+.fn-body.open { display: block; }
+.fn-desc { font-size: 13px; color: var(--text); margin: .7rem 0; line-height: 1.7; }
+
+/* ══ PARAMS TABLE ════════════════════════════════════════════════════════ */
+.params-table { width: 100%; border-collapse: collapse; margin: .6rem 0; }
+.params-table th {
+  text-align: left; font-size: 11px; color: var(--text-dim);
+  padding: 4px 8px; border-bottom: 1px solid var(--border);
+  font-weight: 400; text-transform: uppercase; letter-spacing: .1em;
+}
+.params-table td {
+  padding: 5px 8px; font-size: 12px; border-bottom: 1px solid color-mix(in srgb,var(--border) 50%,transparent);
+  vertical-align: top;
+}
+.params-table td:first-child { color: var(--text-hi); font-weight: 600; }
+.params-table td:nth-child(2){ color: var(--type-color); }
+.params-table td:nth-child(3){ color: var(--text); }
+
+/* ══ CODE BLOCKS ═════════════════════════════════════════════════════════ */
+pre, code { font-family: var(--mono); }
+pre {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 7px; padding: 1rem 1.2rem;
+  overflow-x: auto; font-size: 12.5px; line-height: 1.8; margin: .6rem 0;
+}
+code { background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 4px; padding: 1px 6px; font-size: 12px; color: var(--str-color); }
+.t-kw { color: var(--kw-color); }
+.t-fn { color: var(--fn-color); }
+.t-str { color: var(--str-color); }
+.t-num { color: var(--type-color); }
+.t-cmt { color: var(--comment); font-style: italic; }
+.fn-ex-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase;
+  letter-spacing: .1em; margin: .6rem 0 .3rem; }
+
+/* ══ HIGHLIGHT BOX ═══════════════════════════════════════════════════════ */
+.hl-box {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: 8px; padding: .9rem 1.1rem;
+  font-size: 13px; margin: 1rem 0; line-height: 1.7;
+}
+.hl-box.warn {
+  background: color-mix(in srgb, var(--accent2) 6%, transparent);
+  border-color: color-mix(in srgb, var(--accent2) 25%, transparent);
+}
+.hl-box strong { color: var(--accent); }
+.hl-box.warn strong { color: var(--accent2); }
+
+/* ══ DIFF TABLE ══════════════════════════════════════════════════════════ */
+.diff-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 12.5px; }
+.diff-table th {
+  padding: 7px 12px; background: var(--bg3); text-align: left;
+  border-bottom: 2px solid var(--border); font-size: 11px;
+  text-transform: uppercase; letter-spacing: .1em; color: var(--text-dim);
+}
+.diff-table td { padding: 6px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.diff-table td:first-child { color: var(--text-hi); font-weight: 600; }
+.diff-table td code { font-size: 11.5px; }
+.diff-table tr:last-child td { border-bottom: none; }
+
+/* ══ URL BOX ══════════════════════════════════════════════════════════════ */
+.url-box {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 6px; padding: 8px 12px; font-size: 12px; color: var(--accent);
+  word-break: break-all; margin: .5rem 0; position: relative; cursor: pointer;
+}
+.url-box:hover { border-color: var(--accent); }
+.copy-hint { position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  font-size: 11px; color: var(--text-dim); }
+
+/* ══ FOOTER ══════════════════════════════════════════════════════════════ */
+footer { border-top: 1px solid var(--border); text-align: center;
+  padding: 1.5rem 2rem; color: var(--text-dim); font-size: 12px; margin-top: 2rem; }
+footer a { color: var(--accent); text-decoration: none; }
+
+@media(max-width:600px){
+  header { padding: 0 1.2rem; }
+  .hero, .main-tabs-bar, .tab-panel { padding-left: 1.2rem; padding-right: 1.2rem; }
+  .setup-card { margin-left: 1.2rem; margin-right: 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ══════════════════════════════════════════════════════════ -->
+<header>
+  <a class="logo" href="/"><span>IoT</span>-Vertebrae</a>
+  <div class="hdr-right">
+    <button class="lang-btn" data-lang="ca">CA</button>
+    <span class="lang-sep">·</span>
+    <button class="lang-btn" data-lang="es">ES</button>
+    <span class="lang-sep">·</span>
+    <button class="lang-btn" data-lang="en">EN</button>
+    <span class="lang-sep" style="margin:0 2px"></span>
+    <button class="theme-btn" id="theme-btn" title="Canvia el tema">☀</button>
+  </div>
+</header>
+
+<!-- ═══ HERO ════════════════════════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-eyebrow" data-i18n="eyebrow">Raspberry Pi · Python</div>
+  <h1 class="hero-title">API <span class="hl">Python</span></h1>
+  <p class="hero-sub" data-i18n="heroSub">
+    Biblioteques Python per controlar l'IoT-Vertebrae des de Raspberry Pi, amb bus CAN (recomanat) o bus I2C. Inclou referència per al simulador en línia.
+  </p>
+  <div class="badge-row">
+    <span class="badge badge-blue" data-i18n="badgeCan">CAN v2.1 (recomanada)</span>
+    <span class="badge badge-purple">I2C</span>
+    <span class="badge badge-orange" data-i18n="badgeSim">Simulador en línia</span>
+    <span class="badge badge-blue">Raspberry Pi</span>
+  </div>
+</div>
+
+<!-- ═══ INSTAL·LACIÓ / SETUP ════════════════════════════════════════════ -->
+<div class="setup-card">
+  <div class="setup-grid">
+    <div>
+      <div class="setup-title">
+        <div class="dot" style="background:var(--accent-can)"></div>
+        <span data-i18n="setup.can.title">CAN bus — /boot/firmware/config.txt</span>
+      </div>
+      <pre><span class="t-cmt"># I2C + SPI</span>
+dtparam=i2c_arm=on
+dtparam=spi=on
+<span class="t-cmt"># MCP2515 (8 MHz, IRQ GPIO6)</span>
+dtoverlay=mcp2515-can0,oscillator=8000000,interrupt=6,spimaxfrequency=1000000
+dtoverlay=spi-bcm2835-overlay</pre>
+      <pre><span class="t-cmt"># Instal·lar python-can</span>
+sudo apt install -y python3-can</pre>
+    </div>
+    <div>
+      <div class="setup-title">
+        <div class="dot" style="background:var(--accent-i2c)"></div>
+        <span data-i18n="setup.i2c.title">I2C — /boot/firmware/config.txt</span>
+      </div>
+      <pre><span class="t-cmt"># Activar I2C</span>
+dtparam=i2c_arm=on</pre>
+      <pre><span class="t-cmt"># Instal·lar smbus</span>
+sudo apt install -y python3-smbus</pre>
+      <div class="hl-box" style="margin-top:.6rem;font-size:12px">
+        <strong data-i18n="setup.note.label">Nota:</strong>
+        <span data-i18n="setup.note.text"> Cada crida I2C obre i tanca el bus. No cal <code>can_on()</code> / <code>can_off()</code>.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PESTANYES ════════════════════════════════════════════════════════ -->
+<div class="main-tabs-bar">
+  <button class="main-tab-btn active-can" data-tab="can" data-i18n="tab.can">Bus CAN (v2.1)</button>
+  <button class="main-tab-btn" data-tab="i2c" data-i18n="tab.i2c">Bus I2C</button>
+  <button class="main-tab-btn" data-tab="sim" data-i18n="tab.sim">Simulador en línia</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     PANEL CAN
+════════════════════════════════════════════════════════════════════════ -->
+<div class="tab-panel active" id="tab-can">
+  <div class="sec-title" data-i18n="can.title">Bus CAN — can_iotv_v2_1.py</div>
+  <p class="sec-sub" data-i18n="can.sub">API recomanada per a Head02 (ESP32-S3). Comunicació via bus CAN a 100 kbps. Suporta callbacks asíncrons de canvis d'entrada digital.</p>
+
+  <!-- Ús ràpid -->
+  <div class="hl-box" style="margin-bottom:1.5rem">
+    <strong data-i18n="can.quick.label">Ús ràpid:</strong>
+    <pre style="margin:.5rem 0 0"><span class="t-kw">import</span> can_iotv_v2_1 <span class="t-kw">as</span> iotv
+
+iotv.<span class="t-fn">can_on</span>()
+<span class="t-fn">print</span>(iotv.<span class="t-fn">dversion</span>(<span class="t-str">'0000'</span>))   <span class="t-cmt"># '1.5'</span>
+<span class="t-fn">print</span>(iotv.<span class="t-fn">aversion</span>(<span class="t-str">'0000'</span>))   <span class="t-cmt"># '1.4'</span>
+iotv.<span class="t-fn">can_off</span>()</pre>
+    <div style="margin-top:.8rem;display:flex;gap:.6rem;flex-wrap:wrap">
+      <a href="can_iotv_v2_1.py" download style="display:inline-block;background:color-mix(in srgb,var(--accent-can) 10%,transparent);border:1px solid var(--accent-can);color:var(--accent-can);padding:5px 14px;border-radius:5px;font-family:var(--mono);font-size:12px;text-decoration:none">⬇ can_iotv_v2_1.py</a>
+      <a href="can_iotv_v2_0.py" download style="display:inline-block;background:color-mix(in srgb,var(--accent-can) 6%,transparent);border:1px solid var(--border);color:var(--text-dim);padding:5px 14px;border-radius:5px;font-family:var(--mono);font-size:12px;text-decoration:none">⬇ can_iotv_v2_0.py</a>
+      <a href="Head02TestRPi02.py" download style="display:inline-block;background:color-mix(in srgb,var(--accent-can) 6%,transparent);border:1px solid var(--border);color:var(--text-dim);padding:5px 14px;border-radius:5px;font-family:var(--mono);font-size:12px;text-decoration:none">⬇ Head02TestRPi02.py</a>
+    </div>
+  </div>
+
+  <!-- ── Bus ── -->
+  <div class="cat-title" data-i18n="cat.bus">Control del bus</div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">can_on</span><span class="pu">()</span></span>
+      <span class="fn-tag tag-rpi">RPi</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.can_on.desc">Activa la interfície CAN (<code>can0</code>) a 100 kbps. Executa <code>sudo ip link set up can0 type can bitrate 100000</code>. Cal cridar-la al principi de qualsevol programa.</p>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">can_off</span><span class="pu">()</span></span>
+      <span class="fn-tag tag-rpi">RPi</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.can_off.desc">Atura tots els listeners actius, tanca el bus CAN i executa <code>sudo ifconfig can0 down</code>. El tancament també es fa automàticament en sortir del programa (<code>atexit</code>).</p>
+    </div>
+  </div>
+
+  <!-- ── Digital ── -->
+  <div class="cat-title" data-i18n="cat.digital">Vèrtebra digital</div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">str </span><span class="name">din</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-can">CAN</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.din.desc">Llegeix les 8 entrades digitals d'un costat. Les entrades arriben en actiu baix des de la vèrtebra; la biblioteca les inverteix i retorna el byte en actiu alt com a string de 8 bits.</p>
+      <table class="params-table"><tr><th data-i18n="p">Paràmetre</th><th data-i18n="t">Tipus</th><th data-i18n="d">Descripció</th></tr>
+        <tr><td>addr</td><td>str</td><td data-i18n="p.addr">Adreça binària de 4 bits (ex: <code>'0000'</code>)</td></tr>
+        <tr><td>side</td><td>str</td><td data-i18n="p.side.ab"><code>'A'</code> o <code>'B'</code></td></tr>
+        <tr><td>→</td><td>str</td><td data-i18n="can.din.ret">String binari de 8 caràcters (ex: <code>'10110100'</code>), o <code>'Error'</code> en timeout</td></tr>
+      </table>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre>val = iotv.<span class="t-fn">din</span>(<span class="t-str">'0000'</span>, <span class="t-str">'B'</span>)  <span class="t-cmt"># ex: '00100100'</span>
+di1 = <span class="t-fn">bool</span>(<span class="t-fn">int</span>(val[<span class="t-num">6</span>]))        <span class="t-cmt"># bit DI1 (posició 6 des de l'esquerra)</span></pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">dout</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">, </span><span class="pt">int </span><span class="pn">value</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-can">CAN</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.dout.desc">Escriu el byte complet (0–255) a un costat de sortida digital. Els 8 LEDs/relès s'actualitzen en un sol missatge CAN.</p>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre>iotv.<span class="t-fn">dout</span>(<span class="t-str">'0000'</span>, <span class="t-str">'A'</span>, <span class="t-num">0xFF</span>)  <span class="t-cmt"># tots encesos</span>
+iotv.<span class="t-fn">dout</span>(<span class="t-str">'0000'</span>, <span class="t-str">'A'</span>, <span class="t-num">0x00</span>)  <span class="t-cmt"># tots apagats</span></pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">doutbit</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">, </span><span class="pt">int </span><span class="pn">posbyte</span><span class="pu">, </span><span class="pt">int </span><span class="pn">value</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-can">CAN</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.doutbit.desc">Escriu un bit individual de sortida sense afectar els altres. <code>posbyte</code> és 0 (DO0) a 7 (DO7). <code>value</code> és 0 o 1.</p>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre><span class="t-kw">for</span> bit <span class="t-kw">in</span> <span class="t-fn">range</span>(<span class="t-num">8</span>):
+    iotv.<span class="t-fn">doutbit</span>(<span class="t-str">'0000'</span>, <span class="t-str">'A'</span>, bit, <span class="t-num">1</span>)
+    time.<span class="t-fn">sleep</span>(<span class="t-num">0.1</span>)
+    iotv.<span class="t-fn">doutbit</span>(<span class="t-str">'0000'</span>, <span class="t-str">'A'</span>, bit, <span class="t-num">0</span>)</pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">dsetup</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">modeA</span><span class="pu">, </span><span class="pt">str </span><span class="pn">modeB</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-can">CAN</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.dsetup.desc">Configura els modes de treball dels dos costats d'una vèrtebra digital. El costat A pot ser <code>'din'</code>, <code>'dout'</code> o <code>'pwm'</code>. El costat B afegeix <code>'touch'</code>. Restriccions: PWM només pot estar a un costat; <code>'touch'</code> només al costat B.</p>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre>iotv.<span class="t-fn">dsetup</span>(<span class="t-str">'0000'</span>, <span class="t-str">'dout'</span>, <span class="t-str">'din'</span>)
+iotv.<span class="t-fn">dsetup</span>(<span class="t-str">'0001'</span>, <span class="t-str">'pwm'</span>, <span class="t-str">'din'</span>)</pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">str </span><span class="name">getdsetup</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-can">CAN</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.getdsetup.desc">Llegeix la configuració actual de la vèrtebra digital i retorna un string llegible.</p>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre>iotv.<span class="t-fn">getdsetup</span>(<span class="t-str">'0000'</span>)  <span class="t-cmt"># 'A:dout, B:din'</span></pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">str </span><span class="name">dversion</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-can">CAN</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.dversion.desc">Retorna la versió del firmware de la vèrtebra digital (ex: <code>'1.5'</code>), o <code>'0.0'</code> en timeout.</p>
+    </div>
+  </div>
+
+  <!-- ── Async callback ── -->
+  <div class="cat-title" data-i18n="cat.async">Canvis d'entrada asíncrons (nou a v2.1)</div>
+
+  <div class="hl-box" style="margin-bottom:1rem">
+    <strong data-i18n="can.async.explain.label">Com funciona:</strong>
+    <span data-i18n="can.async.explain.text"> La vèrtebra digital publica missatges espontanis quan detecta un canvi a qualsevol entrada. <code>on_din_change()</code> registra un callback que s'executa en un thread de fons sense fer polling, de manera que no col·lapsa el bus.</span>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">on_din_change</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">callable </span><span class="pn">callback</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-async">async</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.on_din_change.desc">Registra un callback per a canvis d'entrada digital espontanis de la vèrtebra a <code>addr</code>. El callback rep tres arguments: <code>addr</code> (int, adreça i2c), <code>val_a</code> (byte del costat A, actiu alt), <code>val_b</code> (byte del costat B, actiu alt). El callback s'executa en un thread de fons (core separat del <code>while True</code> principal).</p>
+      <div class="hl-box warn" style="margin:.6rem 0;font-size:12px">
+        <strong data-i18n="can.on_din_change.warn.label">Thread-safety:</strong>
+        <span data-i18n="can.on_din_change.warn.text"> No crideu funcions de bloqueig (sleep, can_on/off) dins del callback. Useu una variable compartida per coordinar amb el bucle principal.</span>
+      </div>
+      <div class="fn-ex-label" data-i18n="example">exemple complet (Head02TestRPi02)</div>
+      <pre>seq_running = <span class="t-kw">False</span>
+last_di1    = <span class="t-kw">None</span>
+
+<span class="t-kw">def</span> <span class="t-fn">on_din_change</span>(addr, val_a, val_b):
+    <span class="t-kw">global</span> seq_running, last_di1
+    di1 = <span class="t-fn">bool</span>(val_b &amp; <span class="t-num">0x02</span>)   <span class="t-cmt"># DI1 = bit 1 del costat B</span>
+    <span class="t-kw">if</span> di1 == last_di1: <span class="t-kw">return</span>
+    last_di1 = di1
+    <span class="t-kw">if</span> di1:
+        seq_running = <span class="t-kw">True</span>
+    <span class="t-kw">else</span>:
+        seq_running = <span class="t-kw">False</span>
+        iotv.<span class="t-fn">dout</span>(<span class="t-str">'0000'</span>, <span class="t-str">'A'</span>, <span class="t-num">0x00</span>)
+
+iotv.<span class="t-fn">can_on</span>()
+iotv.<span class="t-fn">dsetup</span>(<span class="t-str">'0000'</span>, <span class="t-str">'dout'</span>, <span class="t-str">'din'</span>)
+iotv.<span class="t-fn">on_din_change</span>(<span class="t-str">'0000'</span>, on_din_change)
+
+<span class="t-kw">while True</span>:
+    <span class="t-kw">if</span> seq_running:
+        <span class="t-cmt"># ... lògica de seqüència ...</span>
+        time.<span class="t-fn">sleep</span>(<span class="t-num">0.05</span>)</pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">off_din_change</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-async">async</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.off_din_change.desc">Cancel·la el listener de canvis digitals per a l'adreça indicada. Atura el thread de fons de manera neta.</p>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">off_all_din_change</span><span class="pu">()</span></span>
+      <span class="fn-tag tag-async">async</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.off_all.desc">Cancel·la tots els listeners actius. Es crida automàticament a <code>can_off()</code>.</p>
+    </div>
+  </div>
+
+  <!-- ── Analògic ── -->
+  <div class="cat-title" data-i18n="cat.analog">Vèrtebra analògica</div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">int </span><span class="name">ain</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">, </span><span class="pt">int </span><span class="pn">ndac</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-can">CAN</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.ain.desc">Llegeix una entrada analògica. <code>ndac</code> és 1, 2, 3 o 4. Retorna el valor cru de 16 bits (0–26624) corresponent a −10V..+10V, o <code>'Error'</code> en timeout.</p>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre>raw = iotv.<span class="t-fn">ain</span>(<span class="t-str">'0000'</span>, <span class="t-str">'B'</span>, <span class="t-num">1</span>)
+volts = iotv.<span class="t-fn">ain2v</span>(raw)   <span class="t-cmt"># ex: 4.98</span></pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">aout</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">, </span><span class="pt">int </span><span class="pn">ndac</span><span class="pu">, </span><span class="pt">int </span><span class="pn">value</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-can">CAN</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.aout.desc">Escriu un valor cru (0–4095) a un canal DAC. <code>ndac</code> és 1–4. Useu <code>v2aout()</code> per convertir des de volts. Per enregistrar un valor a l'EEPROM del DAC (default en reset), sumeu 4096 al valor. <strong data-i18n="can.aout.eeprom.warn">Limiteu les escriptures EEPROM a menys de 20.000 vegades.</strong></p>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre>iotv.<span class="t-fn">aout</span>(<span class="t-str">'0000'</span>, <span class="t-str">'B'</span>, <span class="t-num">1</span>, iotv.<span class="t-fn">v2aout</span>(<span class="t-num">5.0</span>))  <span class="t-cmt"># 5V al canal 1</span>
+<span class="t-cmt"># Enregistrar 9.3V a l'EEPROM del DAC canal 4:</span>
+iotv.<span class="t-fn">aout</span>(<span class="t-str">'0000'</span>, <span class="t-str">'B'</span>, <span class="t-num">4</span>, <span class="t-num">4096</span> + iotv.<span class="t-fn">v2aout</span>(<span class="t-num">9.3</span>))</pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">str </span><span class="name">aversion</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-can">CAN</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.aversion.desc">Retorna la versió del firmware de la vèrtebra analògica (ex: <code>'1.4'</code>), o <code>'0.0'</code> en timeout.</p>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">str </span><span class="name">getasetup</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-can">CAN</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.getasetup.desc">Llegeix la configuració de la vèrtebra analògica. Retorna string com <code>'A:ain, B:aout'</code>.</p>
+    </div>
+  </div>
+
+  <!-- ── Conversió ── -->
+  <div class="cat-title" data-i18n="cat.conv">Conversió de tensió</div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">float </span><span class="name">ain2v</span><span class="pu">(</span><span class="pt">int </span><span class="pn">ain_value</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-util">utilitat</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.ain2v.desc">Converteix el valor cru ADC (0–26624) a volts (−10.0 a +10.0 V, 2 decimals).</p>
+      <pre>iotv.<span class="t-fn">ain2v</span>(<span class="t-num">26624</span>)  <span class="t-cmt"># → 10.0</span>
+iotv.<span class="t-fn">ain2v</span>(<span class="t-num">13312</span>)  <span class="t-cmt"># → 0.0</span>
+iotv.<span class="t-fn">ain2v</span>(<span class="t-num">0</span>)      <span class="t-cmt"># → -10.0</span></pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">int </span><span class="name">v2aout</span><span class="pu">(</span><span class="pt">float </span><span class="pn">voltage_0_10</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-util">utilitat</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.v2aout.desc">Converteix una tensió entre 0 i 10 V al valor cru de 12 bits (0–4095) per al DAC. Els valors fora del rang es clampegen per evitar escriptures accidentals a l'EEPROM del DAC.</p>
+      <pre>iotv.<span class="t-fn">v2aout</span>(<span class="t-num">10.0</span>)  <span class="t-cmt"># → 4095</span>
+iotv.<span class="t-fn">v2aout</span>(<span class="t-num">5.0</span>)   <span class="t-cmt"># → 2048</span>
+iotv.<span class="t-fn">v2aout</span>(<span class="t-num">0.0</span>)   <span class="t-cmt"># → 0</span></pre>
+    </div>
+  </div>
+</div><!-- /tab-can -->
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     PANEL I2C
+════════════════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-i2c">
+  <div class="sec-title" data-i18n="i2c.title">Bus I2C — i2c_iotv.py</div>
+  <p class="sec-sub" data-i18n="i2c.sub">Compatible amb qualsevol versió de cap (Head01 i Head02). Cada crida obre i tanca el bus I2C; no cal inicialitzar un bus global.</p>
+
+  <div class="hl-box" style="margin-bottom:1.5rem">
+    <strong data-i18n="i2c.quick.label">Ús ràpid:</strong>
+    <pre style="margin:.5rem 0 0"><span class="t-kw">import</span> i2c_iotv <span class="t-kw">as</span> iotv
+
+<span class="t-fn">print</span>(iotv.<span class="t-fn">dversion</span>(<span class="t-str">'0000'</span>))  <span class="t-cmt"># 'Digital rib version: 1.2' → '0000000100000010'</span>
+<span class="t-fn">print</span>(iotv.<span class="t-fn">din</span>(<span class="t-str">'0000'</span>, <span class="t-str">'B'</span>))    <span class="t-cmt"># '00100100'</span></pre>
+    <div style="margin-top:.8rem">
+      <a href="i2c_iotv.py" download style="display:inline-block;background:color-mix(in srgb,var(--accent-i2c) 10%,transparent);border:1px solid var(--accent-i2c);color:var(--accent-i2c);padding:5px 14px;border-radius:5px;font-family:var(--mono);font-size:12px;text-decoration:none">⬇ i2c_iotv.py</a>
+    </div>
+  </div>
+
+  <div class="hl-box warn" style="margin-bottom:1.5rem">
+    <strong data-i18n="i2c.diff.label">Diferència respecte CAN:</strong>
+    <span data-i18n="i2c.diff.text"> A I2C, <code>din()</code> retorna un string de 8 bits directament. No hi ha suport per a callbacks asíncrons (<code>on_din_change</code>). El canal analògic (<code>ndac</code>) és 1–4 igual que a CAN.</span>
+  </div>
+
+  <!-- ── Digital I2C ── -->
+  <div class="cat-title" data-i18n="cat.digital">Vèrtebra digital</div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">str </span><span class="name">din</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-i2c">I2C</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="i2c.din.desc">Llegeix les 8 entrades digitals d'un costat via I2C. Retorna un string de 8 bits (ex: <code>'00100100'</code>).</p>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre>val = iotv.<span class="t-fn">din</span>(<span class="t-str">'0000'</span>, <span class="t-str">'B'</span>)  <span class="t-cmt"># '00100100'</span></pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">dout</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">, </span><span class="pt">int </span><span class="pn">value</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-i2c">I2C</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="i2c.dout.desc">Escriu el byte complet (0–255) a un costat de sortida digital.</p>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">doutbit</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">, </span><span class="pt">int </span><span class="pn">posbyte</span><span class="pu">, </span><span class="pt">int </span><span class="pn">value</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-i2c">I2C</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="i2c.doutbit.desc">Escriu un bit individual de sortida (0–7) sense afectar els altres.</p>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">doutpwm</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">, </span><span class="pt">int </span><span class="pn">value</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-i2c">I2C</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="i2c.doutpwm.desc">Escriu un valor PWM (0–255) a tots els canals del costat configurat en mode PWM.</p>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">doutbitpwm</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">, </span><span class="pt">int </span><span class="pn">posbyte</span><span class="pu">, </span><span class="pt">int </span><span class="pn">value</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-i2c">I2C</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="i2c.doutbitpwm.desc">Escriu un valor PWM (0–255) a un bit individual del costat configurat en mode PWM.</p>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">bool </span><span class="name">dsetup</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">modeA</span><span class="pu">, </span><span class="pt">str </span><span class="pn">modeB</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-i2c">I2C</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="i2c.dsetup.desc">Configura els dos costats. Modes A: <code>'ain'</code>, <code>'aout'</code>, <code>'aoutpwm'</code>. Modes B: <code>'bin'</code>, <code>'bout'</code>, <code>'boutpwm'</code>, <code>'bintouch'</code>. Retorna <code>False</code> si la combinació no és vàlida.</p>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre>iotv.<span class="t-fn">dsetup</span>(<span class="t-str">'0000'</span>, <span class="t-str">'aout'</span>, <span class="t-str">'bin'</span>)
+iotv.<span class="t-fn">dsetup</span>(<span class="t-str">'0000'</span>, <span class="t-str">'ain'</span>, <span class="t-str">'bout'</span>)</pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">str </span><span class="name">dversion</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-i2c">I2C</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="i2c.dversion.desc">Imprimeix <code>'Digital rib version: X.Y'</code> i retorna un string binari de 16 bits que codifica la versió.</p>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">str </span><span class="name">getdsetup</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-i2c">I2C</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="i2c.getdsetup.desc">Imprimeix la configuració actual i retorna un string binari de 8 bits que codifica el mode de cada costat.</p>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre>iotv.<span class="t-fn">getdsetup</span>(<span class="t-str">'0000'</span>)
+<span class="t-cmt"># → imprimeix "A digital output, B digital input"</span>
+<span class="t-cmt"># → retorna '00010010'</span></pre>
+    </div>
+  </div>
+
+  <!-- ── Analògic I2C ── -->
+  <div class="cat-title" data-i18n="cat.analog">Vèrtebra analògica</div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">int </span><span class="name">ain</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">, </span><span class="pt">int </span><span class="pn">ndac</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-i2c">I2C</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="i2c.ain.desc">Llegeix una entrada analògica. <code>ndac</code> és 1–4. Retorna valor cru de 16 bits (0–26624).</p>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre>v = iotv.<span class="t-fn">ain2v</span>(iotv.<span class="t-fn">ain</span>(<span class="t-str">'0000'</span>, <span class="t-str">'A'</span>, <span class="t-num">4</span>))  <span class="t-cmt"># 4.98</span></pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">aout</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">, </span><span class="pt">int </span><span class="pn">ndac</span><span class="pu">, </span><span class="pt">int </span><span class="pn">value</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-i2c">I2C</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="i2c.aout.desc">Escriu un valor cru (0–4095) a un canal DAC. Per enregistrar a l'EEPROM, suma 4096 al valor (màxim 20.000 escriptures).</p>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre>iotv.<span class="t-fn">aout</span>(<span class="t-str">'0000'</span>, <span class="t-str">'B'</span>, <span class="t-num">4</span>, iotv.<span class="t-fn">v2aout</span>(<span class="t-num">9.3</span>))</pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">str </span><span class="name">aversion</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-i2c">I2C</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="i2c.aversion.desc">Imprimeix <code>'Analog rib version: X.Y'</code> i retorna un string binari de 16 bits.</p>
+    </div>
+  </div>
+
+  <!-- ── Conversió I2C ── -->
+  <div class="cat-title" data-i18n="cat.conv">Conversió de tensió</div>
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">int </span><span class="name">v2aout</span><span class="pu">(</span><span class="pt">float </span><span class="pn">voltage_0_10</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-util">utilitat</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.v2aout.desc">Converteix 0–10 V a valor cru DAC (0–4095). Limita a [0, 4095].</p>
+      <pre>iotv.<span class="t-fn">v2aout</span>(<span class="t-num">10.0</span>)  <span class="t-cmt"># → 4095</span>
+iotv.<span class="t-fn">v2aout</span>(<span class="t-num">5.0</span>)   <span class="t-cmt"># → 2048</span></pre>
+    </div>
+  </div>
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">float </span><span class="name">ain2v</span><span class="pu">(</span><span class="pt">int </span><span class="pn">ainValue</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-util">utilitat</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="can.ain2v.desc">Converteix el valor cru ADC (0–26624) a volts (−10.0 a +10.0 V).</p>
+    </div>
+  </div>
+</div><!-- /tab-i2c -->
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     PANEL SIMULADOR
+════════════════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-sim">
+  <div class="sec-title" data-i18n="sim.title">Simulador en línia — iotvSim</div>
+  <p class="sec-sub" data-i18n="sim.sub">El simulador de <a href="https://iotvsim.binefa.cat" style="color:var(--accent)">iotvsim.binefa.cat</a> executa codi Python transpilat a JavaScript. L'API és similar però amb diferències importants respecte a les biblioteques RPi.</p>
+
+  <!-- Diferències -->
+  <div class="cat-title" data-i18n="sim.diff.title">Diferències respecte CAN/I2C</div>
+
+  <table class="diff-table">
+    <tr><th data-i18n="diff.func">Funció / Característica</th><th>RPi (CAN/I2C)</th><th data-i18n="diff.sim">Simulador</th></tr>
+    <tr><td data-i18n="diff.import">Importació</td><td><code>import can_iotv_v2_1 as iotv</code></td><td data-i18n="diff.import.sim">objecte <code>iotv</code> disponible directament (no cal import)</td></tr>
+    <tr><td data-i18n="diff.bus">Inici del bus</td><td><code>iotv.can_on()</code> / <code>can_off()</code></td><td><code>iotv.init()</code> / <code>iotv.reset()</code></td></tr>
+    <tr><td>din</td><td><code>din(addr, side)</code> → string binari</td><td><code>din(addr, side)</code> → string binari (igual)</td></tr>
+    <tr><td>dout</td><td><code>dout(addr, side, value)</code></td><td><code>dout(addr, side, value)</code> (igual)</td></tr>
+    <tr><td>doutbit</td><td><code>doutbit(addr, side, pos, val)</code></td><td><code>doutbit(addr, side, pos, val)</code> (igual)</td></tr>
+    <tr><td>dinbit</td><td data-i18n="diff.noexist">No existeix</td><td><code>dinbit(addr, side, bit)</code> → int (0 o 1)</td></tr>
+    <tr><td>ain canal</td><td><code>ain(addr, side, ndac)</code> ndac=1–4</td><td><code>ain(addr, side, ch)</code> ch=<strong>0–3</strong></td></tr>
+    <tr><td>ainBatch</td><td data-i18n="diff.noexist">No existeix</td><td><code>ainBatch(addr, side)</code> → array[4]</td></tr>
+    <tr><td>aoutBatch</td><td data-i18n="diff.noexist">No existeix</td><td><code>aoutBatch(addr, side, voltages)</code></td></tr>
+    <tr><td>v2ain</td><td data-i18n="diff.noexist">No existeix</td><td><code>v2ain(voltage)</code> → int (rang ADC entrada)</td></tr>
+    <tr><td>aout2v</td><td data-i18n="diff.noexist">No existeix</td><td><code>aout2v(raw)</code> → float (0–10 V)</td></tr>
+    <tr><td>v2aout</td><td><code>v2aout(voltage)</code></td><td><code>v2aout(voltage)</code> (igual)</td></tr>
+    <tr><td>ain2v</td><td><code>ain2v(raw)</code></td><td><code>ain2v(raw)</code> (igual)</td></tr>
+    <tr><td>on_din_change</td><td><code>on_din_change(addr, cb)</code> (v2.1)</td><td data-i18n="diff.noexist">No existeix (polleig manual)</td></tr>
+    <tr><td>PLCMemory</td><td data-i18n="diff.noexist">No existeix</td><td><code>PLCMemory.set(key, val)</code> / <code>.get(key)</code></td></tr>
+    <tr><td>time.sleep</td><td><code>time.sleep(s)</code></td><td><code>time.sleep(s)</code> (igual, suporta floats)</td></tr>
+  </table>
+
+  <!-- Limitacions transpilador -->
+  <div class="cat-title" style="margin-top:2rem" data-i18n="sim.transpiler.title">Limitacions del transpilador (Python → JavaScript)</div>
+
+  <div class="hl-box warn" style="margin-bottom:1.2rem">
+    <strong data-i18n="sim.transpiler.warn">El codi Python es transpila a JS. Eviteu:</strong>
+    <ul style="margin-top:.5rem;padding-left:1.2rem;font-size:13px;line-height:2">
+      <li><code>try / except / finally</code> — <span data-i18n="tr.try">useu if/else per comprovar valors</span></li>
+      <li><code>class</code> — <span data-i18n="tr.class">no suportat</span></li>
+      <li><span data-i18n="tr.nested">funcions niuades com a callbacks o closures</span></li>
+      <li><code>[x for x in ...]</code> — <span data-i18n="tr.listcomp">useu bucles for explícits</span></li>
+      <li><code>f-strings</code> <span data-i18n="tr.fstring">amb expressions complexes — useu concatenació</span></li>
+      <li><code>lambda</code>, <code>*args</code>, <code>**kwargs</code>, <code>global</code>, <code>nonlocal</code>, <code>yield</code></li>
+      <li><code>import</code> — <span data-i18n="tr.import">tan sols disponibles: <code>iotv</code>, <code>time</code>, <code>math</code>, <code>random</code>, <code>PLCMemory</code></span></li>
+    </ul>
+  </div>
+
+  <div class="hl-box" style="margin-bottom:1.5rem">
+    <strong data-i18n="sim.transpiler.ok">Sí que funciona:</strong>
+    <ul style="margin-top:.5rem;padding-left:1.2rem;font-size:13px;line-height:2">
+      <li data-i18n="tr.def"><code>def</code> de primer nivell (no niuades)</li>
+      <li><code>for</code>, <code>while</code>, <code>if/elif/else</code></li>
+      <li data-i18n="tr.lists">operacions bàsiques de llista (<code>append</code>, <code>len</code>)</li>
+      <li data-i18n="tr.await"><code>await</code> per a crides <code>iotv</code> que retornen promeses</li>
+    </ul>
+  </div>
+
+  <!-- ── API Simulador ── -->
+  <div class="cat-title" data-i18n="cat.digital">Vèrtebra digital (simulador)</div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">str </span><span class="name">din</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-sim">sim</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="sim.din.desc">Llegeix les 8 entrades digitals. Retorna string binari de 8 caràcters. Igual que a CAN/I2C.</p>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">int </span><span class="name">dinbit</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">, </span><span class="pt">int </span><span class="pn">bit</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-sim">sim</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="sim.dinbit.desc">Llegeix un bit individual d'entrada (0–7). Exclusiva del simulador.</p>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre>estat = iotv.<span class="t-fn">dinbit</span>(<span class="t-str">'0000'</span>, <span class="t-str">'B'</span>, <span class="t-num">1</span>)  <span class="t-cmt"># 0 o 1</span></pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">dout</span><span class="pu"> / </span><span class="name">doutbit</span><span class="pu"> / </span><span class="name">doutpwm</span><span class="pu"> / </span><span class="name">doutbitpwm</span></span>
+      <span class="fn-tag tag-sim">sim</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="sim.dout.desc">Mateixa signatura que CAN/I2C. <code>doutpwm(addr, side, val)</code> escriu un valor PWM (0–255) a tots els canals. <code>doutbitpwm(addr, side, bit, val)</code> escriu PWM a un bit individual.</p>
+    </div>
+  </div>
+
+  <!-- ── Analògic sim ── -->
+  <div class="cat-title" data-i18n="cat.analog">Vèrtebra analògica (simulador)</div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">int </span><span class="name">ain</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">, </span><span class="pt">int </span><span class="pn">ch</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-sim">sim</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="sim.ain.desc">Llegeix una entrada analògica. <strong data-i18n="sim.ain.warn">Atenció: al simulador el canal <code>ch</code> va de 0 a 3</strong> (a CAN/I2C va de 1 a 4). Retorna valor cru 0–4095.</p>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre><span class="t-cmt"># Simulador: ch 0..3</span>
+raw = iotv.<span class="t-fn">ain</span>(<span class="t-str">'0000'</span>, <span class="t-str">'B'</span>, <span class="t-num">0</span>)
+v = iotv.<span class="t-fn">ain2v</span>(raw)</pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">list </span><span class="name">ainBatch</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-sim">sim</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="sim.ainbatch.desc">Llegeix els 4 canals analògics d'un costat en una sola crida. Retorna una llista de 4 valors crus (0–4095). Exclusiva del simulador.</p>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre>vals = iotv.<span class="t-fn">ainBatch</span>(<span class="t-str">'0000'</span>, <span class="t-str">'B'</span>)  <span class="t-cmt"># [1024, 2048, 0, 4095]</span>
+v0 = iotv.<span class="t-fn">ain2v</span>(vals[<span class="t-num">0</span>])</pre>
+    </div>
+  </div>
+
+  <div class="fn-block">
+    <div class="fn-header" onclick="toggleFn(this)">
+      <span class="fn-sig"><span class="ret">None </span><span class="name">aoutBatch</span><span class="pu">(</span><span class="pt">str </span><span class="pn">addr</span><span class="pu">, </span><span class="pt">str </span><span class="pn">side</span><span class="pu">, </span><span class="pt">list </span><span class="pn">voltages</span><span class="pu">)</span></span>
+      <span class="fn-tag tag-sim">sim</span>
+    </div>
+    <div class="fn-body">
+      <p class="fn-desc" data-i18n="sim.aoutbatch.desc">Escriu múltiples canals analògics de sortida alhora. <code>voltages</code> és una llista de fins a 4 valors en volts (0–10 V). Exclusiva del simulador.</p>
+      <div class="fn-ex-label" data-i18n="example">exemple</div>
+      <pre>iotv.<span class="t-fn">aoutBatch</span>(<span class="t-str">'0000'</span>, <span class="t-str">'A'</span>, [<span class="t-num">0.0</span>, <span class="t-num">5.0</span>, <span class="t-num">10.0</span>, <span class="t-num">2.5</span>])</pre>
+    </div>
+  </div>
+
+  <!-- ── Exemple complet sim ── -->
+  <div class="cat-title" style="margin-top:2rem" data-i18n="sim.example.title">Exemple complet per al simulador</div>
+
+  <div class="hl-box" style="margin-bottom:.8rem;font-size:12.5px" data-i18n="sim.example.note">
+    Codi generat per a la petició: <em>"Fes un blink de DO5 del costat A de la vèrtebra 0000"</em>
+  </div>
+  <pre><span class="t-cmt"># Blink de DO5 (costat A, vèrtebra 0000)</span>
+<span class="t-cmt"># Funcions de primer nivell — sense try/except, sense classes</span>
+
+<span class="t-kw">def</span> <span class="t-fn">setup</span>():
+    iotv.<span class="t-fn">dsetup</span>(<span class="t-str">'0000'</span>, <span class="t-str">'output'</span>, <span class="t-str">'input'</span>)
+
+<span class="t-kw">def</span> <span class="t-fn">main</span>():
+    <span class="t-fn">setup</span>()
+    <span class="t-kw">while True</span>:
+        iotv.<span class="t-fn">doutbit</span>(<span class="t-str">'0000'</span>, <span class="t-str">'A'</span>, <span class="t-num">5</span>, <span class="t-num">1</span>)   <span class="t-cmt"># DO5 encès</span>
+        time.<span class="t-fn">sleep</span>(<span class="t-num">0.5</span>)
+        iotv.<span class="t-fn">doutbit</span>(<span class="t-str">'0000'</span>, <span class="t-str">'A'</span>, <span class="t-num">5</span>, <span class="t-num">0</span>)   <span class="t-cmt"># DO5 apagat</span>
+        time.<span class="t-fn">sleep</span>(<span class="t-num">0.5</span>)
+
+<span class="t-fn">main</span>()</pre>
+
+  <div class="hl-box" style="margin-top:.8rem;font-size:12.5px">
+    <strong data-i18n="sim.rpi.equivalent.label">Equivalent per a RPi (CAN v2.1):</strong>
+    <pre style="margin:.5rem 0 0"><span class="t-kw">import</span> can_iotv_v2_1 <span class="t-kw">as</span> iotv
+<span class="t-kw">import</span> time
+
+iotv.<span class="t-fn">can_on</span>()
+iotv.<span class="t-fn">dsetup</span>(<span class="t-str">'0000'</span>, <span class="t-str">'dout'</span>, <span class="t-str">'din'</span>)
+<span class="t-kw">while True</span>:
+    iotv.<span class="t-fn">doutbit</span>(<span class="t-str">'0000'</span>, <span class="t-str">'A'</span>, <span class="t-num">5</span>, <span class="t-num">1</span>)
+    time.<span class="t-fn">sleep</span>(<span class="t-num">0.5</span>)
+    iotv.<span class="t-fn">doutbit</span>(<span class="t-str">'0000'</span>, <span class="t-str">'A'</span>, <span class="t-num">5</span>, <span class="t-num">0</span>)
+    time.<span class="t-fn">sleep</span>(<span class="t-num">0.5</span>)</pre>
+  </div>
+</div><!-- /tab-sim -->
+
+<footer>
+  IoT-Vertebrae · <a href="/">iotv.binefa.cat</a>
+  · <a href="https://github.com/jordibinefa/IoT-Vertebrae" target="_blank" rel="noopener">GitHub</a>
+</footer>
+
+<script>
+// ═══ LOCALSTORAGE ════════════════════════════════════════════════════════
+const LANG_KEY  = 'iotv_lang';
+const THEME_KEY = 'iotv_theme';
+function saveLang(l)  { localStorage.setItem(LANG_KEY, l); }
+function loadLang()   { return localStorage.getItem(LANG_KEY); }
+function saveTheme(t) { localStorage.setItem(THEME_KEY, t); }
+function loadTheme()  { return localStorage.getItem(THEME_KEY) || 'light'; }
+function detectLang() {
+  const l = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase().slice(0,2);
+  return l === 'ca' ? 'ca' : l === 'es' ? 'es' : 'en';
+}
+
+// ═══ TRADUCCIONS ═════════════════════════════════════════════════════════
+const EN_DEFAULT = {};
+document.querySelectorAll('[data-i18n]').forEach(el => {
+  EN_DEFAULT[el.dataset.i18n] = el.innerHTML;
+});
+
+const T = {
+  ca: {
+    "eyebrow": "Raspberry Pi · Python",
+    "heroSub": "Biblioteques Python per controlar l'IoT-Vertebrae des de Raspberry Pi, amb bus CAN (recomanat) o bus I2C. Inclou referència per al simulador en línia.",
+    "badgeCan": "CAN v2.1 (recomanada)", "badgeSim": "Simulador en línia",
+    "setup.can.title": "CAN bus — /boot/firmware/config.txt",
+    "setup.i2c.title": "I2C — /boot/firmware/config.txt",
+    "setup.note.label": "Nota:", "setup.note.text": " Cada crida I2C obre i tanca el bus. No cal <code>can_on()</code> / <code>can_off()</code>.",
+    "tab.can": "Bus CAN (v2.1)", "tab.i2c": "Bus I2C", "tab.sim": "Simulador en línia",
+    "can.title": "Bus CAN — can_iotv_v2_1.py",
+    "can.sub": "API recomanada per a Head02 (ESP32-S3). Comunicació via bus CAN a 100 kbps. Suporta callbacks asíncrons de canvis d'entrada digital.",
+    "can.quick.label": "Ús ràpid:",
+    "cat.bus": "Control del bus", "cat.digital": "Vèrtebra digital", "cat.analog": "Vèrtebra analògica", "cat.async": "Canvis d'entrada asíncrons (nou a v2.1)", "cat.conv": "Conversió de tensió",
+    "can.can_on.desc": "Activa la interfície CAN (<code>can0</code>) a 100 kbps. Executa <code>sudo ip link set up can0 type can bitrate 100000</code>. Cal cridar-la al principi de qualsevol programa.",
+    "can.can_off.desc": "Atura tots els listeners actius, tanca el bus CAN i executa <code>sudo ifconfig can0 down</code>. El tancament també es fa automàticament en sortir del programa (<code>atexit</code>).",
+    "can.din.desc": "Llegeix les 8 entrades digitals d'un costat. Les entrades arriben en actiu baix des de la vèrtebra; la biblioteca les inverteix i retorna el byte en actiu alt com a string de 8 bits.",
+    "can.din.ret": "String binari de 8 caràcters (ex: <code>'10110100'</code>), o <code>'Error'</code> en timeout",
+    "can.dout.desc": "Escriu el byte complet (0–255) a un costat de sortida digital. Els 8 LEDs/relès s'actualitzen en un sol missatge CAN.",
+    "can.doutbit.desc": "Escriu un bit individual de sortida sense afectar els altres. <code>posbyte</code> és 0 (DO0) a 7 (DO7). <code>value</code> és 0 o 1.",
+    "can.dsetup.desc": "Configura els modes de treball dels dos costats d'una vèrtebra digital. El costat A pot ser <code>'din'</code>, <code>'dout'</code> o <code>'pwm'</code>. El costat B afegeix <code>'touch'</code>. Restriccions: PWM només pot estar a un costat; <code>'touch'</code> només al costat B.",
+    "can.getdsetup.desc": "Llegeix la configuració actual de la vèrtebra digital i retorna un string llegible.",
+    "can.dversion.desc": "Retorna la versió del firmware de la vèrtebra digital (ex: <code>'1.5'</code>), o <code>'0.0'</code> en timeout.",
+    "can.async.explain.label": "Com funciona:", "can.async.explain.text": " La vèrtebra digital publica missatges espontanis quan detecta un canvi a qualsevol entrada. <code>on_din_change()</code> registra un callback que s'executa en un thread de fons sense fer polling, de manera que no col·lapsa el bus.",
+    "can.on_din_change.desc": "Registra un callback per a canvis d'entrada digital espontanis de la vèrtebra a <code>addr</code>. El callback rep tres arguments: <code>addr</code> (int, adreça i2c), <code>val_a</code> (byte del costat A, actiu alt), <code>val_b</code> (byte del costat B, actiu alt). S'executa en un thread de fons.",
+    "can.on_din_change.warn.label": "Thread-safety:", "can.on_din_change.warn.text": " No crideu funcions de bloqueig (sleep, can_on/off) dins del callback. Useu una variable compartida per coordinar amb el bucle principal.",
+    "can.off_din_change.desc": "Cancel·la el listener de canvis digitals per a l'adreça indicada. Atura el thread de fons de manera neta.",
+    "can.off_all.desc": "Cancel·la tots els listeners actius. Es crida automàticament a <code>can_off()</code>.",
+    "can.ain.desc": "Llegeix una entrada analògica. <code>ndac</code> és 1, 2, 3 o 4. Retorna el valor cru de 16 bits (0–26624) corresponent a −10V..+10V, o <code>'Error'</code> en timeout.",
+    "can.aout.desc": "Escriu un valor cru (0–4095) a un canal DAC. <code>ndac</code> és 1–4. Useu <code>v2aout()</code> per convertir des de volts. Per enregistrar a l'EEPROM del DAC (default en reset), sumeu 4096 al valor. <strong>Limiteu les escriptures EEPROM a menys de 20.000 vegades.</strong>",
+    "can.aout.eeprom.warn": "Limiteu les escriptures EEPROM a menys de 20.000 vegades.",
+    "can.aversion.desc": "Retorna la versió del firmware de la vèrtebra analògica (ex: <code>'1.4'</code>), o <code>'0.0'</code> en timeout.",
+    "can.getasetup.desc": "Llegeix la configuració de la vèrtebra analògica. Retorna string com <code>'A:ain, B:aout'</code>.",
+    "can.ain2v.desc": "Converteix el valor cru ADC (0–26624) a volts (−10.0 a +10.0 V, 2 decimals).",
+    "can.v2aout.desc": "Converteix una tensió entre 0 i 10 V al valor cru de 12 bits (0–4095) per al DAC. Els valors fora del rang es clampegen per evitar escriptures accidentals a l'EEPROM del DAC.",
+    "i2c.title": "Bus I2C — i2c_iotv.py",
+    "i2c.sub": "Compatible amb qualsevol versió de cap (Head01 i Head02). Cada crida obre i tanca el bus I2C; no cal inicialitzar un bus global.",
+    "i2c.quick.label": "Ús ràpid:",
+    "i2c.diff.label": "Diferència respecte CAN:", "i2c.diff.text": " A I2C, <code>din()</code> retorna un string de 8 bits directament. No hi ha suport per a callbacks asíncrons (<code>on_din_change</code>). El canal analògic (<code>ndac</code>) és 1–4 igual que a CAN.",
+    "i2c.din.desc": "Llegeix les 8 entrades digitals d'un costat via I2C. Retorna un string de 8 bits (ex: <code>'00100100'</code>).",
+    "i2c.dout.desc": "Escriu el byte complet (0–255) a un costat de sortida digital.",
+    "i2c.doutbit.desc": "Escriu un bit individual de sortida (0–7) sense afectar els altres.",
+    "i2c.doutpwm.desc": "Escriu un valor PWM (0–255) a tots els canals del costat configurat en mode PWM.",
+    "i2c.doutbitpwm.desc": "Escriu un valor PWM (0–255) a un bit individual del costat configurat en mode PWM.",
+    "i2c.dsetup.desc": "Configura els dos costats. Modes A: <code>'ain'</code>, <code>'aout'</code>, <code>'aoutpwm'</code>. Modes B: <code>'bin'</code>, <code>'bout'</code>, <code>'boutpwm'</code>, <code>'bintouch'</code>. Retorna <code>False</code> si la combinació no és vàlida.",
+    "i2c.dversion.desc": "Imprimeix <code>'Digital rib version: X.Y'</code> i retorna un string binari de 16 bits que codifica la versió.",
+    "i2c.getdsetup.desc": "Imprimeix la configuració actual i retorna un string binari de 8 bits que codifica el mode de cada costat.",
+    "i2c.ain.desc": "Llegeix una entrada analògica. <code>ndac</code> és 1–4. Retorna valor cru de 16 bits (0–26624).",
+    "i2c.aout.desc": "Escriu un valor cru (0–4095) a un canal DAC. Per enregistrar a l'EEPROM del DAC, suma 4096 al valor (màxim 20.000 escriptures).",
+    "i2c.aversion.desc": "Imprimeix <code>'Analog rib version: X.Y'</code> i retorna un string binari de 16 bits.",
+    "sim.title": "Simulador en línia — iotvSim",
+    "sim.sub": "El simulador de <a href='https://iotvsim.binefa.cat' style='color:var(--accent)'>iotvsim.binefa.cat</a> executa codi Python transpilat a JavaScript. L'API és similar però amb diferències importants respecte a les biblioteques RPi.",
+    "sim.diff.title": "Diferències respecte CAN/I2C",
+    "diff.func": "Funció / Característica", "diff.sim": "Simulador",
+    "diff.import": "Importació", "diff.import.sim": "objecte <code>iotv</code> disponible directament (no cal import)",
+    "diff.bus": "Inici del bus", "diff.noexist": "No existeix",
+    "sim.transpiler.title": "Limitacions del transpilador (Python → JavaScript)",
+    "sim.transpiler.warn": "El codi Python es transpila a JS. Eviteu:",
+    "tr.try": "useu if/else per comprovar valors", "tr.class": "no suportat",
+    "tr.nested": "funcions niuades com a callbacks o closures",
+    "tr.listcomp": "useu bucles for explícits",
+    "tr.fstring": "amb expressions complexes — useu concatenació",
+    "tr.import": "tan sols disponibles: <code>iotv</code>, <code>time</code>, <code>math</code>, <code>random</code>, <code>PLCMemory</code>",
+    "sim.transpiler.ok": "Sí que funciona:",
+    "tr.def": "<code>def</code> de primer nivell (no niuades)",
+    "tr.lists": "operacions bàsiques de llista (<code>append</code>, <code>len</code>)",
+    "tr.await": "<code>await</code> per a crides <code>iotv</code> que retornen promeses",
+    "sim.din.desc": "Llegeix les 8 entrades digitals. Retorna string binari de 8 caràcters. Igual que a CAN/I2C.",
+    "sim.dinbit.desc": "Llegeix un bit individual d'entrada (0–7). Exclusiva del simulador.",
+    "sim.dout.desc": "Mateixa signatura que CAN/I2C. <code>doutpwm(addr, side, val)</code> escriu un valor PWM (0–255) a tots els canals. <code>doutbitpwm(addr, side, bit, val)</code> escriu PWM a un bit individual.",
+    "sim.ain.desc": "Llegeix una entrada analògica. <strong>Atenció: al simulador el canal <code>ch</code> va de 0 a 3</strong> (a CAN/I2C va de 1 a 4). Retorna valor cru 0–4095.",
+    "sim.ain.warn": "Atenció: al simulador el canal <code>ch</code> va de 0 a 3",
+    "sim.ainbatch.desc": "Llegeix els 4 canals analògics d'un costat en una sola crida. Retorna una llista de 4 valors crus (0–4095). Exclusiva del simulador.",
+    "sim.aoutbatch.desc": "Escriu múltiples canals analògics de sortida alhora. <code>voltages</code> és una llista de fins a 4 valors en volts (0–10 V). Exclusiva del simulador.",
+    "sim.example.title": "Exemple complet per al simulador",
+    "sim.example.note": "Codi generat per a la petició: <em>\"Fes un blink de DO5 del costat A de la vèrtebra 0000\"</em>",
+    "sim.rpi.equivalent.label": "Equivalent per a RPi (CAN v2.1):",
+    "p": "Paràmetre", "t": "Tipus", "d": "Descripció",
+    "p.addr": "Adreça binària de 4 bits (ex: <code>'0000'</code>)",
+    "p.side.ab": "<code>'A'</code> o <code>'B'</code>",
+    "example": "exemple"
+  },
+  es: {
+    "eyebrow": "Raspberry Pi · Python",
+    "heroSub": "Bibliotecas Python para controlar el IoT-Vertebrae desde Raspberry Pi, con bus CAN (recomendado) o bus I2C. Incluye referencia para el simulador en línea.",
+    "badgeCan": "CAN v2.1 (recomendada)", "badgeSim": "Simulador en línea",
+    "setup.can.title": "Bus CAN — /boot/firmware/config.txt",
+    "setup.i2c.title": "I2C — /boot/firmware/config.txt",
+    "setup.note.label": "Nota:", "setup.note.text": " Cada llamada I2C abre y cierra el bus. No se necesita <code>can_on()</code> / <code>can_off()</code>.",
+    "tab.can": "Bus CAN (v2.1)", "tab.i2c": "Bus I2C", "tab.sim": "Simulador en línea",
+    "can.title": "Bus CAN — can_iotv_v2_1.py",
+    "can.sub": "API recomendada para Head02 (ESP32-S3). Comunicación vía bus CAN a 100 kbps. Soporta callbacks asíncronos de cambios de entrada digital.",
+    "can.quick.label": "Uso rápido:",
+    "cat.bus": "Control del bus", "cat.digital": "Vértebra digital", "cat.analog": "Vértebra analógica", "cat.async": "Cambios de entrada asíncronos (nuevo en v2.1)", "cat.conv": "Conversión de tensión",
+    "can.can_on.desc": "Activa la interfaz CAN (<code>can0</code>) a 100 kbps. Ejecuta <code>sudo ip link set up can0 type can bitrate 100000</code>. Debe llamarse al inicio de cualquier programa.",
+    "can.can_off.desc": "Detiene todos los listeners activos, cierra el bus CAN y ejecuta <code>sudo ifconfig can0 down</code>. El cierre también se hace automáticamente al salir del programa (<code>atexit</code>).",
+    "can.din.desc": "Lee las 8 entradas digitales de un lado. Las entradas llegan en activo bajo desde la vértebra; la biblioteca las invierte y devuelve el byte en activo alto como string de 8 bits.",
+    "can.din.ret": "String binario de 8 caracteres (ej: <code>'10110100'</code>), o <code>'Error'</code> en timeout",
+    "can.dout.desc": "Escribe el byte completo (0–255) en un lado de salida digital. Los 8 LEDs/relés se actualizan en un solo mensaje CAN.",
+    "can.doutbit.desc": "Escribe un bit individual de salida sin afectar los demás. <code>posbyte</code> es 0 (DO0) a 7 (DO7). <code>value</code> es 0 o 1.",
+    "can.dsetup.desc": "Configura los modos de trabajo de los dos lados de una vértebra digital. El lado A puede ser <code>'din'</code>, <code>'dout'</code> o <code>'pwm'</code>. El lado B añade <code>'touch'</code>. Restricciones: PWM solo puede estar en un lado; <code>'touch'</code> solo en el lado B.",
+    "can.getdsetup.desc": "Lee la configuración actual de la vértebra digital y devuelve un string legible.",
+    "can.dversion.desc": "Devuelve la versión del firmware de la vértebra digital (ej: <code>'1.5'</code>), o <code>'0.0'</code> en timeout.",
+    "can.async.explain.label": "Cómo funciona:", "can.async.explain.text": " La vértebra digital publica mensajes espontáneos cuando detecta un cambio en cualquier entrada. <code>on_din_change()</code> registra un callback que se ejecuta en un thread de fondo sin hacer polling, de manera que no colapsa el bus.",
+    "can.on_din_change.desc": "Registra un callback para cambios de entrada digital espontáneos de la vértebra en <code>addr</code>. El callback recibe tres argumentos: <code>addr</code> (int), <code>val_a</code> (byte lado A, activo alto), <code>val_b</code> (byte lado B, activo alto). Se ejecuta en un thread de fondo.",
+    "can.on_din_change.warn.label": "Thread-safety:", "can.on_din_change.warn.text": " No llaméis funciones de bloqueo (sleep, can_on/off) dentro del callback. Usad una variable compartida para coordinar con el bucle principal.",
+    "can.off_din_change.desc": "Cancela el listener de cambios digitales para la dirección indicada. Detiene el thread de fondo limpiamente.",
+    "can.off_all.desc": "Cancela todos los listeners activos. Se llama automáticamente en <code>can_off()</code>.",
+    "can.ain.desc": "Lee una entrada analógica. <code>ndac</code> es 1, 2, 3 o 4. Devuelve el valor crudo de 16 bits (0–26624) correspondiente a −10V..+10V, o <code>'Error'</code> en timeout.",
+    "can.aout.desc": "Escribe un valor crudo (0–4095) en un canal DAC. <code>ndac</code> es 1–4. Usad <code>v2aout()</code> para convertir desde voltios. Para registrar en la EEPROM del DAC (valor por defecto en reset), sumad 4096 al valor. <strong>Limitad las escrituras EEPROM a menos de 20.000 veces.</strong>",
+    "can.aout.eeprom.warn": "Limitad las escrituras EEPROM a menos de 20.000 veces.",
+    "can.aversion.desc": "Devuelve la versión del firmware de la vértebra analógica (ej: <code>'1.4'</code>), o <code>'0.0'</code> en timeout.",
+    "can.getasetup.desc": "Lee la configuración de la vértebra analógica. Devuelve string como <code>'A:ain, B:aout'</code>.",
+    "can.ain2v.desc": "Convierte el valor crudo ADC (0–26624) a voltios (−10.0 a +10.0 V, 2 decimales).",
+    "can.v2aout.desc": "Convierte una tensión entre 0 y 10 V al valor crudo de 12 bits (0–4095) para el DAC. Los valores fuera del rango se clampean para evitar escrituras accidentales en la EEPROM del DAC.",
+    "i2c.title": "Bus I2C — i2c_iotv.py",
+    "i2c.sub": "Compatible con cualquier versión de cabeza (Head01 y Head02). Cada llamada abre y cierra el bus I2C; no hace falta inicializar un bus global.",
+    "i2c.quick.label": "Uso rápido:",
+    "i2c.diff.label": "Diferencia respecto a CAN:", "i2c.diff.text": " En I2C, <code>din()</code> devuelve un string de 8 bits directamente. No hay soporte para callbacks asíncronos (<code>on_din_change</code>). El canal analógico (<code>ndac</code>) es 1–4 igual que en CAN.",
+    "i2c.din.desc": "Lee las 8 entradas digitales de un lado vía I2C. Devuelve un string de 8 bits (ej: <code>'00100100'</code>).",
+    "i2c.dout.desc": "Escribe el byte completo (0–255) en un lado de salida digital.",
+    "i2c.doutbit.desc": "Escribe un bit individual de salida (0–7) sin afectar los demás.",
+    "i2c.doutpwm.desc": "Escribe un valor PWM (0–255) en todos los canales del lado configurado en modo PWM.",
+    "i2c.doutbitpwm.desc": "Escribe un valor PWM (0–255) en un bit individual del lado configurado en modo PWM.",
+    "i2c.dsetup.desc": "Configura los dos lados. Modos A: <code>'ain'</code>, <code>'aout'</code>, <code>'aoutpwm'</code>. Modos B: <code>'bin'</code>, <code>'bout'</code>, <code>'boutpwm'</code>, <code>'bintouch'</code>. Devuelve <code>False</code> si la combinación no es válida.",
+    "i2c.dversion.desc": "Imprime <code>'Digital rib version: X.Y'</code> y devuelve un string binario de 16 bits que codifica la versión.",
+    "i2c.getdsetup.desc": "Imprime la configuración actual y devuelve un string binario de 8 bits que codifica el modo de cada lado.",
+    "i2c.ain.desc": "Lee una entrada analógica. <code>ndac</code> es 1–4. Devuelve valor crudo de 16 bits (0–26624).",
+    "i2c.aout.desc": "Escribe un valor crudo (0–4095) en un canal DAC. Para registrar en la EEPROM del DAC, suma 4096 al valor (máximo 20.000 escrituras).",
+    "i2c.aversion.desc": "Imprime <code>'Analog rib version: X.Y'</code> y devuelve un string binario de 16 bits.",
+    "sim.title": "Simulador en línea — iotvSim",
+    "sim.sub": "El simulador de <a href='https://iotvsim.binefa.cat' style='color:var(--accent)'>iotvsim.binefa.cat</a> ejecuta código Python transpilado a JavaScript. La API es similar pero con diferencias importantes respecto a las bibliotecas RPi.",
+    "sim.diff.title": "Diferencias respecto a CAN/I2C",
+    "diff.func": "Función / Característica", "diff.sim": "Simulador",
+    "diff.import": "Importación", "diff.import.sim": "objeto <code>iotv</code> disponible directamente (no hace falta import)",
+    "diff.bus": "Inicio del bus", "diff.noexist": "No existe",
+    "sim.transpiler.title": "Limitaciones del transpilador (Python → JavaScript)",
+    "sim.transpiler.warn": "El código Python se transpila a JS. Evitad:",
+    "tr.try": "usad if/else para comprobar valores", "tr.class": "no soportado",
+    "tr.nested": "funciones anidadas como callbacks o closures",
+    "tr.listcomp": "usad bucles for explícitos",
+    "tr.fstring": "con expresiones complejas — usad concatenación",
+    "tr.import": "solo disponibles: <code>iotv</code>, <code>time</code>, <code>math</code>, <code>random</code>, <code>PLCMemory</code>",
+    "sim.transpiler.ok": "Sí funciona:",
+    "tr.def": "<code>def</code> de primer nivel (no anidadas)",
+    "tr.lists": "operaciones básicas de lista (<code>append</code>, <code>len</code>)",
+    "tr.await": "<code>await</code> para llamadas <code>iotv</code> que devuelven promesas",
+    "sim.din.desc": "Lee las 8 entradas digitales. Devuelve string binario de 8 caracteres. Igual que en CAN/I2C.",
+    "sim.dinbit.desc": "Lee un bit individual de entrada (0–7). Exclusiva del simulador.",
+    "sim.dout.desc": "Misma signatura que CAN/I2C. <code>doutpwm(addr, side, val)</code> escribe un valor PWM (0–255) en todos los canales. <code>doutbitpwm(addr, side, bit, val)</code> escribe PWM en un bit individual.",
+    "sim.ain.desc": "Lee una entrada analógica. <strong>Atención: en el simulador el canal <code>ch</code> va de 0 a 3</strong> (en CAN/I2C va de 1 a 4). Devuelve valor crudo 0–4095.",
+    "sim.ain.warn": "Atención: en el simulador el canal <code>ch</code> va de 0 a 3",
+    "sim.ainbatch.desc": "Lee los 4 canales analógicos de un lado en una sola llamada. Devuelve una lista de 4 valores crudos (0–4095). Exclusiva del simulador.",
+    "sim.aoutbatch.desc": "Escribe múltiples canales analógicos de salida a la vez. <code>voltages</code> es una lista de hasta 4 valores en voltios (0–10 V). Exclusiva del simulador.",
+    "sim.example.title": "Ejemplo completo para el simulador",
+    "sim.example.note": "Código generado para la petición: <em>\"Haz un blink de DO5 del lado A de la vértebra 0000\"</em>",
+    "sim.rpi.equivalent.label": "Equivalente para RPi (CAN v2.1):",
+    "p": "Parámetro", "t": "Tipo", "d": "Descripción",
+    "p.addr": "Dirección binaria de 4 bits (ej: <code>'0000'</code>)",
+    "p.side.ab": "<code>'A'</code> o <code>'B'</code>",
+    "example": "ejemplo"
+  },
+  en: {
+    "eyebrow": "Raspberry Pi · Python",
+    "heroSub": "Python libraries to control IoT-Vertebrae from Raspberry Pi, using CAN bus (recommended) or I2C bus. Includes reference for the online simulator.",
+    "badgeCan": "CAN v2.1 (recommended)", "badgeSim": "Online simulator",
+    "setup.can.title": "CAN bus — /boot/firmware/config.txt",
+    "setup.i2c.title": "I2C — /boot/firmware/config.txt",
+    "setup.note.label": "Note:", "setup.note.text": " Each I2C call opens and closes the bus. No <code>can_on()</code> / <code>can_off()</code> needed.",
+    "tab.can": "CAN bus (v2.1)", "tab.i2c": "I2C bus", "tab.sim": "Online simulator",
+    "can.title": "CAN bus — can_iotv_v2_1.py",
+    "can.sub": "Recommended API for Head02 (ESP32-S3). Communication via CAN bus at 100 kbps. Supports async callbacks for digital input changes.",
+    "can.quick.label": "Quick start:",
+    "cat.bus": "Bus control", "cat.digital": "Digital vertebra", "cat.analog": "Analog vertebra", "cat.async": "Async input changes (new in v2.1)", "cat.conv": "Voltage conversion",
+    "can.can_on.desc": "Activates the CAN interface (<code>can0</code>) at 100 kbps. Runs <code>sudo ip link set up can0 type can bitrate 100000</code>. Call at the start of any program.",
+    "can.can_off.desc": "Stops all active listeners, closes the CAN bus and runs <code>sudo ifconfig can0 down</code>. Also called automatically on program exit (<code>atexit</code>).",
+    "can.din.desc": "Reads all 8 digital inputs from one side. Inputs arrive active-low from the vertebra; the library inverts them and returns the byte active-high as an 8-bit string.",
+    "can.din.ret": "8-character binary string (e.g. <code>'10110100'</code>), or <code>'Error'</code> on timeout",
+    "can.dout.desc": "Writes the full byte (0–255) to a digital output side. All 8 LEDs/relays are updated in a single CAN frame.",
+    "can.doutbit.desc": "Writes a single output bit without affecting the others. <code>posbyte</code> is 0 (DO0) to 7 (DO7). <code>value</code> is 0 or 1.",
+    "can.dsetup.desc": "Configures the operating modes of both sides of a digital vertebra. Side A can be <code>'din'</code>, <code>'dout'</code> or <code>'pwm'</code>. Side B adds <code>'touch'</code>. Constraints: PWM can only be on one side; <code>'touch'</code> only on side B.",
+    "can.getdsetup.desc": "Reads the current configuration of the digital vertebra and returns a human-readable string.",
+    "can.dversion.desc": "Returns the firmware version of the digital vertebra (e.g. <code>'1.5'</code>), or <code>'0.0'</code> on timeout.",
+    "can.async.explain.label": "How it works:", "can.async.explain.text": " The digital vertebra publishes spontaneous messages when it detects a change on any input. <code>on_din_change()</code> registers a callback that runs in a background thread without polling, so it does not saturate the bus.",
+    "can.on_din_change.desc": "Registers a callback for spontaneous digital input changes on the vertebra at <code>addr</code>. The callback receives three arguments: <code>addr</code> (int, i2c address), <code>val_a</code> (side A byte, active-high), <code>val_b</code> (side B byte, active-high). Runs in a background thread.",
+    "can.on_din_change.warn.label": "Thread-safety:", "can.on_din_change.warn.text": " Do not call blocking functions (sleep, can_on/off) inside the callback. Use a shared variable to coordinate with the main loop.",
+    "can.off_din_change.desc": "Cancels the digital change listener for the given address. Stops the background thread cleanly.",
+    "can.off_all.desc": "Cancels all active listeners. Called automatically by <code>can_off()</code>.",
+    "can.ain.desc": "Reads an analog input. <code>ndac</code> is 1, 2, 3 or 4. Returns the raw 16-bit value (0–26624) corresponding to −10V..+10V, or <code>'Error'</code> on timeout.",
+    "can.aout.desc": "Writes a raw value (0–4095) to a DAC channel. <code>ndac</code> is 1–4. Use <code>v2aout()</code> to convert from volts. To store a value in the DAC EEPROM (default on reset), add 4096 to the value. <strong>Limit EEPROM writes to fewer than 20,000 times.</strong>",
+    "can.aout.eeprom.warn": "Limit EEPROM writes to fewer than 20,000 times.",
+    "can.aversion.desc": "Returns the firmware version of the analog vertebra (e.g. <code>'1.4'</code>), or <code>'0.0'</code> on timeout.",
+    "can.getasetup.desc": "Reads the analog vertebra configuration. Returns a string such as <code>'A:ain, B:aout'</code>.",
+    "can.ain2v.desc": "Converts raw ADC value (0–26624) to volts (−10.0 to +10.0 V, 2 decimal places).",
+    "can.v2aout.desc": "Converts a voltage between 0 and 10 V to a raw 12-bit DAC value (0–4095). Values outside the range are clamped to prevent accidental EEPROM writes.",
+    "i2c.title": "I2C bus — i2c_iotv.py",
+    "i2c.sub": "Compatible with any head version (Head01 and Head02). Each call opens and closes the I2C bus; no global bus initialisation needed.",
+    "i2c.quick.label": "Quick start:",
+    "i2c.diff.label": "Difference vs CAN:", "i2c.diff.text": " With I2C, <code>din()</code> returns an 8-bit string directly. Async callbacks (<code>on_din_change</code>) are not supported. The analog channel (<code>ndac</code>) is 1–4, same as CAN.",
+    "i2c.din.desc": "Reads all 8 digital inputs from one side via I2C. Returns an 8-bit string (e.g. <code>'00100100'</code>).",
+    "i2c.dout.desc": "Writes the full byte (0–255) to a digital output side.",
+    "i2c.doutbit.desc": "Writes a single output bit (0–7) without affecting the others.",
+    "i2c.doutpwm.desc": "Writes a PWM value (0–255) to all channels of the side configured in PWM mode.",
+    "i2c.doutbitpwm.desc": "Writes a PWM value (0–255) to a single bit of the side configured in PWM mode.",
+    "i2c.dsetup.desc": "Configures both sides. Side A modes: <code>'ain'</code>, <code>'aout'</code>, <code>'aoutpwm'</code>. Side B modes: <code>'bin'</code>, <code>'bout'</code>, <code>'boutpwm'</code>, <code>'bintouch'</code>. Returns <code>False</code> if the combination is invalid.",
+    "i2c.dversion.desc": "Prints <code>'Digital rib version: X.Y'</code> and returns a 16-bit binary string encoding the version.",
+    "i2c.getdsetup.desc": "Prints the current configuration and returns an 8-bit binary string encoding each side's mode.",
+    "i2c.ain.desc": "Reads an analog input. <code>ndac</code> is 1–4. Returns a raw 16-bit value (0–26624).",
+    "i2c.aout.desc": "Writes a raw value (0–4095) to a DAC channel. To store in the DAC EEPROM, add 4096 to the value (maximum 20,000 writes).",
+    "i2c.aversion.desc": "Prints <code>'Analog rib version: X.Y'</code> and returns a 16-bit binary string.",
+    "sim.title": "Online simulator — iotvSim",
+    "sim.sub": "The <a href='https://iotvsim.binefa.cat' style='color:var(--accent)'>iotvsim.binefa.cat</a> simulator runs Python code transpiled to JavaScript. The API is similar but with important differences from the RPi libraries.",
+    "sim.diff.title": "Differences vs CAN/I2C",
+    "diff.func": "Function / Feature", "diff.sim": "Simulator",
+    "diff.import": "Import", "diff.import.sim": "<code>iotv</code> object available directly (no import needed)",
+    "diff.bus": "Bus init", "diff.noexist": "Not available",
+    "sim.transpiler.title": "Transpiler limitations (Python → JavaScript)",
+    "sim.transpiler.warn": "Python code is transpiled to JS. Avoid:",
+    "tr.try": "use if/else checks instead", "tr.class": "not supported",
+    "tr.nested": "nested functions used as callbacks or closures",
+    "tr.listcomp": "use explicit for loops instead",
+    "tr.fstring": "with complex expressions — use string concatenation",
+    "tr.import": "only available: <code>iotv</code>, <code>time</code>, <code>math</code>, <code>random</code>, <code>PLCMemory</code>",
+    "sim.transpiler.ok": "What IS supported:",
+    "tr.def": "top-level <code>def</code> functions (no nesting)",
+    "tr.lists": "basic list operations (<code>append</code>, <code>len</code>)",
+    "tr.await": "<code>await</code> for <code>iotv</code> calls that return promises",
+    "sim.din.desc": "Reads all 8 digital inputs. Returns an 8-bit binary string. Same as CAN/I2C.",
+    "sim.dinbit.desc": "Reads a single input bit (0–7). Simulator-only function.",
+    "sim.dout.desc": "Same signature as CAN/I2C. <code>doutpwm(addr, side, val)</code> writes a PWM value (0–255) to all channels. <code>doutbitpwm(addr, side, bit, val)</code> writes PWM to a single bit.",
+    "sim.ain.desc": "Reads an analog input. <strong>Note: in the simulator the channel <code>ch</code> ranges from 0 to 3</strong> (in CAN/I2C it is 1–4). Returns raw value 0–4095.",
+    "sim.ain.warn": "Note: in the simulator the channel <code>ch</code> ranges from 0 to 3",
+    "sim.ainbatch.desc": "Reads all 4 analog channels of one side in a single call. Returns a list of 4 raw values (0–4095). Simulator-only function.",
+    "sim.aoutbatch.desc": "Writes multiple analog output channels at once. <code>voltages</code> is a list of up to 4 values in volts (0–10 V). Simulator-only function.",
+    "sim.example.title": "Complete example for the simulator",
+    "sim.example.note": "Code generated for the request: <em>\"Blink DO5 on side A of vertebra 0000\"</em>",
+    "sim.rpi.equivalent.label": "Equivalent for RPi (CAN v2.1):",
+    "p": "Parameter", "t": "Type", "d": "Description",
+    "p.addr": "4-bit binary address string (e.g. <code>'0000'</code>)",
+    "p.side.ab": "<code>'A'</code> or <code>'B'</code>",
+    "example": "example"
+  }
+};
+
+// ═══ APLICAR IDIOMA ═══════════════════════════════════════════════════
+let currentLang = 'ca';
+function applyLang(lang) {
+  currentLang = lang;
+  // CA és el text base del HTML; ES i EN sobreescriuen via T[]
+  const tr = T[lang] || null;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (tr && tr[k] !== undefined) {
+      el.innerHTML = tr[k];
+    } else if (!tr) {
+      // Tornar al text base CA (EN_DEFAULT capturat del DOM original)
+      if (EN_DEFAULT[k] !== undefined) el.innerHTML = EN_DEFAULT[k];
+    }
+  });
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.documentElement.lang = lang;
+}
+
+// ═══ TEMA ═════════════════════════════════════════════════════════════
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  const btn = document.getElementById('theme-btn');
+  if (btn) { btn.textContent = isDark ? '☀' : '🌙'; btn.title = isDark ? 'Mode clar' : 'Mode fosc'; }
+}
+
+// ═══ PESTANYES ════════════════════════════════════════════════════════
+const activeClasses = { can: 'active-can', i2c: 'active-i2c', sim: 'active-sim' };
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.main-tab-btn').forEach(b => {
+    b.classList.remove('active-can','active-i2c','active-sim');
+  });
+  const panel = document.getElementById('tab-' + tabId);
+  if (panel) panel.classList.add('active');
+  const btn = document.querySelector('[data-tab="' + tabId + '"]');
+  if (btn && activeClasses[tabId]) btn.classList.add(activeClasses[tabId]);
+}
+
+// ═══ ACCORDION ════════════════════════════════════════════════════════
+function toggleFn(header) { header.nextElementSibling.classList.toggle('open'); }
+
+// ═══ COPY URL ════════════════════════════════════════════════════════
+function copyUrl(el) {
+  navigator.clipboard.writeText(el.childNodes[0].textContent.trim()).then(() => {
+    const hint = el.querySelector('.copy-hint');
+    const orig = hint.textContent;
+    hint.textContent = '✓';
+    setTimeout(() => hint.textContent = orig, 1500);
+  });
+}
+
+// ═══ INIT ════════════════════════════════════════════════════════════
+(function init() {
+  const lang = loadLang() || detectLang();
+  applyLang(lang);
+  applyTheme(loadTheme());
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.addEventListener('click', () => { saveLang(b.dataset.lang); applyLang(b.dataset.lang); });
+  });
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    saveTheme(next); applyTheme(next);
+  });
+  document.querySelectorAll('.main-tab-btn').forEach(b => {
+    b.addEventListener('click', () => switchTab(b.dataset.tab));
+  });
+})();
+</script>
+</body>
+</html>

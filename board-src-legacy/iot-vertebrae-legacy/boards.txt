@@ -1,0 +1,49 @@
+menu.EraseFlash=Erase Flash
+
+##############################################################
+# IoT-Vertebrae (ESP32 legacy) — ESP32-WROOM-32D
+# Jordi Binefa - Formació Professional
+# https://binefa.cat
+##############################################################
+
+iot_vertebrae_legacy.name=IoT-Vertebrae (ESP32 legacy)
+
+# Upload
+iot_vertebrae_legacy.upload.tool=esptool_py
+iot_vertebrae_legacy.upload.tool.default=esptool_py
+iot_vertebrae_legacy.upload.tool.network=esp_ota
+iot_vertebrae_legacy.upload.speed=921600
+iot_vertebrae_legacy.upload.maximum_size=1310720
+iot_vertebrae_legacy.upload.maximum_data_size=327680
+iot_vertebrae_legacy.upload.erase_cmd=
+iot_vertebrae_legacy.upload.flags=
+iot_vertebrae_legacy.upload.extra_flags=
+iot_vertebrae_legacy.upload.use_1200bps_touch=false
+iot_vertebrae_legacy.upload.wait_for_upload_port=false
+
+iot_vertebrae_legacy.serial.disableDTR=false
+iot_vertebrae_legacy.serial.disableRTS=false
+
+# Build
+iot_vertebrae_legacy.build.tarch=xtensa
+iot_vertebrae_legacy.build.bootloader_addr=0x1000
+iot_vertebrae_legacy.build.target=esp32
+iot_vertebrae_legacy.build.mcu=esp32
+iot_vertebrae_legacy.build.core=esp32
+iot_vertebrae_legacy.build.variant=iot_vertebrae_legacy
+iot_vertebrae_legacy.build.board=IOT_VERTEBRAE_LEGACY
+iot_vertebrae_legacy.build.f_cpu=240000000L
+iot_vertebrae_legacy.build.flash_size=4MB
+iot_vertebrae_legacy.build.flash_freq=80m
+iot_vertebrae_legacy.build.flash_mode=dio
+iot_vertebrae_legacy.build.boot=dio
+iot_vertebrae_legacy.build.partitions=default
+iot_vertebrae_legacy.build.defines=
+iot_vertebrae_legacy.build.extra_libs=
+
+# Erase Flash
+iot_vertebrae_legacy.menu.EraseFlash.none=Disabled
+iot_vertebrae_legacy.menu.EraseFlash.none.upload.erase_cmd=
+iot_vertebrae_legacy.menu.EraseFlash.all=Enabled
+iot_vertebrae_legacy.menu.EraseFlash.all.upload.erase_cmd=-e
+iot_vertebrae_legacy.build.memory_type=dio_qspi
